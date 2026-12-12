@@ -1,0 +1,24 @@
+{
+  "name": "hub-cnc-website",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @hub-cnc/app dev",
+    "build": "pnpm --filter @hub-cnc/app build",
+    "start": "pnpm --filter @hub-cnc/app start",
+    "check": "biome ci . && pnpm -r typecheck",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:e2e": "pnpm --filter @hub-cnc/app test:e2e",
+    "verify": "pnpm check && pnpm test && pnpm build && pnpm test:e2e"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

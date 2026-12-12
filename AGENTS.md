@@ -88,6 +88,50 @@ Nie uznawaj zadania za skończone, dopóki nie sprawdzisz, czy zmiana działa.
 - Jeśli czegoś nie dało się sprawdzić, napisz to wprost w podsumowaniu dla użytkownika i w dzienniku. Nie twierdź, że coś działa, jeśli tego nie sprawdziłeś.
 - Przejrzyj własny diff tak, jakby przygotował go ktoś inny. Jeśli poprawka wyszła zawiła albo doraźna, napisz ją od nowa, korzystając z tego, co już wiesz, zanim zrobisz commit.
 
+## Architektura i standardy kodu
+
+Strona to monorepo pnpm na Next.js (App Router), React, TypeScript i Tailwind CSS. Obowiązują dwie specyfikacje: [monorepo Next.js](.ai/specs/2026-12-12-nextjs-monorepo.md) (stack, pakiety, fazy) i [standardy inżynieryjne](.ai/specs/2026-12-12-engineering-standards.md) (domeny, konwencje, a11y, SEO, bezpieczeństwo). Gdy się różnią, pierwszeństwo ma specyfikacja monorepo. Opis architektury jest w [README.md](README.md#architektura).
+
+### Pakiety i granice
+
+| Pakiet | Zawartość | Może importować |
+|---|---|---|
+| `packages/core` (`@hub-cnc/core`) | czysty TS: i18n (`ROUTES`, `localizedPath`), SEO helpers, schematy walidacji (np. formularza) | tylko `zod` |
+| `packages/content` (`@hub-cnc/content`) | schematy treści i zapytania (`getCompany` itd.), dane w `data/<concept>/` | `core`, `zod`, `node:*`; tylko serwer (`server-only`) |
+| `packages/ui` (`@hub-cnc/ui`) | generyczne komponenty React bez wiedzy domenowej | tylko `react` |
+| `packages/app` (`@hub-cnc/app`) | trasy Next.js, layouty, komponenty i widoki domen, Server Actions, `src/lib/api` | wszystkie powyższe |
+
+- Granic pilnuje Biome (`noRestrictedImports` w `biome.json`) i lista zależności w `package.json` pakietu. Nie wyłączaj tych reguł. Jeśli granica przeszkadza, zaproponuj zmianę specyfikacji.
+- Nową zależność dodajesz do pakietu, który jej używa, z dokładną wersją, i uzasadniasz jednym zdaniem w dzienniku zadania.
+- Pakiety wewnętrzne nie mają kroku budowania: eksportują `src/index.ts`, a importuje się je wyłącznie przez nazwę pakietu, nigdy ścieżką względną do innego pakietu.
+
+### Zasady kodu
+
+- **Server Components domyślnie.** `'use client'` tylko w małych komponentach-liściach, które naprawdę potrzebują interakcji. Komponent kliencki nie importuje `@hub-cnc/content`.
+- **Cienkie strony.** Pliki w `packages/app/src/app/**` pobierają dane przez zapytania z `@hub-cnc/content` i renderują widok (`src/views/` lub `src/domains/<concept>/views/`). Komponenty dostają dane przez propsy i same ich nie pobierają (wyjątek: root layout).
+- **Linki wewnętrzne** tylko przez `localizedPath(routeKey, locale)`. Nowa trasa to wpis w `ROUTES` w `core` i plik `page.tsx`; test sprawdza ich zgodność.
+- **Teksty interfejsu** tylko przez `t(locale, key)` z `packages/app/src/i18n/`. Treści (dane firmy, oferta, realizacje) są w `packages/content/data/` i są walidowane schematem Zod; błędna treść musi przerywać build.
+- **Zmienne środowiskowe** czyta wyłącznie `packages/app/src/env.ts` (schemat Zod). Każdą nową zmienną dopisz do `packages/app/.env.example` bez wartości.
+- **Wywołania sieciowe z przeglądarki** tylko przez `packages/app/src/lib/api/`.
+- **Style:** klasy Tailwind, tokeny w `@theme` w `packages/app/src/app/globals.css`. Bez wartości spoza tokenów i bez `!important`. Nowy kolor wymaga sprawdzenia kontrastu (WCAG 2.2 AA) i wpisania wyniku w komentarzu przy tokenach.
+- **Nazwy:** komponenty React w plikach PascalCase (`SkipLink.tsx`, `CompanyContact.tsx`, komponenty domenowe z prefiksem konceptu), pozostałe moduły TS w kebab-case, pliki konwencji Next.js (`page.tsx`, `layout.tsx`) bez zmian. Kod i komentarze po angielsku, treści i dokumentacja po polsku.
+- **TypeScript** w trybie `strict` z `noUncheckedIndexedAccess` i `exactOptionalPropertyTypes`. Zakazane są `any`, `!` (non-null assertion) i `@ts-ignore`. Eksporty nazwane; eksport domyślny tylko tam, gdzie wymaga go Next.js lub narzędzie.
+- **Testy** jednostkowe leżą obok kodu (`*.test.ts(x)`, Vitest). Testy E2E i a11y (Playwright + axe, desktop i 390×844) są w `packages/app/e2e/*.spec.ts`. Każda nowa trasa trafia do skanu axe.
+
+### Polecenia
+
+pnpm uruchamiasz przez `corepack` (wersja z pola `packageManager`). Jeśli `pnpm` nie jest w `PATH`, użyj `corepack pnpm …`.
+
+| Polecenie | Co robi |
+|---|---|
+| `pnpm install` | instalacja; pnpm odrzuca wersje młodsze niż 3 dni (`minimumReleaseAge`), wtedy przypnij starszą wersję zamiast dodawać wyjątek |
+| `pnpm dev` | serwer deweloperski |
+| `pnpm check` | Biome (lint, format, granice) i `tsc` we wszystkich pakietach |
+| `pnpm test` | testy jednostkowe Vitest |
+| `pnpm build` | build produkcyjny Next.js |
+| `pnpm test:e2e` | Playwright + axe na buildzie produkcyjnym (najpierw `pnpm build`) |
+| `pnpm verify` | wszystko powyżej po kolei; uruchom przed każdym commitem z kodem (punkt 5) |
+
 ## Dobre praktyki
 
 - **Błędy naprawiaj samodzielnie.** Gdy dostaniesz zgłoszenie błędu, nieprzechodzący test albo log, sam ustal przyczynę i ją napraw. Pytaj użytkownika tylko o decyzje, których nie da się wyprowadzić z kodu, specyfikacji ani wniosków.

@@ -1,8 +1,10 @@
 # Standardy inżynieryjne, tech stack i framework domenowy
 
-Status: draft
+Status: in-progress
 Utworzono: 2026-12-12
-Dziennik: .ai/runs/2026-12-12-engineering-standards.md
+Dziennik: .ai/runs/2026-12-12-engineering-standards.md, .ai/runs/2026-12-12-nextjs-monorepo.md
+
+> **Zmiana 2026-12-12:** użytkownik wybrał Next.js (App Router) + React w monorepo zamiast Astro. Sekcje 1, 2, 3.3, 5 (konfiguracja), 6, 8.1, 8.3, 8.8, 12.3–12.4, 13 i 15 zastępuje specyfikacja [monorepo Next.js](2026-12-12-nextjs-monorepo.md). Pozostałe sekcje obowiązują w wersji przełożonej na Next.js, opisanej w tamtej specyfikacji.
 
 ## Kontekst i problem
 
