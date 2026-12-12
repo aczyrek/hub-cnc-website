@@ -129,6 +129,7 @@ pnpm uruchamiasz przez `corepack` (wersja z pola `packageManager`). Jeśli `pnpm
 
 | Polecenie | Co robi |
 |---|---|
+| `npm run setup` | przygotowanie świeżego klonu lub worktree: zależności, `packages/app/.env` z `.env.example`, build; idempotentne, `-- --force` wymusza instalację i build; nigdy `pnpm setup` (wbudowane polecenie pnpm) |
 | `pnpm install` | instalacja; pnpm odrzuca wersje młodsze niż 3 dni (`minimumReleaseAge`), wtedy przypnij starszą wersję zamiast dodawać wyjątek |
 | `pnpm dev` | serwer deweloperski |
 | `pnpm lint` | Biome (lint, format, granice pakietów) |
