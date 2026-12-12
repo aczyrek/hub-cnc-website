@@ -21,3 +21,8 @@ Do zrobienia: scenariusze 1–3 po wdrożeniu E04 (albo razem z nim), zależnie 
 Zakres: zamknięcie zadania na scenariuszu 4.
 Decyzje/pułapki: użytkownik zdecydował, że scenariusze 1–3 wejdą do osobnego zadania E04 jako część kryteriów ukończenia.
 Do zrobienia: nic
+
+### 2026-12-12
+Zakres: scenariusze 1–3 dopisane do punktu 3 planu weryfikacji w specyfikacji E04, aby zadanie E04 objęło je kryteriami ukończenia.
+Decyzje/pułapki: zmiana dotyczy tylko planu weryfikacji; status specyfikacji bez zmian (`approved`).
+Do zrobienia: nic
