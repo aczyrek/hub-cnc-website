@@ -1,5 +1,5 @@
 'use client';
-import { type Locale, localizedPath } from '@hub-cnc/core';
+import { type Locale, localizedPath, uploadRules } from '@hub-cnc/core';
 import { Button, FileDropzone } from '@hub-cnc/ui';
 import { useRouter } from 'next/navigation';
 import { createContext, type ReactNode, useContext, useState } from 'react';
@@ -21,43 +21,68 @@ export function Drawing({
   locale,
   limit,
   home = false,
+  error,
+  onError,
 }: {
   locale: Locale;
   limit: string;
   home?: boolean;
+  error?: string | undefined;
+  onError?: (message: string) => void;
 }) {
   const { files, select } = useDrawing();
   const router = useRouter();
+  const [reset, setReset] = useState(0);
+  const errors = {
+    format: t(locale, 'file.format'),
+    empty: t(locale, 'file.empty'),
+    size: t(locale, 'file.size'),
+    count: t(locale, 'file.count'),
+  };
   return (
     <>
       <FileDropzone
-        key={files.length > 0 ? 'selected' : 'empty'}
+        key={reset}
+        compact={home}
+        showNames={home}
+        {...(error ? { error } : {})}
         id="drawing"
         label={t(locale, 'file.label')}
-        hint={t(locale, 'file.hint').replace('{limit}', limit)}
-        prompt={t(locale, 'file.prompt')}
-        choose={t(locale, 'file.choose')}
+        hint={t(locale, home ? 'file.short' : 'file.hint').replace('{limit}', limit)}
+        prompt={t(locale, home ? 'file.prompt' : 'file.promptForm')}
+        choose={t(locale, home ? 'file.choose' : 'file.chooseOne')}
         ready={t(locale, 'file.ready')}
-        errors={{
-          format: t(locale, 'file.format'),
-          empty: t(locale, 'file.empty'),
-          size: t(locale, 'file.size'),
-          count: t(locale, 'file.count'),
-        }}
-        accept={['.pdf', '.step', '.dxf', '.dwg']}
-        maxFiles={5}
-        onFiles={(next) => {
+        errors={errors}
+        accept={uploadRules.accept}
+        maxFiles={uploadRules.maxFiles}
+        maxTotalBytes={uploadRules.maxBytes}
+        onFiles={(next, issue) => {
+          onError?.(issue ? errors[issue] : '');
           select(next);
           if (home && next.length) router.push(localizedPath('inquiry', locale));
         }}
       />
-      {!home && files.length > 0 && (
+      {!home && (files.length > 0 || error) && (
         <div className="grid gap-2">
-          <p className="break-all font-mono text-sm text-status-success">
-            {files.map((f) => f.name).join(', ')}
+          <p
+            className={
+              error
+                ? 'break-all font-mono text-sm text-status-error'
+                : 'break-all font-mono text-sm text-status-success'
+            }
+          >
+            {files.map((f) => f.name).join(', ')}{' '}
+            {files.length > 0 && !error && t(locale, 'file.ready')}
           </p>
-          <Button variant="secondary" onClick={() => select([])}>
-            {t(locale, 'file.remove')}
+          <Button
+            variant="secondary"
+            onClick={() => {
+              select([]);
+              onError?.('');
+              setReset(reset + 1);
+            }}
+          >
+            {t(locale, files.length ? 'file.remove' : 'file.clear')}
           </Button>
         </div>
       )}

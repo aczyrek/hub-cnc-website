@@ -46,3 +46,4 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 - 2026-12-12 — Podgląd localhost w cezarze uruchamiaj na macOS w sesji użytkownika przez launchctl submit, jeśli ma działać po zakończeniu zadania. Samo detached i unref nie wystarcza. Sprawdź rodzica procesu i odpowiedź HTTP.
 - 2026-12-12 — Przy prezentacji design systemu rozróżniaj gotowe komponenty od ekranów złożonych w aplikacji i przed podaniem adresu porównaj widoczne sekcje z planszami.
 - 2026-12-12 — Po przeniesieniu trasy App Routera uruchom `corepack pnpm --filter @hub-cnc/app exec next typegen` przed pnpm verify, żeby walidator .next/types nie odwoływał się do starej ścieżki.
+- 2026-12-12 — Po wprowadzeniu pierwszej Server Action sprawdź status odrzucenia obcego POST. Next.js 16 może zwrócić 500 przed akcją, dlatego w projekcie proxy zwraca 403 przed jej wywołaniem.

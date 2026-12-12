@@ -15,7 +15,10 @@ interface FileDropzoneProps {
   accept: readonly string[];
   maxFiles: number;
   maxBytes?: number;
-  onFiles?: (files: File[]) => void;
+  maxTotalBytes?: number;
+  showNames?: boolean;
+  compact?: boolean;
+  onFiles?: (files: File[], issue?: FileError) => void;
 }
 
 export function FileDropzone({
@@ -30,6 +33,9 @@ export function FileDropzone({
   accept,
   maxFiles,
   maxBytes,
+  maxTotalBytes,
+  showNames = true,
+  compact = false,
   onFiles,
 }: FileDropzoneProps) {
   const input = useRef<HTMLInputElement>(null);
@@ -45,6 +51,11 @@ export function FileDropzone({
       if (!file.size) return 'empty';
       if (maxBytes !== undefined && file.size > maxBytes) return 'size';
     }
+    if (
+      maxTotalBytes !== undefined &&
+      files.reduce((sum, file) => sum + file.size, 0) > maxTotalBytes
+    )
+      return 'size';
     return undefined;
   }
   function select(list: FileList | null) {
@@ -56,7 +67,7 @@ export function FileDropzone({
     if (issue) field.value = '';
     else if (field.files !== list) field.files = list;
     setNames(issue ? [] : files.map(({ name }, index) => ({ name, key: `${index}-${name}` })));
-    onFiles?.(issue ? [] : files);
+    onFiles?.(issue ? [] : files, issue);
   }
   const border = message
     ? 'border-status-error'
@@ -65,12 +76,14 @@ export function FileDropzone({
       : 'border-border-input';
   return (
     <div className="grid gap-2">
-      <label htmlFor={id} className="text-label font-semibold">
+      <label htmlFor={id} className={compact ? 'sr-only' : 'text-label font-semibold'}>
         {label}
       </label>
-      <p id={`${id}-hint`} className="font-mono text-sm text-text-muted">
-        {hint}
-      </p>
+      {!compact && (
+        <p id={`${id}-hint`} className="font-mono text-sm text-text-muted">
+          {hint}
+        </p>
+      )}
       {message && (
         <p id={`${id}-error`} role="alert" className="font-semibold text-status-error">
           {message}
@@ -79,8 +92,17 @@ export function FileDropzone({
       <div
         className={`relative flex flex-wrap items-center justify-between gap-5 border-(length:--button-border) border-dashed p-7 focus-within:outline-2 focus-within:outline-action-primary ${border} ${dragging ? 'bg-surface-page' : 'bg-surface-subtle'}`}
       >
-        <span>{prompt}</span>
-        <span className={buttonClasses('secondary')}>{choose}</span>
+        <span className={compact ? 'grid gap-1 font-semibold text-body' : ''}>
+          {prompt}
+          {compact && (
+            <span id={`${id}-hint`} className="font-mono text-xs font-normal text-text-muted">
+              {hint}
+            </span>
+          )}
+        </span>
+        <span className={compact ? buttonClasses('primary', 'large') : buttonClasses('secondary')}>
+          {choose}
+        </span>
         <input
           id={id}
           name={id}
@@ -104,13 +126,15 @@ export function FileDropzone({
           }}
         />
       </div>
-      <ul aria-live="polite" className="break-all font-mono text-sm text-status-success">
-        {names.map(({ name, key }) => (
-          <li key={key}>
-            {name} · {ready}
-          </li>
-        ))}
-      </ul>
+      {showNames && (
+        <ul aria-live="polite" className="break-all font-mono text-sm text-status-success">
+          {names.map(({ name, key }) => (
+            <li key={key}>
+              {name} · {ready}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

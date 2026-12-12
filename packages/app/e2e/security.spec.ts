@@ -161,7 +161,7 @@ test('a cross-origin multipart Server Action call is rejected and the site keeps
     expect((await request.get('/')).status()).toBe(200);
   });
 
-  const paths = await sitemapPaths(request);
+  const paths = [...(await sitemapPaths(request)), '/zapytanie/'];
   for (const path of paths) {
     await test.step(`When a forged action with an EXE and CRLF headers hits ${path}`, async () => {
       const response = await request.post(path, {
@@ -175,8 +175,7 @@ test('a cross-origin multipart Server Action call is rejected and the site keeps
           file: { name: 'rysunek.pdf.exe', mimeType: 'application/pdf', buffer: Buffer.from('MZ') },
         },
       });
-      expect(response.status(), path).toBeGreaterThanOrEqual(400);
-      expect(response.status(), path).toBeLessThan(500);
+      expect(response.status(), path).toBe(403);
       expect(await response.text(), path).not.toMatch(/at \w+ \(|node_modules/);
     });
   }

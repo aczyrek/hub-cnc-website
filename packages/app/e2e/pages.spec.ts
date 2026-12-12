@@ -4,7 +4,15 @@ import { expect, test } from '@playwright/test';
 const catalog = '/oferta/';
 const turning = '/uslugi/toczenie-cnc/';
 const spareParts = '/uslugi/dorabianie-czesci/';
-const ROUTES_TO_SCAN = ['/', catalog, turning, spareParts, '/zapytanie/', '/nie-istnieje/'];
+const ROUTES_TO_SCAN = [
+  '/',
+  catalog,
+  turning,
+  spareParts,
+  '/zapytanie/',
+  '/polityka-prywatnosci/',
+  '/nie-istnieje/',
+];
 
 for (const path of ROUTES_TO_SCAN) {
   test(`${path} has no axe violations (WCAG 2.2 AA)`, async ({ page }) => {
