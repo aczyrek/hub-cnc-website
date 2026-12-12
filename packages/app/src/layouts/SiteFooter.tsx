@@ -1,22 +1,26 @@
 import type { Company } from '@hub-cnc/content';
-import type { Locale } from '@hub-cnc/core';
-import { Container } from '@hub-cnc/ui';
-import { CompanyContact } from '../domains/company/components/CompanyContact';
-
-export interface SiteFooterProps {
+import { type Locale, localizedPath } from '@hub-cnc/core';
+import { Footer } from '@hub-cnc/ui';
+import { t } from '../i18n/t';
+export function SiteFooter({
+  company,
+  locale,
+  missing,
+}: {
   company: Company;
   locale: Locale;
-}
-
-export function SiteFooter({ company, locale }: SiteFooterProps) {
+  missing: string;
+}) {
   return (
-    <footer className="mt-14 bg-surface-subtle py-12">
-      <Container>
-        <CompanyContact company={company} locale={locale} />
-        <p className="mt-8 text-sm text-text-muted">
-          © {new Date().getFullYear()} {company.legalName ?? company.name}
-        </p>
-      </Container>
-    </footer>
+    <Footer
+      links={[
+        { href: localizedPath('home', locale), label: t(locale, 'nav.home') },
+        { href: localizedPath('offer', locale), label: t(locale, 'nav.offer') },
+      ]}
+    >
+      © {new Date().getFullYear()} {company.name} · {company.address.street},{' '}
+      {company.address.postalCode} {company.address.city} · {t(locale, 'footer.taxId')}{' '}
+      {company.taxId ?? missing}
+    </Footer>
   );
 }

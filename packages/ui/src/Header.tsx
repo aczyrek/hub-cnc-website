@@ -3,7 +3,7 @@ import { useId, useState } from 'react';
 import { buttonClasses } from './Button';
 import { Container } from './Container';
 
-export type NavLink = { href: string; label: string };
+export type NavLink = { href: string; label: string; current?: boolean };
 export function Header({
   brand,
   links,
@@ -46,12 +46,13 @@ export function Header({
           aria-label={menuLabel}
           className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-4 md:flex md:w-auto md:flex-row md:flex-wrap md:items-center md:gap-6`}
         >
-          {links.map(({ href, label }) => (
+          {links.map(({ href, label, current }) => (
             <a
               key={href}
+              aria-current={current ? 'page' : undefined}
               href={href}
               onClick={() => setOpen(false)}
-              className="inline-flex min-h-touch min-w-touch items-center font-medium hover:underline"
+              className="inline-flex min-h-touch min-w-touch items-center font-medium hover:underline aria-[current=page]:underline"
             >
               {label}
             </a>

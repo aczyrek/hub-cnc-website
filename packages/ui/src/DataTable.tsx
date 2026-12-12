@@ -7,7 +7,7 @@ export function DataTable({
 }: {
   caption: string;
   columns: string[];
-  rows: { label: string; cells: ReactNode[] }[];
+  rows: { id?: string; label: string; cells: ReactNode[] }[];
   inverse?: boolean;
 }) {
   return (
@@ -42,8 +42,8 @@ export function DataTable({
         <tbody
           className={inverse ? 'divide-y divide-border-inverse' : 'divide-y divide-border-default'}
         >
-          {rows.map(({ label, cells }) => (
-            <tr key={label} className="align-top">
+          {rows.map(({ id, label, cells }) => (
+            <tr key={id ?? label} className="align-top">
               <th scope="row" className="p-4 font-semibold">
                 {label}
               </th>

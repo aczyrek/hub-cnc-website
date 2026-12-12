@@ -43,3 +43,5 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 ## Środowisko i wdrożenie
 - 2026-12-12 — W Storybooku 11 addon-vitest automatycznie ładuje preview i dodatki z main.ts. Ponowne wywołanie setProjectAnnotations w setupFiles przerywa testy.
 - 2026-12-12 — W testach Storybooka używaj natywnego DragEvent z DataTransfer do upuszczania plików. Po userEvent.upload nie nadpisuj input.files tą samą listą, bo biblioteka testowa udostępnia ją przez getter.
+- 2026-12-12 — Podgląd localhost w cezarze uruchamiaj na macOS w sesji użytkownika przez launchctl submit, jeśli ma działać po zakończeniu zadania. Samo detached i unref nie wystarcza. Sprawdź rodzica procesu i odpowiedź HTTP.
+- 2026-12-12 — Przy prezentacji design systemu rozróżniaj gotowe komponenty od ekranów złożonych w aplikacji i przed podaniem adresu porównaj widoczne sekcje z planszami.
