@@ -2,8 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const catalog = '/oferta/';
-const turning = '/oferta/toczenie-cnc/';
-const spareParts = '/oferta/dorabianie-czesci/';
+const turning = '/uslugi/toczenie-cnc/';
+const spareParts = '/uslugi/dorabianie-czesci/';
 const ROUTES_TO_SCAN = ['/', catalog, turning, spareParts, '/zapytanie/', '/nie-istnieje/'];
 
 for (const path of ROUTES_TO_SCAN) {
@@ -147,15 +147,16 @@ test('offer detail has its own metadata, Service JSON-LD and the company address
 test('offer detail lists scope, materials and parameters with units', async ({ page }) => {
   await page.goto(turning);
   const main = page.getByRole('main');
-  for (const heading of ['Zakres usługi', 'Materiały', 'Parametry', 'Kontakt w sprawie usługi']) {
+  for (const heading of ['Materiały', 'Parametry', 'Masz rysunek? Wyślij go do wyceny']) {
     await expect(main.getByRole('heading', { level: 2, name: heading })).toBeVisible();
   }
   await expect(main.getByRole('listitem').filter({ hasText: '42CrMo4' })).toBeVisible();
-  const parameters = main.locator('dl');
-  await expect(parameters.locator('dt', { hasText: 'Maksymalna średnica części' })).toBeVisible();
-  await expect(parameters.locator('dd', { hasText: '350 mm' })).toBeVisible();
-  await expect(parameters.locator('dd', { hasText: '±0,02 mm' })).toBeVisible();
-  await expect(parameters.locator('dd', { hasText: '1–5000 szt.' })).toBeVisible();
+  const parameters = main.locator('table');
+  await expect(parameters.locator('th', { hasText: 'Maksymalna średnica części' })).toBeVisible();
+  await expect(parameters.locator('td', { hasText: '350 mm' })).toBeVisible();
+  await expect(parameters.locator('td', { hasText: '±0,02 mm' })).toBeVisible();
+  await expect(parameters.locator('td', { hasText: '1–5000 szt.' })).toBeVisible();
+  await main.locator('summary').click();
   await expect(
     main.getByRole('heading', { level: 2, name: 'Co przygotować do wyceny?' }),
   ).toBeVisible();
@@ -167,20 +168,20 @@ test('spare parts can be requested from a sample, without CAD or file upload', a
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Dorabianie części zamiennych');
   await expect(main).toContainText('Nie musisz mieć dokumentacji CAD');
   await expect(
-    main.getByRole('heading', { level: 2, name: 'Kontakt w sprawie usługi' }),
+    main.getByRole('heading', { level: 2, name: 'Masz rysunek? Wyślij go do wyceny' }),
   ).toBeVisible();
   await expect(page.locator('input[type="file"]')).toHaveCount(0);
-  await expect(main.locator('dl')).not.toContainText('Tolerancja');
+  await expect(main.locator('table')).not.toContainText('Tolerancja');
 });
 
 test('drafts and unknown offers return 404', async ({ request }) => {
-  for (const path of ['/oferta/frezowanie-cnc/', '/oferta/nie-istnieje/']) {
+  for (const path of ['/uslugi/frezowanie-cnc/', '/uslugi/nie-istnieje/']) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
 });
 
-test('the former turning URL redirects permanently to the offer', async ({ request }) => {
-  const response = await request.get('/uslugi/toczenie-cnc/', { maxRedirects: 0 });
+test('the former offer redirects permanently to the service', async ({ request }) => {
+  const response = await request.get('/oferta/toczenie-cnc/', { maxRedirects: 0 });
   expect(response.status()).toBe(308);
   expect(response.headers().location).toBe(turning);
 });

@@ -13,7 +13,7 @@ it('links the service to the home LocalBusiness and lists breadcrumbs', () => {
     urls: {
       home: 'https://example.org/',
       catalog: 'https://example.org/oferta/',
-      offer: 'https://example.org/oferta/toczenie-cnc/',
+      offer: 'https://example.org/uslugi/toczenie-cnc/',
     },
     names: { home: 'Strona główna', catalog: 'Oferta' },
   });
@@ -27,6 +27,6 @@ it('links the service to the home LocalBusiness and lists breadcrumbs', () => {
   expect(breadcrumbs.itemListElement.map((item: { item: string }) => item.item)).toEqual([
     'https://example.org/',
     'https://example.org/oferta/',
-    'https://example.org/oferta/toczenie-cnc/',
+    'https://example.org/uslugi/toczenie-cnc/',
   ]);
 });

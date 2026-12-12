@@ -24,8 +24,8 @@ describe('HomeView', () => {
   it('shows only published offers and renders the complete section sequence', () => {
     const html = render();
     expect(html.match(/<h1/g)).toHaveLength(1);
-    expect(html).toContain('/oferta/toczenie-cnc/');
-    expect(html).toContain('/oferta/dorabianie-czesci/');
+    expect(html).toContain('/uslugi/toczenie-cnc/');
+    expect(html).toContain('/uslugi/dorabianie-czesci/');
     expect(html).not.toContain('/frezowanie-cnc/');
     expect(html).toContain('350 mm');
     expect(html).toContain('±0,02 mm');

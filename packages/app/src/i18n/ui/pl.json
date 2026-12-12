@@ -56,5 +56,15 @@
   "file.hint": "PDF · STEP · DXF · DWG · do {limit} MB",
   "file.label": "Rysunek lub model 3D",
   "file.remove": "Usuń pliki",
-  "home.back": "Wróć na stronę główną"
+  "home.back": "Wróć na stronę główną",
+  "offer.parameter": "Parametr",
+  "offer.value": "Wartość",
+  "offer.cta": "Masz rysunek? Wyślij go do wyceny",
+  "offer.response": "Odpowiadamy z ceną i terminem w ciągu {time}.",
+  "offer.turningCta": "Wyślij rysunek toczonej części",
+  "offer.picture": "Zdjęcie",
+  "offer.breadcrumbs": "Ścieżka strony",
+  "offer.draft": "Podgląd szkicu",
+  "offer.more": "Więcej o usłudze",
+  "offer.call": "albo zadzwoń"
 }

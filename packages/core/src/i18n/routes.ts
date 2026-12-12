@@ -9,7 +9,7 @@ export const ROUTES = {
   home: { pl: '/' },
   inquiry: { pl: '/zapytanie/' },
   offer: { pl: '/oferta/' },
-  offerDetail: { pl: '/oferta/[slug]/' },
+  offerDetail: { pl: '/uslugi/[slug]/' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type RouteKey = keyof typeof ROUTES;

@@ -117,7 +117,7 @@ test('the CSP blocks an injected foreign script and a foreign form target withou
 // flags the day the gap closes, for example after moving to a host that adds the headers.
 test('redirect responses carry the security headers', async ({ request }) => {
   test.fail(true, 'Known Next.js limitation, see threat model F2');
-  const response = await request.get('/uslugi/toczenie-cnc/', { maxRedirects: 0 });
+  const response = await request.get('/oferta/toczenie-cnc/', { maxRedirects: 0 });
   expect(response.status()).toBe(308);
   expect(response.headers()['strict-transport-security']).toBeDefined();
 });
@@ -138,9 +138,9 @@ test('trailing-slash and config redirects never leave the site (no open redirect
   baseURL,
 }) => {
   await test.step('Given a legitimate redirect (positive control)', async () => {
-    const response = await request.get('/uslugi/toczenie-cnc/', { maxRedirects: 0 });
+    const response = await request.get('/oferta/toczenie-cnc/', { maxRedirects: 0 });
     expect(response.status()).toBe(308);
-    expect(response.headers().location).toBe('/oferta/toczenie-cnc/');
+    expect(response.headers().location).toBe('/uslugi/toczenie-cnc/');
   });
 
   for (const path of ['//evil.example', '/\\evil.example', '/oferta//evil.example']) {

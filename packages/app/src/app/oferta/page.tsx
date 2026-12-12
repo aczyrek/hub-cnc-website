@@ -1,5 +1,6 @@
-import { getCompany, getPage, listOffers } from '@hub-cnc/content';
+import { getCompany, getPage } from '@hub-cnc/content';
 import { buildMetadata, DEFAULT_LOCALE as locale, localizedPath } from '@hub-cnc/core';
+import { catalog } from '../../domains/offer/catalog';
 import { OfferListView } from '../../domains/offer/views/OfferListView';
 import { env } from '../../env';
 
@@ -14,7 +15,5 @@ export function generateMetadata() {
 }
 
 export default function OfferPage() {
-  return (
-    <OfferListView page={getPage('offer', locale)} offers={listOffers(locale)} locale={locale} />
-  );
+  return <OfferListView page={getPage('offer', locale)} offers={catalog(locale)} locale={locale} />;
 }

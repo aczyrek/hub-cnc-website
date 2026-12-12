@@ -1,6 +1,7 @@
-import { getCompany, getOffer, getPage, listOffers, loadOffers } from '@hub-cnc/content';
+import { getCompany, getPage, getSite, loadOffers } from '@hub-cnc/content';
 import { buildMetadata, DEFAULT_LOCALE as locale, localizedPath } from '@hub-cnc/core';
 import { notFound } from 'next/navigation';
+import { catalog } from '../../../domains/offer/catalog';
 import { offerJsonLd } from '../../../domains/offer/offer-json-ld';
 import { OfferDetailView } from '../../../domains/offer/views/OfferDetailView';
 import { env } from '../../../env';
@@ -11,7 +12,7 @@ interface OfferDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Only published offers are prerendered; any other slug, drafts included, is a 404.
+// Public builds exclude drafts.
 export const dynamicParams = false;
 
 const mdxFile = (slug: string) => `offer/${locale}/${slug}.mdx`;
@@ -20,12 +21,12 @@ export function generateStaticParams() {
   // Drafts are validated too, so a broken draft fails the build before it is published.
   for (const { slug, body } of loadOffers(locale))
     parseSafeMdx(body, { file: mdxFile(slug), locale });
-  return listOffers(locale).map(({ slug }) => ({ slug }));
+  return catalog(locale).map(({ slug }) => ({ slug }));
 }
 
 async function loadOffer({ params }: OfferDetailPageProps) {
   const { slug } = await params;
-  const offer = getOffer(locale, slug);
+  const offer = catalog(locale).find((item) => item.slug === slug);
   if (!offer) notFound();
   return offer;
 }
@@ -58,6 +59,7 @@ export default async function OfferDetailPage(props: OfferDetailPageProps) {
         })}
       </script>
       <OfferDetailView
+        site={getSite(locale)}
         offer={offer}
         body={parseSafeMdx(offer.body, { file: mdxFile(offer.slug), locale })}
         company={getCompany(locale)}
