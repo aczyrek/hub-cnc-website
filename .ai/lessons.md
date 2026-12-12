@@ -14,6 +14,7 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 - 2026-12-12 — `actions/setup-node@v5` przy polu `packageManager` sam włącza cache pnpm i pada, zanim `corepack enable` zainstaluje pnpm; ustaw `package-manager-cache: false` (albo zainstaluj pnpm przed setup-node).
 
 - 2026-12-12 — Nadpisanie skilla zewnętrznego (open-mercato/skills) to `.ai/skills/<skill>/SKILL.md`; wspólny skill czyta je na początku i stosuje na swoim przepływie, więc plik tylko dodaje reguły i nie powtarza ani nie zmienia kroków skilla. Wzór: `gh api repos/open-mercato/open-mercato/contents/.ai/skills/om-code-review/SKILL.md`.
+- 2026-12-12 — PR otwieraj na gałąź z `baseBranch` w `.ai/agentic.config.json` (obecnie `ai-workflow-structure`), a nie na domyślną `main` z gita. `main` jest daleko w tyle, więc PR na nią ciągnie cudze commity, a scalenie `main` do gałęzi PR psuje pliki, np. `package.json`.
 - 2026-12-12 — macOS nie ma polecenia `timeout`, więc `timeout 60 find …` kończy się od razu błędem `command not found`, a w potoku wygląda jak pusty wynik; na macOS ustaw limit czasu w narzędziu, które uruchamia polecenie.
 
 ## Kod i architektura
