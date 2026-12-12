@@ -14,10 +14,12 @@ const fields = ['material', 'quantity', 'deadline', 'name', 'company', 'email', 
 type Errors = Partial<Record<InquiryField, string>>;
 
 export function InquiryForm({
+  token,
   locale,
   limit,
   response,
 }: {
+  token: string;
   locale: Locale;
   limit: string;
   response: string;
@@ -58,6 +60,10 @@ export function InquiryForm({
     try {
       const reply = await submitInquiry(data);
       if (!reply.ok) {
+        if (reply.fields.includes('website')) {
+          setFailed(true);
+          return;
+        }
         invalid(reply.fields);
         return;
       }
@@ -127,6 +133,7 @@ export function InquiryForm({
             {t(locale, 'inquiry.preview')}
           </p>
         </div>
+        <input type="hidden" name="csrf_token" value={token} readOnly />
         <input type="hidden" name="website" value="" readOnly />
         {errorList.length > 0 && (
           <div ref={summary}>

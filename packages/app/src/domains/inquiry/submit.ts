@@ -1,6 +1,7 @@
 'use server';
 import { validateInquiry } from '@hub-cnc/core';
 import { headers } from 'next/headers';
+import { inquiryToken } from './csrf';
 
 // Preview only. No persistence or delivery to a mailbox.
 async function matchesFormat(file: File) {
@@ -21,7 +22,14 @@ async function matchesFormat(file: File) {
 export async function submitInquiry(data: FormData) {
   const request = await headers();
   const origin = request.get('origin');
-  if (!origin || URL.parse(origin)?.host !== request.get('host'))
+  const token = await inquiryToken();
+  if (
+    !token ||
+    data.getAll('csrf_token').length !== 1 ||
+    data.get('csrf_token') !== token ||
+    !origin ||
+    URL.parse(origin)?.host !== request.get('host')
+  )
     return { ok: false as const, fields: ['website' as const] };
   const result = validateInquiry(data);
   if (!result.ok) return result;

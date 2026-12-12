@@ -58,3 +58,13 @@ test('a drawing can be removed and a detailed description sent instead', async (
   await page.locator('form button[type=submit]').click();
   await expect(page.locator('h1')).toHaveText('Dziękujemy za opis części');
 });
+
+test('submission requires the current browser session', async ({ page, context }) => {
+  await page.goto('/zapytanie/');
+  await fill(page);
+  await page.locator('#message').fill('Potrzebuję wykonać część z dostarczonego wzoru.');
+  await context.clearCookies();
+  await page.locator('form button[type=submit]').click();
+  await expect(page.locator('form').getByRole('alert')).toContainText('Odśwież formularz');
+  await expect(page.locator('form')).toBeVisible();
+});

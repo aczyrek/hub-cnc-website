@@ -19,3 +19,8 @@ Etap 3 po #30. Formularz, sprawdzanie danych w core i na serwerze, potwierdzenie
 Przeszły pnpm verify (Biome, typy, 14 testów skryptów, 59 Vitest, build Next, 68 E2E), skaner, build i 88 testów Storybooka. CI #30 zielone.
 Chromium 1440/768/390, 18 zrzutów, metadane, fokus, cele dotyku i przejście STEP od strony głównej do symulacji. Poczty nie wysyłano.
 Do zrobienia: nic.
+
+### 2026-12-12
+Po raporcie DAST #31 dodano sesyjny token CSRF, odświeżono informację o cookies, zaktualizowano E04 i zapisano wniosek o teście po utracie sesji. Tylko zapytanie wymaga dynamicznego renderowania.
+Przeszły pnpm verify (70 E2E), skaner i 88 testów Storybooka. Potwierdzono poprawne przejście od home z plikiem STEP i trzy stany na każdej szerokości.
+Do zrobienia: nic.

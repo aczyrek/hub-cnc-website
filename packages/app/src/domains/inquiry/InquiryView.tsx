@@ -4,10 +4,12 @@ import { Container } from '@hub-cnc/ui';
 import { t } from '../../i18n/t';
 import { InquiryForm } from './InquiryForm';
 export function InquiryView({
+  token,
   company,
   site,
   locale,
 }: {
+  token: string;
   company: Company;
   site: Site;
   locale: Locale;
@@ -16,7 +18,7 @@ export function InquiryView({
     <div className="bg-surface-subtle">
       <Container className="grid items-start gap-6 py-8 lg:grid-cols-3 lg:gap-8 lg:py-14">
         <div className="min-w-0 lg:col-span-2">
-          <InquiryForm locale={locale} limit={site.limit} response={site.response} />
+          <InquiryForm token={token} locale={locale} limit={site.limit} response={site.response} />
         </div>
         <aside className="grid gap-6">
           <div className="bg-surface-inverse p-7 text-text-on-inverse">
