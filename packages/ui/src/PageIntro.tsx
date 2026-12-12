@@ -1,12 +1,22 @@
 import { Container } from './Container';
-export function PageIntro({ title, lead }: { title: string; lead: string }) {
+export function PageIntro({
+  title,
+  lead,
+  variant = 'service',
+}: {
+  title: string;
+  lead: string;
+  variant?: 'service' | 'home';
+}) {
   return (
-    <section className="bg-surface-alt py-16 sm:py-24">
+    <section className="bg-surface-subtle py-8 sm:py-20">
       <Container>
-        <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-5xl">
+        <h1
+          className={`max-w-3xl text-title-mobile font-bold leading-mobile tracking-title text-balance ${variant === 'home' ? 'sm:text-display' : 'sm:text-title'} sm:leading-title`}
+        >
           {title}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg text-muted">{lead}</p>
+        <p className="mt-6 max-w-2xl text-lead text-text-secondary">{lead}</p>
       </Container>
     </section>
   );

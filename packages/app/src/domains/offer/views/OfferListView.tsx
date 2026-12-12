@@ -15,7 +15,7 @@ export function OfferListView({
 }) {
   return (
     <PageTemplate title={page.title} lead={page.lead}>
-      <Container className="pt-12">
+      <Container className="pt-8 sm:pt-18">
         <ul className="grid gap-6 sm:grid-cols-2">
           {offers.map((offer) => (
             <li key={offer.id}>

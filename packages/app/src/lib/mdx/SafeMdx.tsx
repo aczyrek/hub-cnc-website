@@ -2,7 +2,8 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { SafeBlock, SafeInline } from './safe-mdx';
 
-const LINK_CLASS = 'text-brand underline underline-offset-4';
+const LINK_CLASS =
+  'inline-flex min-h-touch min-w-touch items-center text-action-primary underline underline-offset-4';
 
 function Inline({ node }: { node: SafeInline }): ReactNode {
   if (node.type === 'text') return node.value;
@@ -43,7 +44,7 @@ function Block({ block }: { block: SafeBlock }) {
     const Heading = block.depth === 2 ? 'h2' : 'h3';
     return (
       <Heading
-        className={`text-ink font-semibold ${block.depth === 2 ? 'pt-4 text-2xl' : 'pt-2 text-xl'}`}
+        className={`text-text-primary font-semibold ${block.depth === 2 ? 'pt-4 text-2xl' : 'pt-2 text-xl'}`}
       >
         <Inlines nodes={block.children} />
       </Heading>

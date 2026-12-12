@@ -1,4 +1,15 @@
+export { Button } from './Button';
 export { Container, type ContainerProps } from './Container';
+export { DataTable } from './DataTable';
+export { ErrorSummary } from './ErrorSummary';
+export { FileDropzone } from './FileDropzone';
+export { Footer } from './Footer';
+export { FormField } from './FormField';
+export { Header } from './Header';
+export { MaterialChip } from './MaterialChip';
 export { PageIntro } from './PageIntro';
+export { PictureSlot } from './PictureSlot';
+export { ProcessSteps } from './ProcessSteps';
 export { Section } from './Section';
 export { SkipLink, type SkipLinkProps } from './SkipLink';
+export { StickyMobileCta } from './StickyMobileCta';

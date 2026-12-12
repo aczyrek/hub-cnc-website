@@ -7,7 +7,7 @@ export function OfferFacts({ facts }: { facts: OfferFact[] }) {
     <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
       {facts.map(({ term, value, note }) => (
         <div key={term} className="contents">
-          <dt className="font-semibold text-ink">{term}</dt>
+          <dt className="font-semibold text-text-primary">{term}</dt>
           <dd>
             {value}
             {note && <span className="block text-sm">{note}</span>}

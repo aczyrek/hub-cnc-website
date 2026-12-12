@@ -13,16 +13,16 @@ export function OfferCard({
 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
-    <article className="relative flex h-full flex-col rounded-lg border border-surface-alt bg-surface p-6 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus hover:border-brand">
+    <article className="relative flex h-full flex-col border border-border-default bg-surface-page p-6 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-action-primary hover:border-action-primary">
       <Heading className="text-xl font-semibold">
         <Link
           href={href}
-          className="text-brand underline underline-offset-4 after:absolute after:inset-0 focus:outline-none"
+          className="text-action-primary underline underline-offset-4 after:absolute after:inset-0 focus:outline-none"
         >
           {offer.title}
         </Link>
       </Heading>
-      <p className="mt-3 text-muted">{offer.lead}</p>
+      <p className="mt-3 text-text-muted">{offer.lead}</p>
     </article>
   );
 }

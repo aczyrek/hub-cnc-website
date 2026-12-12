@@ -11,9 +11,12 @@ export interface SiteHeaderProps {
 
 export function SiteHeader({ locale, siteName }: SiteHeaderProps) {
   return (
-    <header className="border-b border-surface-alt">
+    <header className="border-b border-border-default">
       <Container className="flex min-h-16 flex-wrap items-center justify-between gap-x-6 py-3">
-        <Link href={localizedPath('home', locale)} className="text-lg font-bold text-brand">
+        <Link
+          href={localizedPath('home', locale)}
+          className="inline-flex min-h-touch items-center text-lg font-bold text-action-primary"
+        >
           {siteName}
         </Link>
         <Navigation

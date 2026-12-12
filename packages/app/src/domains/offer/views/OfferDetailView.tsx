@@ -41,7 +41,7 @@ export function OfferDetailView({ offer, body, company, locale }: OfferDetailVie
         </Section>
       )}
       <Container className="pt-8">
-        <div className="max-w-2xl leading-7 text-muted">
+        <div className="max-w-2xl leading-7 text-text-muted">
           <SafeMdx blocks={body} />
         </div>
       </Container>

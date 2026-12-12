@@ -9,7 +9,7 @@ export function SkipLink({ targetId, label }: SkipLinkProps) {
   return (
     <a
       href={`#${targetId}`}
-      className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-4 focus:py-2 focus:text-ink focus:shadow-lg"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-surface-page focus:px-4 focus:py-2 focus:text-text-primary focus:min-h-touch"
     >
       {label}
     </a>

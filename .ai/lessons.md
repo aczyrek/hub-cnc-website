@@ -42,3 +42,4 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 
 ## Środowisko i wdrożenie
 - 2026-12-12 — W Storybooku 11 addon-vitest automatycznie ładuje preview i dodatki z main.ts. Ponowne wywołanie setProjectAnnotations w setupFiles przerywa testy.
+- 2026-12-12 — W testach Storybooka używaj natywnego DragEvent z DataTransfer do upuszczania plików. Po userEvent.upload nie nadpisuj input.files tą samą listą, bo biblioteka testowa udostępnia ją przez getter.
