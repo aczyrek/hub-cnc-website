@@ -1,0 +1,1036 @@
+01 - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Oferta / Krasne k. Rzeszowa
+  - heading "Toczenie CNC" [level=1]
+  - paragraph: Obróbka części z rysunku, wzoru lub zdjęcia. Wysyłka kurierem na terenie całej Polski.
+  - figure:
+    - img "Schemat poglądowy toczenia": Ø L
+    - text: Schemat poglądowy
+  - link "Zobacz park maszynowy →":
+    - /url: "#park"
+  - article:
+    - paragraph: Założenia do potwierdzenia
+    - heading "Zakres toczenia" [level=2]
+    - term: Maksymalna średnica i długość
+    - definition: Ø 350 mm × 800 mm
+    - term: Materiały
+    - definition: Stale C45, 42CrMo4, 1.4301, aluminium, mosiądz, brąz, POM, PA6
+    - term: Tolerancje i chropowatość
+    - definition: IT7–IT8 · ±0,02 mm · Ra 1,6
+    - term: Wielkość serii
+    - definition: 1–5000 szt. · optymalnie 10–500
+    - term: Wycena
+    - definition: Do 2 dni roboczych
+    - link "Wyślij rysunek do wyceny →":
+      - /url: "#formularz"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+02 - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Oferta / Krasne k. Rzeszowa
+  - heading "Toczenie CNC" [level=1]
+  - paragraph: Obróbka części z rysunku, wzoru lub zdjęcia. Wysyłka kurierem na terenie całej Polski.
+  - figure:
+    - img "Schemat poglądowy toczenia": Ø L
+    - text: Schemat poglądowy
+  - link "Zobacz park maszynowy →":
+    - /url: "#park"
+  - article:
+    - paragraph: Założenia do potwierdzenia
+    - heading "Zakres toczenia" [level=2]
+    - term: Maksymalna średnica i długość
+    - definition: Ø 350 mm × 800 mm
+    - term: Materiały
+    - definition: Stale C45, 42CrMo4, 1.4301, aluminium, mosiądz, brąz, POM, PA6
+    - term: Tolerancje i chropowatość
+    - definition: IT7–IT8 · ±0,02 mm · Ra 1,6
+    - term: Wielkość serii
+    - definition: 1–5000 szt. · optymalnie 10–500
+    - term: Wycena
+    - definition: Do 2 dni roboczych
+    - link "Wyślij rysunek do wyceny →":
+      - /url: "#formularz"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+03 - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: HUB-CNC / Części
+  - heading "Realizacje" [level=1]
+  - article:
+    - figure: Zdjęcie [DO UZUPEŁNIENIA]
+    - heading "Realizacja 01" [level=2]
+    - paragraph: Branża, materiał, seria i czas wykonania [DO UZUPEŁNIENIA]
+  - article:
+    - figure: Zdjęcie [DO UZUPEŁNIENIA]
+    - heading "Realizacja 02" [level=2]
+    - paragraph: Branża, materiał, seria i czas wykonania [DO UZUPEŁNIENIA]
+  - article:
+    - figure: Zdjęcie [DO UZUPEŁNIENIA]
+    - heading "Realizacja 03" [level=2]
+    - paragraph: Branża, materiał, seria i czas wykonania [DO UZUPEŁNIENIA]
+  - article:
+    - figure: Zdjęcie [DO UZUPEŁNIENIA]
+    - heading "Realizacja 04" [level=2]
+    - paragraph: Branża, materiał, seria i czas wykonania [DO UZUPEŁNIENIA]
+  - article:
+    - figure: Zdjęcie [DO UZUPEŁNIENIA]
+    - heading "Realizacja 05" [level=2]
+    - paragraph: Branża, materiał, seria i czas wykonania [DO UZUPEŁNIENIA]
+  - article:
+    - figure: Zdjęcie [DO UZUPEŁNIENIA]
+    - heading "Realizacja 06" [level=2]
+    - paragraph: Branża, materiał, seria i czas wykonania [DO UZUPEŁNIENIA]
+  - link "← Park maszynowy":
+    - /url: "#park"
+  - link "Przejdź do zapytania →":
+    - /url: "#formularz"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+04 - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Toczenie CNC / Wycena
+  - heading "Zapytanie ofertowe" [level=1]
+  - paragraph: Użyj fikcyjnych danych i plików testowych. Pola z * są wymagane.
+  - alert
+  - group "01 / Dane kontaktowe":
+    - text: 01 / Dane kontaktowe Imię *
+    - textbox "Imię *"
+    - text: E-mail *
+    - textbox "E-mail *"
+    - text: Firma
+    - textbox "Firma"
+    - text: Telefon
+    - textbox "Telefon"
+  - group "02 / Szczegóły części":
+    - text: 02 / Szczegóły części Usługa *
+    - combobox "Usługa *":
+      - option "Toczenie CNC" [selected]
+      - option "Inne"
+    - text: Opis * (20–5000 znaków)
+    - textbox "Opis * (20–5000 znaków)"
+    - text: Materiał
+    - textbox "Materiał"
+    - text: Liczba sztuk
+    - spinbutton "Liczba sztuk"
+    - text: Termin
+    - textbox "Termin"
+    - text: Skąd o nas wiesz?
+    - combobox "Skąd o nas wiesz?":
+      - option "Wybierz opcjonalnie" [selected]
+      - option "Wyszukiwarka"
+      - option "Polecenie"
+      - option "Oferteo"
+      - option "Inne"
+    - checkbox "Pilne (utrzymanie ruchu)"
+    - text: Pilne (utrzymanie ruchu)
+  - group "03 / Rysunek lub zdjęcie":
+    - text: 03 / Rysunek lub zdjęcie
+    - paragraph: Do 5 plików, łącznie 4 MB. PDF, STEP/STP, IGES/IGS, DXF, DWG, STL, JPG/JPEG, PNG. Większy plik możesz dosłać w odpowiedzi na potwierdzenie.
+    - text: Dodaj załączniki
+    - button "Dodaj załączniki"
+  - checkbox "Zgoda RODO * [DO UZUPEŁNIENIA]"
+  - text: Zgoda RODO * [DO UZUPEŁNIENIA]
+  - group: Polityka prywatności
+  - group: Test stanu wysyłki
+  - status
+  - link "← Realizacje":
+    - /url: "#prace"
+  - button "Wyślij zapytanie"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+invalid - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Toczenie CNC / Wycena
+  - heading "Zapytanie ofertowe" [level=1]
+  - paragraph: Użyj fikcyjnych danych i plików testowych. Pola z * są wymagane.
+  - alert:
+    - link "Podaj imię (minimum 2 znaki).":
+      - /url: "#imie"
+    - link "Podaj poprawny adres e-mail.":
+      - /url: "#email"
+    - link "Rozwiń opis do minimum 20 znaków.":
+      - /url: "#opis"
+    - link "Zaznacz zgodę RODO.":
+      - /url: "#consent"
+  - group "01 / Dane kontaktowe":
+    - text: 01 / Dane kontaktowe Imię *
+    - textbox "Imię *" [invalid]
+    - text: E-mail *
+    - textbox "E-mail *" [invalid]
+    - text: Firma
+    - textbox "Firma"
+    - text: Telefon
+    - textbox "Telefon"
+  - group "02 / Szczegóły części":
+    - text: 02 / Szczegóły części Usługa *
+    - combobox "Usługa *":
+      - option "Toczenie CNC" [selected]
+      - option "Inne"
+    - text: Opis * (20–5000 znaków)
+    - textbox "Opis * (20–5000 znaków)" [invalid]
+    - text: Materiał
+    - textbox "Materiał"
+    - text: Liczba sztuk
+    - spinbutton "Liczba sztuk"
+    - text: Termin
+    - textbox "Termin"
+    - text: Skąd o nas wiesz?
+    - combobox "Skąd o nas wiesz?":
+      - option "Wybierz opcjonalnie" [selected]
+      - option "Wyszukiwarka"
+      - option "Polecenie"
+      - option "Oferteo"
+      - option "Inne"
+    - checkbox "Pilne (utrzymanie ruchu)"
+    - text: Pilne (utrzymanie ruchu)
+  - group "03 / Rysunek lub zdjęcie":
+    - text: 03 / Rysunek lub zdjęcie
+    - paragraph: Do 5 plików, łącznie 4 MB. PDF, STEP/STP, IGES/IGS, DXF, DWG, STL, JPG/JPEG, PNG. Większy plik możesz dosłać w odpowiedzi na potwierdzenie.
+    - text: Dodaj załączniki
+    - button "Dodaj załączniki"
+  - checkbox "Zgoda RODO * [DO UZUPEŁNIENIA]" [invalid]
+  - text: Zgoda RODO * [DO UZUPEŁNIENIA]
+  - group: Polityka prywatności
+  - group: Test stanu wysyłki
+  - status
+  - link "← Realizacje":
+    - /url: "#prace"
+  - button "Wyślij zapytanie"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+duzy - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Toczenie CNC / Wycena
+  - heading "Zapytanie ofertowe" [level=1]
+  - paragraph: Użyj fikcyjnych danych i plików testowych. Pola z * są wymagane.
+  - alert:
+    - link "Przekroczono 4 MB. Usuń plik i doślij go później.":
+      - /url: "#upload"
+  - group "01 / Dane kontaktowe":
+    - text: 01 / Dane kontaktowe Imię *
+    - textbox "Imię *": Test
+    - text: E-mail *
+    - textbox "E-mail *": test@example.invalid
+    - text: Firma
+    - textbox "Firma"
+    - text: Telefon
+    - textbox "Telefon"
+  - group "02 / Szczegóły części":
+    - text: 02 / Szczegóły części Usługa *
+    - combobox "Usługa *":
+      - option "Toczenie CNC" [selected]
+      - option "Inne"
+    - text: Opis * (20–5000 znaków)
+    - textbox "Opis * (20–5000 znaków)": Proszę o wycenę części według rysunku.
+    - text: Materiał
+    - textbox "Materiał"
+    - text: Liczba sztuk
+    - spinbutton "Liczba sztuk"
+    - text: Termin
+    - textbox "Termin"
+    - text: Skąd o nas wiesz?
+    - combobox "Skąd o nas wiesz?":
+      - option "Wybierz opcjonalnie" [selected]
+      - option "Wyszukiwarka"
+      - option "Polecenie"
+      - option "Oferteo"
+      - option "Inne"
+    - checkbox "Pilne (utrzymanie ruchu)" [checked]
+    - text: Pilne (utrzymanie ruchu)
+    - paragraph: W pilnej sprawie zalecamy telefon [DO UZUPEŁNIENIA]. Możesz też wysłać formularz.
+  - group "03 / Rysunek lub zdjęcie":
+    - text: 03 / Rysunek lub zdjęcie
+    - paragraph: Do 5 plików, łącznie 4 MB. PDF, STEP/STP, IGES/IGS, DXF, DWG, STL, JPG/JPEG, PNG. Większy plik możesz dosłać w odpowiedzi na potwierdzenie.
+    - text: Dodaj załączniki
+    - button "Dodaj załączniki"
+    - text: test.pdf · 4000001 B
+    - button "Usuń test.pdf": Usuń
+    - text: Przekroczono 4 MB. Usuń plik i doślij go później.
+  - checkbox "Zgoda RODO * [DO UZUPEŁNIENIA]" [checked]
+  - text: Zgoda RODO * [DO UZUPEŁNIENIA]
+  - group: Polityka prywatności
+  - group: Test stanu wysyłki
+  - status
+  - link "← Realizacje":
+    - /url: "#prace"
+  - button "Wyślij zapytanie"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+format - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Toczenie CNC / Wycena
+  - heading "Zapytanie ofertowe" [level=1]
+  - paragraph: Użyj fikcyjnych danych i plików testowych. Pola z * są wymagane.
+  - alert:
+    - link "Usuń pusty plik lub plik w niedozwolonym formacie.":
+      - /url: "#upload"
+  - group "01 / Dane kontaktowe":
+    - text: 01 / Dane kontaktowe Imię *
+    - textbox "Imię *": Test
+    - text: E-mail *
+    - textbox "E-mail *": test@example.invalid
+    - text: Firma
+    - textbox "Firma"
+    - text: Telefon
+    - textbox "Telefon"
+  - group "02 / Szczegóły części":
+    - text: 02 / Szczegóły części Usługa *
+    - combobox "Usługa *":
+      - option "Toczenie CNC" [selected]
+      - option "Inne"
+    - text: Opis * (20–5000 znaków)
+    - textbox "Opis * (20–5000 znaków)": Proszę o wycenę części według rysunku.
+    - text: Materiał
+    - textbox "Materiał"
+    - text: Liczba sztuk
+    - spinbutton "Liczba sztuk"
+    - text: Termin
+    - textbox "Termin"
+    - text: Skąd o nas wiesz?
+    - combobox "Skąd o nas wiesz?":
+      - option "Wybierz opcjonalnie" [selected]
+      - option "Wyszukiwarka"
+      - option "Polecenie"
+      - option "Oferteo"
+      - option "Inne"
+    - checkbox "Pilne (utrzymanie ruchu)" [checked]
+    - text: Pilne (utrzymanie ruchu)
+    - paragraph: W pilnej sprawie zalecamy telefon [DO UZUPEŁNIENIA]. Możesz też wysłać formularz.
+  - group "03 / Rysunek lub zdjęcie":
+    - text: 03 / Rysunek lub zdjęcie
+    - paragraph: Do 5 plików, łącznie 4 MB. PDF, STEP/STP, IGES/IGS, DXF, DWG, STL, JPG/JPEG, PNG. Większy plik możesz dosłać w odpowiedzi na potwierdzenie.
+    - text: Dodaj załączniki
+    - button "Dodaj załączniki"
+    - text: test.txt · 3 B
+    - button "Usuń test.txt": Usuń
+    - text: Usuń pusty plik lub plik w niedozwolonym formacie.
+  - checkbox "Zgoda RODO * [DO UZUPEŁNIENIA]" [checked]
+  - text: Zgoda RODO * [DO UZUPEŁNIENIA]
+  - group: Polityka prywatności
+  - group: Test stanu wysyłki
+  - status
+  - link "← Realizacje":
+    - /url: "#prace"
+  - button "Wyślij zapytanie"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+pusty - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Toczenie CNC / Wycena
+  - heading "Zapytanie ofertowe" [level=1]
+  - paragraph: Użyj fikcyjnych danych i plików testowych. Pola z * są wymagane.
+  - alert:
+    - link "Usuń pusty plik lub plik w niedozwolonym formacie.":
+      - /url: "#upload"
+  - group "01 / Dane kontaktowe":
+    - text: 01 / Dane kontaktowe Imię *
+    - textbox "Imię *": Test
+    - text: E-mail *
+    - textbox "E-mail *": test@example.invalid
+    - text: Firma
+    - textbox "Firma"
+    - text: Telefon
+    - textbox "Telefon"
+  - group "02 / Szczegóły części":
+    - text: 02 / Szczegóły części Usługa *
+    - combobox "Usługa *":
+      - option "Toczenie CNC" [selected]
+      - option "Inne"
+    - text: Opis * (20–5000 znaków)
+    - textbox "Opis * (20–5000 znaków)": Proszę o wycenę części według rysunku.
+    - text: Materiał
+    - textbox "Materiał"
+    - text: Liczba sztuk
+    - spinbutton "Liczba sztuk"
+    - text: Termin
+    - textbox "Termin"
+    - text: Skąd o nas wiesz?
+    - combobox "Skąd o nas wiesz?":
+      - option "Wybierz opcjonalnie" [selected]
+      - option "Wyszukiwarka"
+      - option "Polecenie"
+      - option "Oferteo"
+      - option "Inne"
+    - checkbox "Pilne (utrzymanie ruchu)" [checked]
+    - text: Pilne (utrzymanie ruchu)
+    - paragraph: W pilnej sprawie zalecamy telefon [DO UZUPEŁNIENIA]. Możesz też wysłać formularz.
+  - group "03 / Rysunek lub zdjęcie":
+    - text: 03 / Rysunek lub zdjęcie
+    - paragraph: Do 5 plików, łącznie 4 MB. PDF, STEP/STP, IGES/IGS, DXF, DWG, STL, JPG/JPEG, PNG. Większy plik możesz dosłać w odpowiedzi na potwierdzenie.
+    - text: Dodaj załączniki
+    - button "Dodaj załączniki"
+    - text: test.pdf · 0 B
+    - button "Usuń test.pdf": Usuń
+    - text: Usuń pusty plik lub plik w niedozwolonym formacie.
+  - checkbox "Zgoda RODO * [DO UZUPEŁNIENIA]" [checked]
+  - text: Zgoda RODO * [DO UZUPEŁNIENIA]
+  - group: Polityka prywatności
+  - group: Test stanu wysyłki
+  - status
+  - link "← Realizacje":
+    - /url: "#prace"
+  - button "Wyślij zapytanie"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+liczba - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Toczenie CNC / Wycena
+  - heading "Zapytanie ofertowe" [level=1]
+  - paragraph: Użyj fikcyjnych danych i plików testowych. Pola z * są wymagane.
+  - alert:
+    - link "Usuń nadmiarowe pliki. Limit to 5.":
+      - /url: "#upload"
+  - group "01 / Dane kontaktowe":
+    - text: 01 / Dane kontaktowe Imię *
+    - textbox "Imię *": Test
+    - text: E-mail *
+    - textbox "E-mail *": test@example.invalid
+    - text: Firma
+    - textbox "Firma"
+    - text: Telefon
+    - textbox "Telefon"
+  - group "02 / Szczegóły części":
+    - text: 02 / Szczegóły części Usługa *
+    - combobox "Usługa *":
+      - option "Toczenie CNC" [selected]
+      - option "Inne"
+    - text: Opis * (20–5000 znaków)
+    - textbox "Opis * (20–5000 znaków)": Proszę o wycenę części według rysunku.
+    - text: Materiał
+    - textbox "Materiał"
+    - text: Liczba sztuk
+    - spinbutton "Liczba sztuk"
+    - text: Termin
+    - textbox "Termin"
+    - text: Skąd o nas wiesz?
+    - combobox "Skąd o nas wiesz?":
+      - option "Wybierz opcjonalnie" [selected]
+      - option "Wyszukiwarka"
+      - option "Polecenie"
+      - option "Oferteo"
+      - option "Inne"
+    - checkbox "Pilne (utrzymanie ruchu)" [checked]
+    - text: Pilne (utrzymanie ruchu)
+    - paragraph: W pilnej sprawie zalecamy telefon [DO UZUPEŁNIENIA]. Możesz też wysłać formularz.
+  - group "03 / Rysunek lub zdjęcie":
+    - text: 03 / Rysunek lub zdjęcie
+    - paragraph: Do 5 plików, łącznie 4 MB. PDF, STEP/STP, IGES/IGS, DXF, DWG, STL, JPG/JPEG, PNG. Większy plik możesz dosłać w odpowiedzi na potwierdzenie.
+    - text: Dodaj załączniki
+    - button "Dodaj załączniki"
+    - text: 0.pdf · 1 B
+    - button "Usuń 0.pdf": Usuń
+    - text: 1.pdf · 1 B
+    - button "Usuń 1.pdf": Usuń
+    - text: 2.pdf · 1 B
+    - button "Usuń 2.pdf": Usuń
+    - text: 3.pdf · 1 B
+    - button "Usuń 3.pdf": Usuń
+    - text: 4.pdf · 1 B
+    - button "Usuń 4.pdf": Usuń
+    - text: 5.pdf · 1 B
+    - button "Usuń 5.pdf": Usuń
+    - text: Usuń nadmiarowe pliki. Limit to 5.
+  - checkbox "Zgoda RODO * [DO UZUPEŁNIENIA]" [checked]
+  - text: Zgoda RODO * [DO UZUPEŁNIENIA]
+  - group: Polityka prywatności
+  - group: Test stanu wysyłki
+  - status
+  - link "← Realizacje":
+    - /url: "#prace"
+  - button "Wyślij zapytanie"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+pending - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Toczenie CNC / Wycena
+  - heading "Zapytanie ofertowe" [level=1]
+  - paragraph: Użyj fikcyjnych danych i plików testowych. Pola z * są wymagane.
+  - alert
+  - group "01 / Dane kontaktowe":
+    - text: 01 / Dane kontaktowe Imię *
+    - textbox "Imię *" [disabled]: Test
+    - text: E-mail *
+    - textbox "E-mail *" [disabled]: test@example.invalid
+    - text: Firma
+    - textbox "Firma" [disabled]
+    - text: Telefon
+    - textbox "Telefon" [disabled]
+  - group "02 / Szczegóły części":
+    - text: 02 / Szczegóły części Usługa *
+    - combobox "Usługa *" [disabled]:
+      - option "Toczenie CNC" [disabled] [selected]
+      - option "Inne" [disabled]
+    - text: Opis * (20–5000 znaków)
+    - textbox "Opis * (20–5000 znaków)" [disabled]: Proszę o wycenę części według rysunku.
+    - text: Materiał
+    - textbox "Materiał" [disabled]
+    - text: Liczba sztuk
+    - spinbutton "Liczba sztuk" [disabled]
+    - text: Termin
+    - textbox "Termin" [disabled]
+    - text: Skąd o nas wiesz?
+    - combobox "Skąd o nas wiesz?" [disabled]:
+      - option "Wybierz opcjonalnie" [disabled] [selected]
+      - option "Wyszukiwarka" [disabled]
+      - option "Polecenie" [disabled]
+      - option "Oferteo" [disabled]
+      - option "Inne" [disabled]
+    - checkbox "Pilne (utrzymanie ruchu)" [checked] [disabled]
+    - text: Pilne (utrzymanie ruchu)
+    - paragraph: W pilnej sprawie zalecamy telefon [DO UZUPEŁNIENIA]. Możesz też wysłać formularz.
+  - group "03 / Rysunek lub zdjęcie":
+    - text: 03 / Rysunek lub zdjęcie
+    - paragraph: Do 5 plików, łącznie 4 MB. PDF, STEP/STP, IGES/IGS, DXF, DWG, STL, JPG/JPEG, PNG. Większy plik możesz dosłać w odpowiedzi na potwierdzenie.
+    - text: Dodaj załączniki
+    - button "Dodaj załączniki" [disabled]
+    - text: test.pdf · 4000000 B
+    - button "Usuń test.pdf" [disabled]: Usuń
+    - text: "Liczba załączników: 1"
+  - checkbox "Zgoda RODO * [DO UZUPEŁNIENIA]" [checked] [disabled]
+  - text: Zgoda RODO * [DO UZUPEŁNIENIA]
+  - group: Polityka prywatności
+  - group: Test stanu wysyłki
+  - status: Wysyłanie…
+  - link "← Realizacje":
+    - /url: "#prace"
+  - button "Wyślij zapytanie" [disabled]
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+05 - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Symulacja / Potwierdzenie
+  - heading "Zapytanie wysłane" [level=1]
+  - article:
+    - heading "Numer zapytania TEST-001" [level=2]
+    - paragraph: "Toczenie CNC · Liczba załączników: 1"
+    - paragraph: Potwierdzenie wysłane e-mailem. Większy plik możesz dosłać w odpowiedzi.
+    - paragraph: Jeśli potwierdzenie nie dotrze, napisz na [DO UZUPEŁNIENIA]. W temacie wpisz numer zapytania.
+    - strong: To symulacja. Żadne dane ani pliki nie opuściły urządzenia.
+  - link "← Wróć do usługi":
+    - /url: "#usluga"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+reset - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- status: Wyczyszczono formularz.
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Oferta / Krasne k. Rzeszowa
+  - heading "Toczenie CNC" [level=1]
+  - paragraph: Obróbka części z rysunku, wzoru lub zdjęcia. Wysyłka kurierem na terenie całej Polski.
+  - figure:
+    - img "Schemat poglądowy toczenia": Ø L
+    - text: Schemat poglądowy
+  - link "Zobacz park maszynowy →":
+    - /url: "#park"
+  - article:
+    - paragraph: Założenia do potwierdzenia
+    - heading "Zakres toczenia" [level=2]
+    - term: Maksymalna średnica i długość
+    - definition: Ø 350 mm × 800 mm
+    - term: Materiały
+    - definition: Stale C45, 42CrMo4, 1.4301, aluminium, mosiądz, brąz, POM, PA6
+    - term: Tolerancje i chropowatość
+    - definition: IT7–IT8 · ±0,02 mm · Ra 1,6
+    - term: Wielkość serii
+    - definition: 1–5000 szt. · optymalnie 10–500
+    - term: Wycena
+    - definition: Do 2 dni roboczych
+    - link "Wyślij rysunek do wyceny →":
+      - /url: "#formularz"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+stale - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - heading "Strona niedostępna" [level=1]
+  - link "Wróć do toczenia CNC":
+    - /url: "#usluga"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+unknown - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - heading "Strona niedostępna" [level=1]
+  - link "Wróć do toczenia CNC":
+    - /url: "#usluga"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+failed - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Toczenie CNC / Wycena
+  - heading "Zapytanie ofertowe" [level=1]
+  - paragraph: Użyj fikcyjnych danych i plików testowych. Pola z * są wymagane.
+  - alert
+  - group "01 / Dane kontaktowe":
+    - text: 01 / Dane kontaktowe Imię *
+    - textbox "Imię *": Test
+    - text: E-mail *
+    - textbox "E-mail *": test@example.invalid
+    - text: Firma
+    - textbox "Firma"
+    - text: Telefon
+    - textbox "Telefon"
+  - group "02 / Szczegóły części":
+    - text: 02 / Szczegóły części Usługa *
+    - combobox "Usługa *":
+      - option "Toczenie CNC" [selected]
+      - option "Inne"
+    - text: Opis * (20–5000 znaków)
+    - textbox "Opis * (20–5000 znaków)": Proszę o wycenę części według rysunku.
+    - text: Materiał
+    - textbox "Materiał"
+    - text: Liczba sztuk
+    - spinbutton "Liczba sztuk"
+    - text: Termin
+    - textbox "Termin"
+    - text: Skąd o nas wiesz?
+    - combobox "Skąd o nas wiesz?":
+      - option "Wybierz opcjonalnie" [selected]
+      - option "Wyszukiwarka"
+      - option "Polecenie"
+      - option "Oferteo"
+      - option "Inne"
+    - checkbox "Pilne (utrzymanie ruchu)"
+    - text: Pilne (utrzymanie ruchu)
+  - group "03 / Rysunek lub zdjęcie":
+    - text: 03 / Rysunek lub zdjęcie
+    - paragraph: Do 5 plików, łącznie 4 MB. PDF, STEP/STP, IGES/IGS, DXF, DWG, STL, JPG/JPEG, PNG. Większy plik możesz dosłać w odpowiedzi na potwierdzenie.
+    - text: Dodaj załączniki
+    - button "Dodaj załączniki"
+    - text: "Liczba załączników: 0"
+  - checkbox "Zgoda RODO * [DO UZUPEŁNIENIA]" [checked]
+  - text: Zgoda RODO * [DO UZUPEŁNIENIA]
+  - group: Polityka prywatności
+  - group:
+    - text: Test stanu wysyłki Wynik symulacji
+    - combobox "Wynik symulacji":
+      - option "Przyjęcie" [selected]
+      - option "Błąd wysyłki"
+      - option "Nieznany wynik"
+      - option "Brak potwierdzenia e-mail"
+      - option "Blokada"
+  - status: Wysyłka nie powiodła się. Spróbuj ponownie. Telefon i e-mail [DO UZUPEŁNIENIA]
+  - link "← Realizacje":
+    - /url: "#prace"
+  - button "Spróbuj ponownie"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+uncertain - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Toczenie CNC / Wycena
+  - heading "Zapytanie ofertowe" [level=1]
+  - paragraph: Użyj fikcyjnych danych i plików testowych. Pola z * są wymagane.
+  - alert
+  - group "01 / Dane kontaktowe":
+    - text: 01 / Dane kontaktowe Imię *
+    - textbox "Imię *": Test
+    - text: E-mail *
+    - textbox "E-mail *": test@example.invalid
+    - text: Firma
+    - textbox "Firma"
+    - text: Telefon
+    - textbox "Telefon"
+  - group "02 / Szczegóły części":
+    - text: 02 / Szczegóły części Usługa *
+    - combobox "Usługa *":
+      - option "Toczenie CNC" [selected]
+      - option "Inne"
+    - text: Opis * (20–5000 znaków)
+    - textbox "Opis * (20–5000 znaków)": Proszę o wycenę części według rysunku.
+    - text: Materiał
+    - textbox "Materiał"
+    - text: Liczba sztuk
+    - spinbutton "Liczba sztuk"
+    - text: Termin
+    - textbox "Termin"
+    - text: Skąd o nas wiesz?
+    - combobox "Skąd o nas wiesz?":
+      - option "Wybierz opcjonalnie" [selected]
+      - option "Wyszukiwarka"
+      - option "Polecenie"
+      - option "Oferteo"
+      - option "Inne"
+    - checkbox "Pilne (utrzymanie ruchu)"
+    - text: Pilne (utrzymanie ruchu)
+  - group "03 / Rysunek lub zdjęcie":
+    - text: 03 / Rysunek lub zdjęcie
+    - paragraph: Do 5 plików, łącznie 4 MB. PDF, STEP/STP, IGES/IGS, DXF, DWG, STL, JPG/JPEG, PNG. Większy plik możesz dosłać w odpowiedzi na potwierdzenie.
+    - text: Dodaj załączniki
+    - button "Dodaj załączniki"
+    - text: "Liczba załączników: 0"
+  - checkbox "Zgoda RODO * [DO UZUPEŁNIENIA]" [checked]
+  - text: Zgoda RODO * [DO UZUPEŁNIENIA]
+  - group: Polityka prywatności
+  - group:
+    - text: Test stanu wysyłki Wynik symulacji
+    - combobox "Wynik symulacji":
+      - option "Przyjęcie" [selected]
+      - option "Błąd wysyłki"
+      - option "Nieznany wynik"
+      - option "Brak potwierdzenia e-mail"
+      - option "Blokada"
+  - status: Nie wiadomo, czy zapytanie TEST-002 dotarło. Ponowienie może utworzyć duplikat. Wybierz pliki ponownie. Telefon i e-mail [DO UZUPEŁNIENIA]
+  - link "← Realizacje":
+    - /url: "#prace"
+  - button "Ponów mimo ryzyka duplikatu"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+blocked - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Toczenie CNC / Wycena
+  - heading "Zapytanie ofertowe" [level=1]
+  - paragraph: Użyj fikcyjnych danych i plików testowych. Pola z * są wymagane.
+  - alert
+  - group "01 / Dane kontaktowe":
+    - text: 01 / Dane kontaktowe Imię *
+    - textbox "Imię *": Test
+    - text: E-mail *
+    - textbox "E-mail *": test@example.invalid
+    - text: Firma
+    - textbox "Firma"
+    - text: Telefon
+    - textbox "Telefon"
+  - group "02 / Szczegóły części":
+    - text: 02 / Szczegóły części Usługa *
+    - combobox "Usługa *":
+      - option "Toczenie CNC" [selected]
+      - option "Inne"
+    - text: Opis * (20–5000 znaków)
+    - textbox "Opis * (20–5000 znaków)": Proszę o wycenę części według rysunku.
+    - text: Materiał
+    - textbox "Materiał"
+    - text: Liczba sztuk
+    - spinbutton "Liczba sztuk"
+    - text: Termin
+    - textbox "Termin"
+    - text: Skąd o nas wiesz?
+    - combobox "Skąd o nas wiesz?":
+      - option "Wybierz opcjonalnie" [selected]
+      - option "Wyszukiwarka"
+      - option "Polecenie"
+      - option "Oferteo"
+      - option "Inne"
+    - checkbox "Pilne (utrzymanie ruchu)"
+    - text: Pilne (utrzymanie ruchu)
+  - group "03 / Rysunek lub zdjęcie":
+    - text: 03 / Rysunek lub zdjęcie
+    - paragraph: Do 5 plików, łącznie 4 MB. PDF, STEP/STP, IGES/IGS, DXF, DWG, STL, JPG/JPEG, PNG. Większy plik możesz dosłać w odpowiedzi na potwierdzenie.
+    - text: Dodaj załączniki
+    - button "Dodaj załączniki"
+    - text: "Liczba załączników: 0"
+  - checkbox "Zgoda RODO * [DO UZUPEŁNIENIA]" [checked]
+  - text: Zgoda RODO * [DO UZUPEŁNIENIA]
+  - group: Polityka prywatności
+  - group:
+    - text: Test stanu wysyłki Wynik symulacji
+    - combobox "Wynik symulacji":
+      - option "Przyjęcie" [selected]
+      - option "Błąd wysyłki"
+      - option "Nieznany wynik"
+      - option "Brak potwierdzenia e-mail"
+      - option "Blokada"
+  - status: Zapytanie nie zostało wysłane. Telefon i e-mail [DO UZUPEŁNIENIA]
+  - link "← Realizacje":
+    - /url: "#prace"
+  - button "Spróbuj ponownie"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]
+warning - link "Przejdź do treści":
+  - /url: "#main"
+- text: Prototyp prywatny · Dane robocze · Bez wysyłki
+- button "Zacznij od nowa"
+- banner:
+  - link "HUB-CNC":
+    - /url: "#usluga"
+  - navigation "Główna":
+    - link "Toczenie CNC":
+      - /url: "#usluga"
+    - link "Park maszynowy":
+      - /url: "#park"
+    - link "Realizacje":
+      - /url: "#prace"
+    - link "Wyślij rysunek do wyceny":
+      - /url: "#formularz"
+- main:
+  - paragraph: Symulacja / Potwierdzenie
+  - heading "Zapytanie wysłane" [level=1]
+  - article:
+    - heading "Numer zapytania TEST-004" [level=2]
+    - paragraph: "Toczenie CNC · Liczba załączników: 0"
+    - paragraph: Nie udało się wysłać potwierdzenia e-mail. Nie wysyłaj zapytania ponownie.
+    - paragraph: Jeśli potwierdzenie nie dotrze, napisz na [DO UZUPEŁNIENIA]. W temacie wpisz numer zapytania.
+    - strong: To symulacja. Żadne dane ani pliki nie opuściły urządzenia.
+  - link "← Wróć do usługi":
+    - /url: "#usluga"
+- contentinfo:
+  - strong: HUB-CNC
+  - text: Krasne 961A, 36-007 Krasne Telefon i e-mail [DO UZUPEŁNIENIA]

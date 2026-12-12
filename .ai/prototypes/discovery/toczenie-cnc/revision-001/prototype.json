@@ -1,0 +1,183 @@
+{
+  "format": "discovery-prototype-v1",
+  "skill": "om-mockup-prototype",
+  "slug": "toczenie-cnc",
+  "revision": 1,
+  "revisionPath": ".ai/prototypes/discovery/toczenie-cnc/revision-001",
+  "previousRevision": null,
+  "brief": ".ai/specs/2026-12-12-product-brief.md",
+  "flow": "Google → Toczenie CNC → park maszynowy → realizacje → zapytanie z rysunkiem → potwierdzenie",
+  "panelReport": null,
+  "verification": "passed",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "23b5573d3499d8566dc08ffcee883550474adff6e34c72701bf2f7c5e3679d48"
+    },
+    {
+      "path": "evidence/1440-01.png",
+      "sha256": "ae912d0fc54370c37ec968b2f8368601df49cd981749527bcb85cda52bb6eb8a"
+    },
+    {
+      "path": "evidence/1440-02.png",
+      "sha256": "173dd2b6dc22ab0df412e7fe416ce9bf1e5fe069c810216b4724f731d98aaeab"
+    },
+    {
+      "path": "evidence/1440-03.png",
+      "sha256": "3a905162b07b01fb43f5f347491b60cfb27758b9774335ed6a5310185a381574"
+    },
+    {
+      "path": "evidence/1440-04.png",
+      "sha256": "8e456b8d393ba8d75354f3b17378db22c59433f9f815f3c66a073ef7dfd548a7"
+    },
+    {
+      "path": "evidence/1440-05.png",
+      "sha256": "c7ad4dacfa30eff163b05df3efbb81aea9f9515de043ab3cee311267433bc827"
+    },
+    {
+      "path": "evidence/1440-blocked.png",
+      "sha256": "1d55d4d05d7c3b51ff1a77be8a11a8ee17d607c9f6817438d0f5fc76572d6c54"
+    },
+    {
+      "path": "evidence/1440-duzy.png",
+      "sha256": "f4dcab049bfaa434df94bd7496cc8fbe3a8858d1429a12a0a5543fb51ae445ed"
+    },
+    {
+      "path": "evidence/1440-failed.png",
+      "sha256": "aeb442ad4bf0decf1b92eee434f7e92097edfec0456b5ce14a2d54ab7dffd6e8"
+    },
+    {
+      "path": "evidence/1440-format.png",
+      "sha256": "4a410cb74af1746547d8ddb8ccc22ff8b7c840e5375fd79dc7b0b27713c5b263"
+    },
+    {
+      "path": "evidence/1440-invalid.png",
+      "sha256": "10a49236e5e15c691692ec1766b4b0173c11107b8da69ed17d5e383ccd7adcad"
+    },
+    {
+      "path": "evidence/1440-liczba.png",
+      "sha256": "9bb0c7725c926e037f0c96173562a0fc6e8d5dee7db9efdc7c57b3933884ac76"
+    },
+    {
+      "path": "evidence/1440-pending.png",
+      "sha256": "50b8799195ef2299d654a6012fb8005f8f8385372bbf2e208eff4f8053c4e48e"
+    },
+    {
+      "path": "evidence/1440-pusty.png",
+      "sha256": "ca90053734314ed46bb73bf20683bed093c20e341f1ef54fd26253140d35eb19"
+    },
+    {
+      "path": "evidence/1440-reset.png",
+      "sha256": "65927acbb4e7e27a012bf9c9a8356ed368e6fcdc1d32c3485037174413a9ae3e"
+    },
+    {
+      "path": "evidence/1440-snapshot.txt",
+      "sha256": "975efeaa239fc49a24ceac2fc9b32ffdc2388f8688c21ba342ff6d9cce4c8888"
+    },
+    {
+      "path": "evidence/1440-stale.png",
+      "sha256": "938f004726e9c84d9c845927301b550ac2e09cf56382d996089d0da559463a7b"
+    },
+    {
+      "path": "evidence/1440-uncertain.png",
+      "sha256": "41cbc0954001e50d57c50d02ee8f6ac2d55603f8d2c3a113be6eee3e1ae67641"
+    },
+    {
+      "path": "evidence/1440-unknown.png",
+      "sha256": "938f004726e9c84d9c845927301b550ac2e09cf56382d996089d0da559463a7b"
+    },
+    {
+      "path": "evidence/1440-warning.png",
+      "sha256": "82fc0ba94645a52a290881aa5f61aae219e6d3606f95e025cca0c0099d6397cf"
+    },
+    {
+      "path": "evidence/320-01.png",
+      "sha256": "fea4ebe98d41eaa1d4abc4891a15fea4afa79a2058a46e07c2f213f8d9de4ccd"
+    },
+    {
+      "path": "evidence/320-02.png",
+      "sha256": "c10d73da8359a8cbfc02977a308fc1eb5717c32e9bd89efe4d18335a213ede3f"
+    },
+    {
+      "path": "evidence/320-03.png",
+      "sha256": "9a53f367ce915775fbac7f881f5255157dbdd9f6a6ab2437f1b322c5ecf5960a"
+    },
+    {
+      "path": "evidence/320-04.png",
+      "sha256": "1e1ea4a9ecf6da1b60de74a1da8fa0e063fdbeb65c98ccac739fdb37149bb764"
+    },
+    {
+      "path": "evidence/320-05.png",
+      "sha256": "f3b8ee4df07cd0b4e1a4d368a1c3aba35df902f1723652d66035d1e04dfb72bf"
+    },
+    {
+      "path": "evidence/320-blocked.png",
+      "sha256": "90a5936c40b5aa69ffd16496d4889a5e444c67fe2ecd8b227cad8cee11ab494a"
+    },
+    {
+      "path": "evidence/320-duzy.png",
+      "sha256": "8ed2b7d7a9d59796cb7697e8980788f4dab840b9afdd4b716cfde86c257610d9"
+    },
+    {
+      "path": "evidence/320-failed.png",
+      "sha256": "2325fd141e87334bf0a6571781c74e4de64e9638b2089d247256c33d2f2257ff"
+    },
+    {
+      "path": "evidence/320-format.png",
+      "sha256": "4acad8727b10fbf6bc8787218cd902895cbe281ae03c2bec75bb3d623d7b17ac"
+    },
+    {
+      "path": "evidence/320-invalid.png",
+      "sha256": "c133c07ffc1c5ef2494a17b0a57891fc7f11012264c6361d602b5be4d670cc42"
+    },
+    {
+      "path": "evidence/320-liczba.png",
+      "sha256": "ce7a51e9271b170e8f8cddc72762905b53c555e024dc7ce8b0620ba8c7b2407a"
+    },
+    {
+      "path": "evidence/320-pending.png",
+      "sha256": "7558f1b52118efb80b35934a490da3216c1cb39f1157f34dcf111124d5ce02a4"
+    },
+    {
+      "path": "evidence/320-pusty.png",
+      "sha256": "2463e8ca4bf27b89d794f26b600758e8853e2f9726a325ebf10f09a930797ebe"
+    },
+    {
+      "path": "evidence/320-reset.png",
+      "sha256": "ee27a084581732512de8c9f1b7e197b5b180b3b54c300d92bf5f938c91632f11"
+    },
+    {
+      "path": "evidence/320-snapshot.txt",
+      "sha256": "975efeaa239fc49a24ceac2fc9b32ffdc2388f8688c21ba342ff6d9cce4c8888"
+    },
+    {
+      "path": "evidence/320-stale.png",
+      "sha256": "47296ed1272bd40910f8302000142fb9ab2aaff8f1b23df2408efc184befcafb"
+    },
+    {
+      "path": "evidence/320-uncertain.png",
+      "sha256": "f548dc63f4940fc3b4df48c72977851cbe608c5c1acfcefd4c29ab99cc2ec171"
+    },
+    {
+      "path": "evidence/320-unknown.png",
+      "sha256": "47296ed1272bd40910f8302000142fb9ab2aaff8f1b23df2408efc184befcafb"
+    },
+    {
+      "path": "evidence/320-warning.png",
+      "sha256": "8ee1e697eca805314d2af091e5dde8f9959b17c0035c88a44176ee885f2eb3c8"
+    },
+    {
+      "path": "index.html",
+      "sha256": "a726a77722010b7a55d88a2ff85c63ee7dd5eef88580cfec4411298c735a47a4"
+    }
+  ],
+  "sources": [
+    "9c11ca8:.ai/specs/2026-12-12-e01-page-primitives.md",
+    "9c11ca8:.ai/specs/2026-12-12-e04-inquiry.md",
+    "7b806e4:.ai/specs/2026-12-12-e02-offer.md",
+    "7b806e4:.ai/specs/2026-12-12-e03-credibility.md",
+    "7b806e4:.ai/specs/2026-12-12-e05-contact.md",
+    "packages/ui/src/Container.tsx",
+    "packages/ui/src/SkipLink.tsx"
+  ]
+}
