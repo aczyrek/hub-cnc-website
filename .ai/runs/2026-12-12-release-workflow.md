@@ -28,13 +28,13 @@ Ryzyka: ochrona gałęzi może blokować push `GITHUB_TOKEN` (wtedy trzeba doda�
 
 ### Phase 1: Skrypt wydania
 
-- [ ] 1.1 scripts/release.mjs z testami
-- [ ] 1.2 CHANGELOG.md i wersja w root package.json
+- [x] 1.1 scripts/release.mjs z testami — 7356dca
+- [x] 1.2 CHANGELOG.md i wersja w root package.json
 
 ### Phase 2: Workflow i dokumentacja
 
-- [ ] 2.1 .github/workflows/release.yml
-- [ ] 2.2 Opis wydawania w README.md
+- [x] 2.1 .github/workflows/release.yml
+- [x] 2.2 Opis wydawania w README.md
 
 ---
 
@@ -47,3 +47,9 @@ Do zrobienia: fazy 1 i 2.
 Zakres: `scripts/release.mjs` (wersja, podbicie `package.json`, przeniesienie `[Unreleased]` w `CHANGELOG.md`, notatki, `GITHUB_OUTPUT`) i `scripts/release.test.mjs`.
 Decyzje/pułapki: bez nowych zależności (czysty Node 24: `globSync`, `parseArgs`). Własna wersja musi być poprawnym semver i większa od obecnej, przez co nie da się cofnąć ani powtórzyć wersji. Pusta sekcja `[Unreleased]` przerywa wydanie. Weryfikacja: `node --test scripts/release.test.mjs` 8/8, `biome ci scripts/` OK.
 Do zrobienia: `CHANGELOG.md`, wersja w root, workflow, README.
+
+### 2026-12-12
+Zakres: `CHANGELOG.md` (Keep a Changelog, `[Unreleased]` z dotychczasowym zakresem), `version: 0.0.0` w root `package.json`, `.github/workflows/release.yml`, sekcja „Wydania” w `README.md`, wniosek o actionlint.
+Decyzje/pułapki: dane wejściowe trafiają do skryptu przez `env`, nie przez `${{ }}` w `run`. Tag sprawdzany lokalnie i na `origin`, a `git push --atomic` bez `--force` dodatkowo odrzuca tag, który pojawił się w międzyczasie. `concurrency: release`, zadanie tylko z gałęzi. Workflow nie był uruchomiony w GitHub Actions (możliwe dopiero po scaleniu; ochrona gałęzi może blokować push `GITHUB_TOKEN`).
+Weryfikacja: `pnpm verify` OK (node --test 12/12, Vitest 50/50, build, E2E 56/56), `check:design-tokens` OK, `test:storybook` 2/2, actionlint OK, Semgrep (github-actions, javascript, secrets) 0 znalezisk, symulacja `--bump minor` lokalnie: 5 manifestów 0.1.0, changelog i notatki poprawne, `biome ci .` OK (cofnięta).
+Do zrobienia: przegląd PR.
