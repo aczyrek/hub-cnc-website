@@ -5,6 +5,7 @@ Tutaj przechowujemy specyfikacje w podejściu Spec-Driven Development. Zasady op
 - `YYYY-MM-DD-slug.md` w tym katalogu to specyfikacje aktywne (`draft`, `approved`, `in-progress`).
 - `implemented/` zawiera specyfikacje zrealizowane w całości (`implemented`).
 - `archive/` zawiera specyfikacje porzucone lub zastąpione (`archived`).
+- `capabilities/<capability>.md` przechowuje aktualne wymagania i scenariusze po zarchiwizowaniu delty z wdrożonej specyfikacji, razem z testami, które je utrwalają.
 
 Pliki przenosisz poleceniem `git mv` i nigdy ich nie usuwasz.
 

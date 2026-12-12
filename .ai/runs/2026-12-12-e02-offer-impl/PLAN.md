@@ -1,7 +1,7 @@
 # E02 — oferta, faza 2 (O1: strona główna)
 
-Status: in-progress
-Spec: [.ai/specs/2026-12-12-e02-offer.md](../../specs/2026-12-12-e02-offer.md)
+Status: complete
+Spec: [.ai/specs/implemented/2026-12-12-e02-offer.md](../../specs/implemented/2026-12-12-e02-offer.md)
 Dziennik: [.ai/runs/2026-12-12-e02-offer-impl.md](../2026-12-12-e02-offer-impl.md)
 Branch: feat/e02-offer-home (baza: ai-workflow-structure)
 
@@ -10,8 +10,8 @@ Branch: feat/e02-offer-home (baza: ai-workflow-structure)
 | Phase | Step | Title | Exec | Status | Commit |
 | --- | --- | --- | --- | --- | --- |
 | 2 | 2.1 | Utrwalić obecny h1, opis i kontakt strony głównej w pages.spec.ts | inline | done | bfde866 |
-| 2 | 2.2 | Rozszerzyć HomeView o ofertę, liczby, opcjonalne karty E03, link E04 i kontakt | inline | done | (ten commit) |
-| 2 | 2.3 | Zarchiwizować deltę w capabilities/offer.md, zamknąć specyfikację | inline | todo | |
+| 2 | 2.2 | Rozszerzyć HomeView o ofertę, liczby, opcjonalne karty E03, link E04 i kontakt | inline | done | 5b841c2 |
+| 2 | 2.3 | Zarchiwizować deltę w capabilities/offer.md, zamknąć specyfikację | inline | done | (ten commit) |
 
 ## Cel
 
