@@ -83,6 +83,21 @@ test('home keeps its headline, description and direct contact without a quote li
     '/oferta/',
   );
   await expect(page.getByRole('contentinfo')).toContainText('Krasne 961A');
+  // E02 O1: published services, the working range in numbers and direct contact.
+  const services = main.getByRole('region', { name: 'Usługi CNC' });
+  await expect(services.getByRole('heading', { level: 3 })).toHaveText([
+    'Toczenie CNC',
+    'Dorabianie części zamiennych',
+  ]);
+  await expect(services.getByRole('link', { name: 'Frezowanie CNC' })).toHaveCount(0);
+  const facts = main.getByRole('region', { name: 'Zakres obróbki w liczbach' });
+  await expect(facts.locator('dd')).toHaveText(['350 mm', '800 mm', '1–5000 szt.']);
+  await expect(main.getByRole('region', { name: 'Kontakt' })).toBeVisible();
+  // E03 is not live yet: an empty gallery is omitted.
+  await expect(main.getByRole('region', { name: 'Wybrane realizacje' })).toHaveCount(0);
+  await services.getByRole('link', { name: 'Dorabianie części zamiennych' }).click();
+  await expect(page).toHaveURL('/oferta/dorabianie-czesci/');
+  await page.goto('/');
   // E04 is not live yet: no link may lead to a quote form.
   await expect(page.locator('a[href*="wycen"], a[href*="zapytanie"]')).toHaveCount(0);
 });

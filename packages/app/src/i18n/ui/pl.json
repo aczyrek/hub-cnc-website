@@ -5,6 +5,12 @@
   "nav.offer": "Oferta",
   "home.services": "Usługi CNC",
   "home.offerLink": "Zobacz całą ofertę",
+  "home.servicesLead": "Obrabiamy części dla działów produkcji i dorabiamy części zamienne dla utrzymania ruchu.",
+  "home.facts": "Zakres obróbki w liczbach",
+  "home.projects": "Wybrane realizacje",
+  "home.contact": "Kontakt",
+  "home.contactLead": "Zadzwoń lub napisz w sprawie wyceny. Przy pilnej awarii najlepiej zadzwoń.",
+  "home.inquiry": "Wyślij zapytanie ofertowe",
   "footer.taxId": "NIP",
   "footer.contactHeading": "Kontakt",
   "footer.hoursHeading": "Godziny pracy",
@@ -19,5 +25,5 @@
   "offer.pieces": "szt.",
   "offer.contact": "Kontakt w sprawie usługi",
   "offer.contactLead": "Zadzwoń lub napisz. Do pierwszego kontaktu nie musisz dołączać rysunku ani pliku CAD.",
-  "offer.contactFooter": "Adres zakładu i dane kontaktowe znajdziesz też w stopce strony."
+  "contact.footerNote": "Adres zakładu i dane kontaktowe znajdziesz też w stopce strony."
 }

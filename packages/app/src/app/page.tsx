@@ -1,4 +1,4 @@
-import { getCompany } from '@hub-cnc/content';
+import { getCompany, listOffers } from '@hub-cnc/content';
 import { buildMetadata, DEFAULT_LOCALE as locale, localizedPath } from '@hub-cnc/core';
 import { localBusiness } from '../domains/company/local-business';
 import { env } from '../env';
@@ -22,7 +22,8 @@ export default function HomePage() {
       <script type="application/ld+json">
         {localBusiness(company, new URL(path, env.SITE_URL).href)}
       </script>
-      <HomeView company={company} locale={locale} />
+      {/* E03 projects and the E04 inquiry link are passed here once those epics ship. */}
+      <HomeView company={company} offers={listOffers(locale)} locale={locale} />
     </>
   );
 }
