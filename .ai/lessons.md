@@ -30,5 +30,8 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 
 - 2026-12-12 — Rozdzielaj zakres wdrożenia epiku od wymagań kolejnych epików użytych do weryfikacji wspólnych prymitywów (E01–E05).
 
+- 2026-12-12 — W testach E2E adresy z `sitemap.xml` zamieniaj na ścieżki (`new URL(loc).pathname`), bo `<loc>` zawiera origin witryny, a nie port serwera Playwright.
+- 2026-12-12 — Zanim napiszesz test E2E ścieżki z zadania, sprawdź w kodzie i na gałęziach, czy funkcja jest wdrożona; spec `approved` nie oznacza istniejącej trasy (E04 nie miał jeszcze `/wycena/`).
+
 ## Środowisko i wdrożenie
 - 2026-12-12 — W Storybooku 11 addon-vitest automatycznie ładuje preview i dodatki z main.ts. Ponowne wywołanie setProjectAnnotations w setupFiles przerywa testy.
