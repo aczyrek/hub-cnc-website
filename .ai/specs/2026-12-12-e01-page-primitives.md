@@ -8,9 +8,15 @@ Extends: .ai/specs/2026-12-12-product-brief.md
 Extends: .ai/specs/2026-12-12-nextjs-monorepo.md
 Extends: .ai/specs/2026-12-12-engineering-standards.md
 
+## Pierwszy przekrój (#20)
+
+Na prośbę użytkownika pierwsza faza obejmuje wspólny layout, nawigację, stopkę, metadane stron i LocalBusiness na home oraz jedną usługę „Toczenie CNC” pod /uslugi/toczenie-cnc/. Treść usługi pochodzi z walidowanego JSON w packages/content. Komponenty PageIntro, Section i tokeny motywu należą do packages/ui. Aplikacja składa je z danymi domenowymi. Do czasu potwierdzenia brakujących danych firmy pomijamy je w stopce i JSON-LD. Warunki publikacji pozostają w mocy.
+
+Pozostała część E01, w tym polityka, sitemap, robots i rozróżnienie środowisk, pozostaje do realizacji.
+
 ## Cel i zakres
 
-Na stronie głównej, w polityce prywatności i na 404 odwiedzający znajdzie kontakt oraz działające linki. Pierwszym dokumentem będzie polityka. Oferta, realizacje, park maszynowy i formularz należą do kolejnych epików. [E04](2026-12-12-e04-inquiry.md) doda link do wyceny i rozszerzy politykę wraz z publikacją formularza.
+Na stronie głównej, w polityce prywatności i na 404 odwiedzający znajdzie kontakt oraz działające linki. Pierwszym dokumentem MDX będzie polityka. Pozostała oferta, realizacje, park maszynowy i formularz należą do kolejnych epików. [E04](2026-12-12-e04-inquiry.md) doda link do wyceny i rozszerzy politykę wraz z publikacją formularza.
 
 ## Architektura
 

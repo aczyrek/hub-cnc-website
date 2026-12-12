@@ -16,36 +16,52 @@ export function CompanyContact({ company, locale }: CompanyContactProps) {
           {t(locale, 'footer.contactHeading')}
         </h2>
         <address className="mt-2 not-italic text-muted">
-          {company.legalName}
+          {company.legalName ?? company.name}
           <br />
           {address.street}
           <br />
           {address.postalCode} {address.city}
-          <br />
-          <a className="inline-block py-1 text-brand underline" href={`mailto:${company.email}`}>
-            {company.email}
-          </a>
-          <br />
-          <a
-            className="inline-block py-1 text-brand underline"
-            href={`tel:${company.phone.replace(/\s/g, '')}`}
-          >
-            {company.phone}
-          </a>
+          {company.taxId && (
+            <div>
+              {t(locale, 'footer.taxId')} {company.taxId}
+            </div>
+          )}
+          {company.email && (
+            <div>
+              <a
+                className="inline-block py-1 text-brand underline"
+                href={`mailto:${company.email}`}
+              >
+                {company.email}
+              </a>
+            </div>
+          )}
+          {company.phone && (
+            <div>
+              <a
+                className="inline-block py-1 text-brand underline"
+                href={`tel:${company.phone.replace(/\s/g, '')}`}
+              >
+                {company.phone}
+              </a>
+            </div>
+          )}
         </address>
       </section>
-      <section aria-labelledby="footer-hours">
-        <h2 id="footer-hours" className="font-semibold">
-          {t(locale, 'footer.hoursHeading')}
-        </h2>
-        <ul className="mt-2 text-muted">
-          {company.openingHours.map((hours) => (
-            <li key={hours.days}>
-              {hours.days}: {hours.opens}–{hours.closes}
-            </li>
-          ))}
-        </ul>
-      </section>
+      {company.openingHours && (
+        <section aria-labelledby="footer-hours">
+          <h2 id="footer-hours" className="font-semibold">
+            {t(locale, 'footer.hoursHeading')}
+          </h2>
+          <ul className="mt-2 text-muted">
+            {company.openingHours.map((hours) => (
+              <li key={hours.days}>
+                {hours.days}: {hours.opens}–{hours.closes}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

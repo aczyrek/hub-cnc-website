@@ -1,7 +1,28 @@
 import { getCompany } from '@hub-cnc/content';
-import { DEFAULT_LOCALE } from '@hub-cnc/core';
+import { buildMetadata, DEFAULT_LOCALE as locale, localizedPath } from '@hub-cnc/core';
+import { localBusiness } from '../domains/company/local-business';
+import { env } from '../env';
 import { HomeView } from '../views/HomeView';
 
+const path = localizedPath('home', locale);
+export function generateMetadata() {
+  const company = getCompany(locale);
+  return buildMetadata({
+    seo: company.seo,
+    siteUrl: env.SITE_URL,
+    path,
+    siteName: company.name,
+    locale: 'pl_PL',
+  });
+}
 export default function HomePage() {
-  return <HomeView company={getCompany(DEFAULT_LOCALE)} locale={DEFAULT_LOCALE} />;
+  const company = getCompany(locale);
+  return (
+    <>
+      <script type="application/ld+json">
+        {localBusiness(company, new URL(path, env.SITE_URL).href)}
+      </script>
+      <HomeView company={company} locale={locale} />
+    </>
+  );
 }

@@ -258,6 +258,9 @@ importers:
       playwright:
         specifier: 1.65.2
         version: 1.65.2
+      schema-dts:
+        specifier: 1.1.5
+        version: 1.1.5
       storybook:
         specifier: 11.0.2
         version: 11.0.2(@types/react@19.3.3)(react@19.3.1)
@@ -1685,6 +1688,9 @@ packages:
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
+  schema-dts@1.1.5:
+    resolution: {integrity: sha512-RJr9EaCmsLzBX2NDiO5Z3ux2BVosNZN5jo0gWgsyKvxKIUL5R3swNvoorulAeL9kLB0iTSX7V6aokhla2m7xbg==}
+
   semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
@@ -2895,6 +2901,8 @@ snapshots:
       '@rolldown/binding-win32-x64-msvc': 1.4.0
 
   scheduler@0.28.0: {}
+
+  schema-dts@1.1.5: {}
 
   semver@7.8.6:
     optional: true

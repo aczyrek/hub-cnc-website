@@ -29,3 +29,9 @@ Do zrobienia: nic
 Zakres: sprawdzenie metadanych home, stopki i powrotu przez nawigację z 404 przed zmianą aplikacji.
 Decyzje i kontrola: zatwierdzono przekrój z jedną usługą. Bazowy pnpm verify przeszedł (Biome, typy, 4 testy skryptów, 13 Vitest, build i 18 E2E).
 Do zrobienia: strona usługi, wspólne UI, dane firmy, SEO i weryfikacja.
+
+### 2026-12-12 — #20, pionowy przekrój
+Zakres: rozszerzenie E01 na życzenie użytkownika o Toczenie CNC, dane, tokeny i komponenty UI, nawigacja, stopka, SEO. Pełna E01 pozostaje otwarta.
+Decyzje: schema-dts 1.1.5 sprawdza typ LocalBusiness bez kodu w przeglądarce. Pominięto niepotwierdzone dane. Wnioski o Turbopack i aria-current w lessons.md.
+Kontrola: po poprawieniu importu CSS, izolacji server-only w teście i stylu linku przeszły Biome, typy, 4 testy skryptów, 15 Vitest, build, 24 E2E z axe, tokeny i 2 Storybook. Chromium 390 i 1440 px, formularza E04 jeszcze nie ma.
+Do zrobienia: nic

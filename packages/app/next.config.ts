@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { NextConfig } from 'next';
 
 // Baseline headers from the engineering standards (12.5). CSP with script hashes/nonces comes in phase 4.
@@ -9,7 +10,14 @@ const securityHeaders = [
   { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
 ];
 
+// Browser theme metadata needs a literal color and cannot resolve CSS variables.
+const themeColor = readFileSync(require.resolve('@hub-cnc/ui/tokens.css'), 'utf8').match(
+  /--color-brand:\s*([^;]+)/,
+)?.[1];
+if (!themeColor) throw new Error('Missing --color-brand in tokens.css');
+
 const nextConfig: NextConfig = {
+  env: { THEME_COLOR: themeColor },
   reactStrictMode: true,
   poweredByHeader: false,
   trailingSlash: true,

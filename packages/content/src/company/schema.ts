@@ -10,7 +10,7 @@ const openingHoursSchema = z.object({
 
 export const companySchema = z.object({
   name: z.string().min(1),
-  legalName: z.string().min(1),
+  legalName: z.string().min(1).optional(),
   /** Polish NIP, 10 digits; optional until the company provides it. */
   taxId: z
     .string()
@@ -24,9 +24,12 @@ export const companySchema = z.object({
     city: z.string().min(1),
     country: z.string().length(2),
   }),
-  email: z.email(),
-  phone: z.string().regex(/^\+?[\d\s-]{7,20}$/),
-  openingHours: z.array(openingHoursSchema).min(1),
+  email: z.email().optional(),
+  phone: z
+    .string()
+    .regex(/^\+?[\d\s-]{7,20}$/)
+    .optional(),
+  openingHours: z.array(openingHoursSchema).min(1).optional(),
   seo: seoSchema,
 });
 

@@ -1,0 +1,15 @@
+/*
+ * Design tokens. Contrast checked at definition time (WCAG 2.2 AA):
+ * ink/surface 17.9:1, muted/surface 8.0:1, brand/surface 7.8:1,
+ * muted/surface-alt 7.2:1, surface/brand-strong 10.7:1, focus ring/surface 7.8:1.
+ */
+@theme {
+  --color-surface: #ffffff;
+  --color-surface-alt: #f1f4f8;
+  --color-ink: #10181f;
+  --color-muted: #47525e;
+  --color-brand: #0b5394;
+  --color-brand-strong: #083f72;
+  --color-focus: #0b5394;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
