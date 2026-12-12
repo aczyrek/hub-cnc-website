@@ -1,0 +1,112 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!**/.ai", "!**/*.md", "!**/next-env.d.ts"] },
+  "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "suspicious": { "noExplicitAny": "error" },
+      "style": { "noNonNullAssertion": "error", "noDefaultExport": "error" }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "**/*.config.ts",
+        "**/*.config.mjs",
+        "packages/app/src/app/**/page.tsx",
+        "packages/app/src/app/**/layout.tsx",
+        "packages/app/src/app/**/not-found.tsx"
+      ],
+      "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+    },
+    {
+      "includes": ["packages/core/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react",
+                      "react/**",
+                      "react-dom",
+                      "react-dom/**",
+                      "next",
+                      "next/**",
+                      "node:*"
+                    ],
+                    "message": "@hub-cnc/core is framework-agnostic pure TS: no React, Next.js or Node APIs."
+                  },
+                  {
+                    "group": ["@hub-cnc/*"],
+                    "message": "@hub-cnc/core is the bottom layer and must not import other workspace packages."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/content/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**", "next", "next/**"],
+                    "message": "@hub-cnc/content holds schemas and loaders only; rendering belongs to @hub-cnc/app."
+                  },
+                  {
+                    "group": ["@hub-cnc/ui", "@hub-cnc/app"],
+                    "message": "@hub-cnc/content may depend only on @hub-cnc/core."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@hub-cnc/content", "@hub-cnc/app"],
+                    "message": "@hub-cnc/ui has no domain knowledge; domain components live in packages/app/src/domains."
+                  },
+                  {
+                    "group": ["next", "next/**"],
+                    "message": "@hub-cnc/ui is framework-agnostic React; pass Next.js primitives in as props."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/content/vitest.config.ts", "packages/app/**/*.test.ts"],
+      "linter": { "rules": { "style": { "noRestrictedImports": "off" } } }
+    }
+  ]
+}

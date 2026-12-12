@@ -1,0 +1,5 @@
+packages:
+  - packages/*
+
+# Protects against freshly hijacked package versions (engineering standards, 12.9).
+minimumReleaseAge: 4320
