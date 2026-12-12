@@ -53,6 +53,7 @@ jobs:
 
       - name: Run Storybook accessibility tests
         run: pnpm test:storybook
+      - run: pnpm build:storybook
 
   # SAST, see docs/security/threat-model.md („Skany w CI”). Rules come from the Semgrep registry at
   # run time; the engine is pinned by image digest. Any finding fails the job.

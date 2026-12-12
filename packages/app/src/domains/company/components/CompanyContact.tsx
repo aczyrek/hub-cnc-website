@@ -15,7 +15,7 @@ export function CompanyContact({ company, locale }: CompanyContactProps) {
         <h2 id="footer-contact" className="font-semibold">
           {t(locale, 'footer.contactHeading')}
         </h2>
-        <address className="mt-2 not-italic text-muted">
+        <address className="mt-2 not-italic text-text-muted">
           {company.legalName ?? company.name}
           <br />
           {address.street}
@@ -29,7 +29,7 @@ export function CompanyContact({ company, locale }: CompanyContactProps) {
           {company.email && (
             <div>
               <a
-                className="inline-block py-1 text-brand underline"
+                className="inline-block min-h-touch min-w-touch py-1 text-action-primary underline"
                 href={`mailto:${company.email}`}
               >
                 {company.email}
@@ -39,7 +39,7 @@ export function CompanyContact({ company, locale }: CompanyContactProps) {
           {company.phone && (
             <div>
               <a
-                className="inline-block py-1 text-brand underline"
+                className="inline-block min-h-touch min-w-touch py-1 text-action-primary underline"
                 href={`tel:${company.phone.replace(/\s/g, '')}`}
               >
                 {company.phone}
@@ -53,7 +53,7 @@ export function CompanyContact({ company, locale }: CompanyContactProps) {
           <h2 id="footer-hours" className="font-semibold">
             {t(locale, 'footer.hoursHeading')}
           </h2>
-          <ul className="mt-2 text-muted">
+          <ul className="mt-2 text-text-muted">
             {company.openingHours.map((hours) => (
               <li key={hours.days}>
                 {hours.days}: {hours.opens}–{hours.closes}

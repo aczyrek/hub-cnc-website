@@ -3,19 +3,3 @@
 
 /* Generic components live in @hub-cnc/ui; Tailwind must scan them too. */
 @source "../../../ui/src";
-
-@layer base {
-  html {
-    /* Keeps focused elements clear of a future sticky header (WCAG 2.4.11). */
-    scroll-padding-top: 5rem;
-  }
-
-  body {
-    @apply bg-surface font-sans text-ink antialiased;
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-}

@@ -28,10 +28,16 @@ const securityHeaders = (isDev: boolean) => [
 ];
 
 // Browser theme metadata needs a literal color and cannot resolve CSS variables.
-const themeColor = readFileSync(require.resolve('@hub-cnc/ui/tokens.css'), 'utf8').match(
-  /--color-brand:\s*([^;]+)/,
-)?.[1];
-if (!themeColor) throw new Error('Missing --color-brand in tokens.css');
+const tokens = readFileSync(require.resolve('@hub-cnc/ui/tokens.css'), 'utf8');
+const colors = new Map(
+  Array.from(
+    tokens.matchAll(/(--[\w-]+):\s*(#[\da-f]{6});/gi),
+    ([, key, value]) => [key, value] as const,
+  ),
+);
+const action = tokens.match(/--color-action-primary:\s*var\((--[\w-]+)\)/)?.[1];
+const themeColor = action && colors.get(action);
+if (!themeColor) throw new Error('Cannot resolve --color-action-primary in tokens.css');
 
 const nextConfig = (phase: string): NextConfig => ({
   env: { THEME_COLOR: themeColor },

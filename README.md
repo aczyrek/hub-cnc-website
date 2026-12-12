@@ -83,3 +83,11 @@ Jeśli tag został wypchnięty, a krok publikacji Release się nie udał, ponown
 ## Praca z agentami AI
 
 Zasady dla agentów są w [AGENTS.md](AGENTS.md), a specyfikacje, dzienniki zadań i wnioski w katalogu `.ai/`.
+
+## System wizualny
+
+Z katalogu głównego uruchom `corepack pnpm storybook` (port 6006). Zakładka Docs pokazuje użycie i ograniczenia komponentów. Aplikacja ładuje IBM Plex przez next/font, a Storybook używa lokalnych plików Fontsource. Kolory, typografia i odstępy pochodzą z `packages/ui/src/tokens.css`.
+
+- `corepack pnpm check:design-tokens` sprawdza klasy Tailwind i wartości w kodzie app i ui. Klucze liczbowe `--spacing-*` określają dozwolone kroki co 4 px.
+- `corepack pnpm test:storybook` uruchamia interakcje i axe w Chromium na desktopie i telefonie. Wymaga Chromium z Playwrighta.
+- `corepack pnpm build:storybook` buduje katalog statyczny w `packages/ui/storybook-static`.

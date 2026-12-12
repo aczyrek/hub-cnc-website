@@ -42,3 +42,24 @@ test('checks logical properties and React spacing keys', () => {
     ['3px', '7px', '5px'],
   );
 });
+
+test('restricts utilities, React numbers and rem to the handoff scale', () => {
+  assert.deepEqual(scan('md:py-18 p-5 gap-x-7 mt-14 mb-20 -mx-4 px-[2rem]'), []);
+  assert.deepEqual(
+    scan('p-9 md:gap-y-10 -mt-2.5 py-px padding: 36px; margin: 2.5rem; gap: 64').map(
+      (x) => x.value,
+    ),
+    ['p-9', 'gap-y-10', 'mt-2.5', 'py-px', '36px', '2.5rem', '64'],
+  );
+});
+
+test('flags named colors and alternate units but allows semantic variables', () => {
+  assert.deepEqual(
+    scan('color: red; background-color: navy; padding: 1em; gap: 5vw').map((x) => x.value),
+    ['color: red', 'background-color: navy', '1em', '5vw'],
+  );
+  assert.deepEqual(
+    scan('color: var(--color-action-primary); fill: currentColor; padding: var(--spacing-4)'),
+    [],
+  );
+});

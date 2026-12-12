@@ -1,7 +1,8 @@
 import type { Company } from '@hub-cnc/content';
 import type { ReactNode } from 'react';
 
-const LINK_CLASS = 'inline-block py-2 font-semibold text-brand underline';
+const LINK_CLASS =
+  'inline-block min-h-touch min-w-touch py-2 font-semibold text-action-primary underline';
 
 /**
  * Phone and e-mail as direct links, available regardless of the inquiry form (E04).

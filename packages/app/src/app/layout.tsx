@@ -2,6 +2,7 @@ import { getCompany } from '@hub-cnc/content';
 import { DEFAULT_LOCALE } from '@hub-cnc/core';
 import { SkipLink } from '@hub-cnc/ui';
 import type { Metadata, Viewport } from 'next';
+import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { env } from '../env';
 import { t } from '../i18n/t';
@@ -10,6 +11,16 @@ import { SiteHeader } from '../layouts/SiteHeader';
 import './globals.css';
 
 // Single root layout while only PL exists; EN gets route groups with their own root layouts.
+const sans = IBM_Plex_Sans({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--plex-sans',
+});
+const mono = IBM_Plex_Mono({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500'],
+  variable: '--plex-mono',
+});
 const locale = DEFAULT_LOCALE;
 const MAIN_ID = 'main';
 
@@ -20,7 +31,7 @@ export const viewport: Viewport = { themeColor: env.THEME_COLOR };
 export default function RootLayout({ children }: { children: ReactNode }) {
   const company = getCompany(locale);
   return (
-    <html lang={locale}>
+    <html lang={locale} className={`${sans.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <SkipLink targetId={MAIN_ID} label={t(locale, 'a11y.skipToContent')} />
         <SiteHeader locale={locale} siteName={company.name} />

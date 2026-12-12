@@ -18,7 +18,7 @@ export function Navigation({
             <Link
               href={href}
               aria-current={path === href ? 'page' : undefined}
-              className="inline-block py-3 text-ink underline-offset-4 hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-brand aria-[current=page]:underline"
+              className="inline-block min-h-touch min-w-touch py-3 text-text-primary underline-offset-4 hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-action-primary aria-[current=page]:underline"
             >
               {label}
             </Link>

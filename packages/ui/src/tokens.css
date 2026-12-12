@@ -1,15 +1,89 @@
-/*
- * Design tokens. Contrast checked at definition time (WCAG 2.2 AA):
- * ink/surface 17.9:1, muted/surface 8.0:1, brand/surface 7.8:1,
- * muted/surface-alt 7.2:1, surface/brand-strong 10.7:1, focus ring/surface 7.8:1.
- */
+/* WCAG ratios on page/subtle: primary 18.42/16.90, secondary 11.41/10.47,
+ * muted 6.82/6.26 (5.46 on placeholder), input 3.50/3.21, action 5.18/4.75,
+ * error 6.47/5.93, success 5.02/4.60. On inverse: text 15.71, muted 10.60,
+ * action 3.43 (UI only). Default and inverse rules are decorative. */
 @theme {
-  --color-surface: #ffffff;
-  --color-surface-alt: #f1f4f8;
-  --color-ink: #10181f;
-  --color-muted: #47525e;
-  --color-brand: #0b5394;
-  --color-brand-strong: #083f72;
-  --color-focus: #0b5394;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --white: #ffffff;
+  --stone-50: #f6f5f2;
+  --stone-100: #f2f1ec;
+  --stone-200: #e7e6e1;
+  --stone-300: #d9d8d3;
+  --stone-400: #c9c8c2;
+  --stone-500: #8a8984;
+  --stone-600: #5b5b57;
+  --stone-700: #3a3a37;
+  --graphite-700: #3a3b3e;
+  --graphite-900: #17181a;
+  --black: #141414;
+  --orange: #c2410c;
+  --red: #b91c1c;
+  --green: #15803d;
+
+  --color-*: initial;
+  --color-surface-page: var(--white);
+  --color-surface-subtle: var(--stone-50);
+  --color-surface-inverse: var(--graphite-900);
+  --color-surface-placeholder: var(--stone-200);
+  --color-text-primary: var(--black);
+  --color-text-secondary: var(--stone-700);
+  --color-text-muted: var(--stone-600);
+  --color-text-on-inverse: var(--stone-100);
+  --color-text-on-inverse-muted: var(--stone-400);
+  --color-border-default: var(--stone-300);
+  --color-border-strong: var(--black);
+  --color-border-input: var(--stone-500);
+  --color-border-inverse: var(--graphite-700);
+  --color-action-primary: var(--orange);
+  --color-status-error: var(--red);
+  --color-status-success: var(--green);
+
+  --font-sans: var(--plex-sans, "IBM Plex Sans"), sans-serif;
+  --font-mono: var(--plex-mono, "IBM Plex Mono"), monospace;
+  --text-display: 3.5rem;
+  --text-title: 3.25rem;
+  --text-title-mobile: 2.125rem;
+  --text-heading: 2.25rem;
+  --text-heading-small: 2rem;
+  --text-heading-mobile: 1.625rem;
+  --text-lead: 1.1875rem;
+  --text-body: 1.0625rem;
+  --text-label: 0.9375rem;
+  --text-eyebrow: 0.8125rem;
+  --tracking-eyebrow: 0.06em;
+  --tracking-title: -0.02em;
+  --leading-title: 1.05;
+  --leading-mobile: 1.08;
+  --spacing: 0.25rem;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-7: 1.75rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-14: 3.5rem;
+  --spacing-18: 4.5rem;
+  --spacing-20: 5rem;
+  --container-page: 77.5rem;
+  --spacing-touch: 44px;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --button-border: 1.5px;
+  --step-rule: 3px;
+  --shadow-sticky: 0 -4px 16px rgb(0 0 0 / 10%);
+}
+
+@layer base {
+  html {
+    scroll-padding-block: calc(20 * var(--spacing));
+  }
+  body {
+    @apply bg-surface-page font-sans text-text-primary antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-action-primary);
+    outline-offset: 2px;
+  }
 }

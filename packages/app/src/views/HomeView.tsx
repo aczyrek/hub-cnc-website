@@ -25,13 +25,14 @@ export interface HomeViewProps {
   inquiryHref?: string;
 }
 
-const LINK_CLASS = 'inline-block py-2 font-semibold text-brand underline underline-offset-4';
+const LINK_CLASS =
+  'inline-block min-h-touch min-w-touch py-2 font-semibold text-action-primary underline underline-offset-4';
 
 export function HomeView({ company, offers, locale, projects = [], inquiryHref }: HomeViewProps) {
   const facts = homeFacts(offers, locale);
   return (
     <>
-      <PageIntro title={company.tagline} lead={company.description} />
+      <PageIntro variant="home" title={company.tagline} lead={company.description} />
       <Section id="services" title={t(locale, 'home.services')}>
         <p>{t(locale, 'home.servicesLead')}</p>
         <ul className="mt-6 grid gap-6">
@@ -59,8 +60,8 @@ export function HomeView({ company, offers, locale, projects = [], inquiryHref }
         <Section id="projects" title={t(locale, 'home.projects')}>
           <ul className="grid gap-6">
             {projects.slice(0, 6).map((project) => (
-              <li key={project.id} className="rounded-lg border border-surface-alt p-6">
-                <h3 className="text-xl font-semibold text-ink">{project.title}</h3>
+              <li key={project.id} className="border border-border-default p-6">
+                <h3 className="text-xl font-semibold text-text-primary">{project.title}</h3>
                 <p className="mt-3">{project.summary}</p>
               </li>
             ))}

@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <Container className="py-16">
+    <Container className="py-18">
       <h1 className="text-3xl font-bold">{t(locale, 'notFound.title')}</h1>
-      <p className="mt-4 text-muted">{t(locale, 'notFound.lead')}</p>
+      <p className="mt-4 text-text-muted">{t(locale, 'notFound.lead')}</p>
       <Link
         href={localizedPath('home', locale)}
-        className="mt-6 inline-block py-2 text-brand underline"
+        className="mt-6 inline-block min-h-touch min-w-touch py-2 text-action-primary underline"
       >
         {t(locale, 'notFound.backHome')}
       </Link>
