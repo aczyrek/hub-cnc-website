@@ -69,6 +69,24 @@ test('home metadata and shared navigation and contact survive a 404', async ({ p
   await expect(page).toHaveURL('/');
 });
 
+test('home keeps its headline, description and direct contact without a quote link', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText(
+    'Frezowanie i toczenie CNC oraz produkcja części na zamówienie',
+  );
+  await expect(main).toContainText('od prototypów po serie produkcyjne');
+  await expect(main.getByRole('link', { name: /ofert/i }).first()).toHaveAttribute(
+    'href',
+    '/oferta/',
+  );
+  await expect(page.getByRole('contentinfo')).toContainText('Krasne 961A');
+  // E04 is not live yet: no link may lead to a quote form.
+  await expect(page.locator('a[href*="wycen"], a[href*="zapytanie"]')).toHaveCount(0);
+});
+
 test('offer detail has its own metadata, Service JSON-LD and the company address', async ({
   page,
 }) => {

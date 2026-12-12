@@ -9,7 +9,7 @@ Branch: feat/e02-offer-home (baza: ai-workflow-structure)
 
 | Phase | Step | Title | Exec | Status | Commit |
 | --- | --- | --- | --- | --- | --- |
-| 2 | 2.1 | Utrwalić obecny h1, opis i kontakt strony głównej w pages.spec.ts | inline | todo | |
+| 2 | 2.1 | Utrwalić obecny h1, opis i kontakt strony głównej w pages.spec.ts | inline | done | (ten commit) |
 | 2 | 2.2 | Rozszerzyć HomeView o ofertę, liczby, opcjonalne karty E03, link E04 i kontakt | inline | todo | |
 | 2 | 2.3 | Zarchiwizować deltę w capabilities/offer.md, zamknąć specyfikację | inline | todo | |
 
