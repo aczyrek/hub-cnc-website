@@ -39,14 +39,14 @@ export function offerFacts(offer: Offer, locale: Locale): OfferFact[] {
 
 /**
  * Working range for the home page, taken only from published offer records: each distinct
- * dimension once (the first offer in catalog order names it) and the combined series span.
+ * dimension (same name, value and unit) once and the combined series span.
  */
 export function homeFacts(offers: Offer[], locale: Locale): OfferFact[] {
   const number = numberFormat(locale);
   const seen = new Set<string>();
   const dimensions: OfferFact[] = [];
   for (const { name, value, unit } of offers.flatMap((offer) => offer.dimensions ?? [])) {
-    const key = `${value} ${unit}`;
+    const key = JSON.stringify([name, value, unit]);
     if (seen.has(key)) continue;
     seen.add(key);
     dimensions.push({ term: name, value: `${number.format(value)} ${unit}` });

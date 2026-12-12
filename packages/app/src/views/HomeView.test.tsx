@@ -28,11 +28,15 @@ const offer = (id: string, slug: string, extra: Partial<Offer> = {}): Offer => (
 
 const offers = [
   offer('turning', 'toczenie-cnc', {
-    dimensions: [{ name: 'Maksymalna średnica', value: 350, unit: 'mm' }],
+    dimensions: [
+      { name: 'Maksymalna średnica części', value: 350, unit: 'mm' },
+      { name: 'Przesuw Y', value: 500, unit: 'mm' },
+      { name: 'Przesuw Z', value: 500, unit: 'mm' },
+    ],
     series: { min: 1, max: 5000 },
   }),
   offer('spare-parts', 'dorabianie-czesci', {
-    dimensions: [{ name: 'Średnica części', value: 350, unit: 'mm' }],
+    dimensions: [{ name: 'Maksymalna średnica części', value: 350, unit: 'mm' }],
     series: { min: 1, max: 50 },
   }),
 ];
@@ -54,12 +58,16 @@ describe('HomeView', () => {
     expect(html).toMatch(/href="\/oferta\/toczenie-cnc\/?"/);
     expect(html).toMatch(/href="\/oferta\/dorabianie-czesci\/?"/);
     expect(html).toContain('Zakres obróbki w liczbach');
-    // Each distinct dimension once; the series spans all offers.
+    // Each distinct dimension once, equal values of different dimensions kept; series spans all offers.
     expect(html.match(/350 mm/g)).toHaveLength(1);
+    expect(html.match(/500 mm/g)).toHaveLength(2);
     expect(html).toContain('1–5000 szt.');
     expect(html).not.toContain('Wybrane realizacje');
     expect(html).not.toContain('Wyślij zapytanie ofertowe');
     expect(html).not.toContain('href="tel:');
+    // Without phone and e-mail nobody is asked to call or write.
+    expect(html).not.toContain('Zadzwoń');
+    expect(html).toContain('Telefon i adres e-mail uzupełnimy wkrótce');
   });
 
   it('with E03 and E04 shows at most six projects and the quote link', () => {
@@ -75,6 +83,7 @@ describe('HomeView', () => {
     });
     expect(html).toContain('href="tel:+48600000000"');
     expect(html).toContain('href="mailto:biuro@example.com"');
+    expect(html).toContain('Zadzwoń lub napisz');
   });
 
   it('omits the figures section when no offer has confirmed numbers', () => {

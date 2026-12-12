@@ -11,7 +11,8 @@ Branch: feat/e02-offer-home (baza: ai-workflow-structure)
 | --- | --- | --- | --- | --- | --- |
 | 2 | 2.1 | Utrwalić obecny h1, opis i kontakt strony głównej w pages.spec.ts | inline | done | bfde866 |
 | 2 | 2.2 | Rozszerzyć HomeView o ofertę, liczby, opcjonalne karty E03, link E04 i kontakt | inline | done | 5b841c2 |
-| 2 | 2.3 | Zarchiwizować deltę w capabilities/offer.md, zamknąć specyfikację | inline | done | (ten commit) |
+| 2 | 2.3 | Zarchiwizować deltę w capabilities/offer.md, zamknąć specyfikację | inline | done | 7aed83a |
+| 2 | 2.3-review-fix | Poprawki z om-auto-review-pr: deduplikacja wymiarów, siatka dl bez wartości dowolnej, kontakt bez danych | inline | done | (ten commit) |
 
 ## Cel
 

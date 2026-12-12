@@ -50,6 +50,7 @@ export function OfferDetailView({ offer, body, company, locale }: OfferDetailVie
           company={company}
           lead={t(locale, 'offer.contactLead')}
           note={t(locale, 'contact.footerNote')}
+          pending={t(locale, 'contact.pending')}
         />
       </Section>
     </PageTemplate>

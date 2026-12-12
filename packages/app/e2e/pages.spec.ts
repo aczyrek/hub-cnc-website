@@ -156,7 +156,7 @@ test('offer detail lists scope, materials and parameters with units', async ({ p
   }
   await expect(main.getByRole('listitem').filter({ hasText: '42CrMo4' })).toBeVisible();
   const parameters = main.locator('dl');
-  await expect(parameters.locator('dt', { hasText: 'Maksymalna średnica toczenia' })).toBeVisible();
+  await expect(parameters.locator('dt', { hasText: 'Maksymalna średnica części' })).toBeVisible();
   await expect(parameters.locator('dd', { hasText: '350 mm' })).toBeVisible();
   await expect(parameters.locator('dd', { hasText: '±0,02 mm' })).toBeVisible();
   await expect(parameters.locator('dd', { hasText: '1–5000 szt.' })).toBeVisible();

@@ -4,7 +4,7 @@ import type { OfferFact } from '../offer-format';
 export function OfferFacts({ facts }: { facts: OfferFact[] }) {
   if (facts.length === 0) return null;
   return (
-    <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[max-content_1fr]">
+    <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
       {facts.map(({ term, value, note }) => (
         <div key={term} className="contents">
           <dt className="font-semibold text-ink">{term}</dt>

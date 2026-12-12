@@ -72,6 +72,7 @@ export function HomeView({ company, offers, locale, projects = [], inquiryHref }
           company={company}
           lead={t(locale, 'home.contactLead')}
           note={t(locale, 'contact.footerNote')}
+          pending={t(locale, 'contact.pending')}
           {...(inquiryHref && {
             action: (
               <Link className={LINK_CLASS} href={inquiryHref}>

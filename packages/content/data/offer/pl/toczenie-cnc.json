@@ -21,8 +21,8 @@
     "Tworzywa POM i PA6"
   ],
   "dimensions": [
-    { "name": "Maksymalna średnica toczenia", "value": 350, "unit": "mm" },
-    { "name": "Maksymalna długość toczenia", "value": 800, "unit": "mm" }
+    { "name": "Maksymalna średnica części", "value": 350, "unit": "mm" },
+    { "name": "Maksymalna długość części", "value": 800, "unit": "mm" }
   ],
   "tolerances": [
     {
