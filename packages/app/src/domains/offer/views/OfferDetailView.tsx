@@ -5,8 +5,9 @@ import { t } from '../../../i18n/t';
 import { SafeMdx } from '../../../lib/mdx/SafeMdx';
 import type { SafeBlock } from '../../../lib/mdx/safe-mdx';
 import { PageTemplate } from '../../../views/PageTemplate';
-import { OfferContact } from '../components/OfferContact';
-import { OfferParameters } from '../components/OfferParameters';
+import { CompanyDirectContact } from '../../company/components/CompanyDirectContact';
+import { OfferFacts } from '../components/OfferFacts';
+import { offerFacts } from '../offer-format';
 
 export interface OfferDetailViewProps {
   offer: Offer;
@@ -16,7 +17,7 @@ export interface OfferDetailViewProps {
 }
 
 export function OfferDetailView({ offer, body, company, locale }: OfferDetailViewProps) {
-  const hasParameters = Boolean(offer.dimensions || offer.tolerances || offer.series);
+  const facts = offerFacts(offer, locale);
   return (
     <PageTemplate title={offer.title} lead={offer.lead}>
       <Section id="zakres" title={t(locale, 'offer.scope')}>
@@ -33,9 +34,9 @@ export function OfferDetailView({ offer, body, company, locale }: OfferDetailVie
           ))}
         </ul>
       </Section>
-      {hasParameters && (
+      {facts.length > 0 && (
         <Section id="parametry" title={t(locale, 'offer.parameters')}>
-          <OfferParameters offer={offer} locale={locale} />
+          <OfferFacts facts={facts} />
           <p className="mt-4 text-sm">{t(locale, 'offer.parametersNote')}</p>
         </Section>
       )}
@@ -45,7 +46,12 @@ export function OfferDetailView({ offer, body, company, locale }: OfferDetailVie
         </div>
       </Container>
       <Section id="kontakt" title={t(locale, 'offer.contact')}>
-        <OfferContact company={company} locale={locale} />
+        <CompanyDirectContact
+          company={company}
+          lead={t(locale, 'offer.contactLead')}
+          note={t(locale, 'contact.footerNote')}
+          pending={t(locale, 'contact.pending')}
+        />
       </Section>
     </PageTemplate>
   );
