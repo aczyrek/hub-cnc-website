@@ -42,3 +42,8 @@ Ryzyka: ochrona gałęzi może blokować push `GITHUB_TOKEN` (wtedy trzeba doda�
 Zakres: dziennik z planem wykonania (pierwszy commit zadania, szkic PR).
 Decyzje/pułapki: odstępstwo od AGENTS.md (punkt 2): użytkownik zlecił autonomiczne `/om-auto-create-pr`, więc zamiast specyfikacji czekającej na akceptację jest plan w dzienniku, a akceptacja następuje w PR. Poprzednia sesja przerwana limitem użycia, nie zostawiła zmian. PR na `ai-workflow-structure` (`baseBranch`).
 Do zrobienia: fazy 1 i 2.
+
+### 2026-12-12
+Zakres: `scripts/release.mjs` (wersja, podbicie `package.json`, przeniesienie `[Unreleased]` w `CHANGELOG.md`, notatki, `GITHUB_OUTPUT`) i `scripts/release.test.mjs`.
+Decyzje/pułapki: bez nowych zależności (czysty Node 24: `globSync`, `parseArgs`). Własna wersja musi być poprawnym semver i większa od obecnej, przez co nie da się cofnąć ani powtórzyć wersji. Pusta sekcja `[Unreleased]` przerywa wydanie. Weryfikacja: `node --test scripts/release.test.mjs` 8/8, `biome ci scripts/` OK.
+Do zrobienia: `CHANGELOG.md`, wersja w root, workflow, README.
