@@ -1,4 +1,4 @@
-export { Button } from './Button';
+export { Button, buttonClasses } from './Button';
 export { Container, type ContainerProps } from './Container';
 export { DataTable } from './DataTable';
 export { ErrorSummary } from './ErrorSummary';

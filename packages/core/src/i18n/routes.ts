@@ -7,6 +7,7 @@ import type { Locale } from './config';
  */
 export const ROUTES = {
   home: { pl: '/' },
+  inquiry: { pl: '/zapytanie/' },
   offer: { pl: '/oferta/' },
   offerDetail: { pl: '/oferta/[slug]/' },
 } as const satisfies Record<string, Record<Locale, string>>;

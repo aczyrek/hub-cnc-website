@@ -1,7 +1,7 @@
 {
   "name": "HUB-CNC",
-  "tagline": "Frezowanie i toczenie CNC oraz produkcja części na zamówienie",
-  "description": "Wykonujemy części metalowe i z tworzyw sztucznych na podstawie rysunków technicznych i modeli 3D, od prototypów po serie produkcyjne.",
+  "tagline": "Części toczone i frezowane według Twojego rysunku",
+  "description": "Wykonujemy pojedyncze detale, części zamienne i krótkie serie dla firm produkcyjnych i utrzymania ruchu. Wyślij rysunek, a technolog odpowie z wyceną i terminem.",
   "address": {
     "street": "Krasne 961A",
     "postalCode": "36-007",

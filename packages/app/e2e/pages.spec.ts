@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 const catalog = '/oferta/';
 const turning = '/oferta/toczenie-cnc/';
 const spareParts = '/oferta/dorabianie-czesci/';
-const ROUTES_TO_SCAN = ['/', catalog, turning, spareParts, '/nie-istnieje/'];
+const ROUTES_TO_SCAN = ['/', catalog, turning, spareParts, '/zapytanie/', '/nie-istnieje/'];
 
 for (const path of ROUTES_TO_SCAN) {
   test(`${path} has no axe violations (WCAG 2.2 AA)`, async ({ page }) => {
@@ -65,41 +65,35 @@ test('home metadata and shared navigation and contact survive a 404', async ({ p
   );
   await page.goto('/nie-istnieje/');
   await expect(page.getByRole('contentinfo')).toContainText('HUB-CNC');
-  await page.getByRole('navigation').getByRole('link', { name: 'Strona główna' }).click();
+  await page
+    .getByRole('banner')
+    .getByRole('link', { name: /HUB-CNC/ })
+    .click();
   await expect(page).toHaveURL('/');
 });
 
-test('home keeps its headline, description and direct contact without a quote link', async ({
-  page,
-}) => {
+test('home shows the full layout and leads to a quote', async ({ page, isMobile }) => {
   await page.goto('/');
   const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { level: 1 })).toHaveText(
-    'Frezowanie i toczenie CNC oraz produkcja części na zamówienie',
-  );
-  await expect(main).toContainText('od prototypów po serie produkcyjne');
-  await expect(main.getByRole('link', { name: /ofert/i }).first()).toHaveAttribute(
-    'href',
-    '/oferta/',
-  );
-  await expect(page.getByRole('contentinfo')).toContainText('Krasne 961A');
-  // E02 O1: published services, the working range in numbers and direct contact.
-  const services = main.getByRole('region', { name: 'Usługi CNC' });
-  await expect(services.getByRole('heading', { level: 3 })).toHaveText([
-    'Toczenie CNC',
-    'Dorabianie części zamiennych',
-  ]);
-  await expect(services.getByRole('link', { name: 'Frezowanie CNC' })).toHaveCount(0);
-  const facts = main.getByRole('region', { name: 'Zakres obróbki w liczbach' });
-  await expect(facts.locator('dd')).toHaveText(['350 mm', '800 mm', '1–5000 szt.']);
-  await expect(main.getByRole('region', { name: 'Kontakt' })).toBeVisible();
-  // E03 is not live yet: an empty gallery is omitted.
-  await expect(main.getByRole('region', { name: 'Wybrane realizacje' })).toHaveCount(0);
-  await services.getByRole('link', { name: 'Dorabianie części zamiennych' }).click();
-  await expect(page).toHaveURL('/oferta/dorabianie-czesci/');
-  await page.goto('/');
-  // E04 is not live yet: no link may lead to a quote form.
-  await expect(page.locator('a[href*="wycen"], a[href*="zapytanie"]')).toHaveCount(0);
+  await expect(main.locator('h1')).toHaveText('Części toczone i frezowane według Twojego rysunku');
+  for (const name of ['Usługi', 'Jak wygląda zlecenie', 'Park maszynowy', 'Realizacje', 'Kontakt'])
+    await expect(main.getByRole('heading', { name, exact: true })).toBeVisible();
+  await expect(main.getByRole('link', { name: /Frezowanie CNC/ })).toHaveCount(0);
+  await expect(main.getByRole('link', { name: /Dorabianie części/ })).toBeVisible();
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await expect(page.getByRole('navigation')).toBeVisible();
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await main.getByRole('link', { name: 'Wyślij rysunek do wyceny' }).last().click();
+  } else {
+    await main.locator('input[type=file]').setInputFiles({
+      name: 'detal.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.from('%PDF-1.4'),
+    });
+  }
+  await expect(page).toHaveURL('/zapytanie/');
+  if (!isMobile) await expect(page.getByRole('main')).toContainText('detal.pdf');
 });
 
 test('offer detail has its own metadata, Service JSON-LD and the company address', async ({
@@ -114,7 +108,9 @@ test('offer detail has its own metadata, Service JSON-LD and the company address
     address: { streetAddress: 'Krasne 961A', postalCode: '36-007' },
   });
   const nav = page.getByRole('navigation');
-  await nav.getByRole('link', { name: 'Oferta' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Zobacz całą ofertę' }).click();
+  if (await page.getByRole('button', { name: 'Menu' }).isVisible())
+    await page.getByRole('button', { name: 'Menu' }).click();
   await expect(page).toHaveURL(catalog);
   await expect(nav.locator('[aria-current="page"]')).toHaveText('Oferta');
   await expect(nav.locator('[aria-current="page"]')).toHaveCSS('text-decoration-line', 'underline');

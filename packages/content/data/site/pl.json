@@ -1,0 +1,44 @@
+{
+  "location": "Krasne · Rzeszów",
+  "eyebrow": "Toczenie i frezowanie CNC · Krasne k. Rzeszowa",
+  "mobileLead": "Pojedyncze detale, części zamienne i krótkie serie. Wyślij rysunek, a technolog odpowie z wyceną i terminem.",
+  "picture": "Zdjęcie: toczony detal HUB-CNC z suwmiarką",
+  "benefits": "Wycena przez technologa, nie automat · Pojedyncze sztuki i serie · Wysyłka na terenie całej Polski",
+  "mobileBenefits": "Wycena przez technologa · Od 1 sztuki · Cała Polska",
+  "privacy": "Rysunki traktujemy poufnie i używamy ich tylko do wyceny.",
+  "missing": "[DO UZUPEŁNIENIA]",
+  "hours": "pon.–pt. [GODZINY]",
+  "steps": [
+    {
+      "title": "Wysyłasz rysunek",
+      "description": "PDF, STEP lub DXF. Dopisz materiał, ilość i termin."
+    },
+    {
+      "title": "Technolog sprawdza",
+      "description": "Jeśli czegoś brakuje, dzwonimy albo piszemy."
+    },
+    {
+      "title": "Dostajesz wycenę",
+      "description": "Cena i termin realizacji w ciągu [CZAS ODPOWIEDZI]."
+    },
+    { "title": "Produkcja i odbiór", "description": "Odbiór w Krasnem albo wysyłka kurierem." }
+  ],
+  "machines": [
+    { "model": "[Producent i model]", "type": "Tokarka CNC", "range": "Ø max [—] · L max [—]" },
+    {
+      "model": "[Producent i model]",
+      "type": "Centrum frezarskie",
+      "range": "X [—] · Y [—] · Z [—]"
+    },
+    {
+      "model": "[Producent i model]",
+      "type": "Tokarka konwencjonalna",
+      "range": "Ø max [—] · L max [—]"
+    }
+  ],
+  "projects": ["Zdjęcie detalu 1", "Zdjęcie detalu 2", "Zdjęcie detalu 3"],
+  "projectName": "[Nazwa detalu]",
+  "projectDetails": "[materiał] · [seria] · [obróbka]",
+  "response": "[CZAS ODPOWIEDZI]",
+  "limit": "[LIMIT]"
+}
