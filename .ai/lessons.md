@@ -19,7 +19,7 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 - 2026-12-12 — macOS nie ma polecenia `timeout`, więc `timeout 60 find …` kończy się od razu błędem `command not found`, a w potoku wygląda jak pusty wynik; na macOS ustaw limit czasu w narzędziu, które uruchamia polecenie.
 
 - 2026-12-12 — DAST lokalnie bez Dockera: rozpakuj `ZAP_<wersja>_Crossplatform.zip` (wymaga Javy) i uruchom `zap.sh -cmd -autorun plan.yaml`. W planie Automation Framework job `alertFilter` musi stać przed skanem, a katalog `reportDir` musi istnieć ([szczegóły](lessons/2026-12-12-zap-automation-framework.md)).
-- 2026-12-12 — `next dev` (Next 16) tworzy w `packages/app/` plik `AGENTS.md` z regułami Next.js (`generate-agent-files.js`); nie dodawaj go przy okazji innego zadania, decyzję o wersjonowaniu lub `.gitignore` zostaw użytkownikowi.
+- 2026-12-12 — `next dev` (Next 16) tworzy w `packages/app/` plik `AGENTS.md` z regułami Next.js (`generate-agent-files.js`); użytkownik zdecydował, że plik jest wersjonowany, więc commituj jego zmiany zamiast je usuwać.
 
 ## Kod i architektura
 
