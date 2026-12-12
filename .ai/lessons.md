@@ -18,7 +18,13 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 - 2026-12-12 — W workflowach cezara (`version: 2`) `github.draft-pr` wychodzi portem `created`, a `github.wait-ci` portami `green`/`red`/`timeout`, nie `done`/`pass`; porty sprawdzaj w `NODE_PORTS` w `dist/workflows/graph.js` pakietu `@open-mercato/cezar` i waliduj graf jego `graphIssues` przed zapisaniem.
 - 2026-12-12 — macOS nie ma polecenia `timeout`, więc `timeout 60 find …` kończy się od razu błędem `command not found`, a w potoku wygląda jak pusty wynik; na macOS ustaw limit czasu w narzędziu, które uruchamia polecenie.
 
+- 2026-12-12 — DAST lokalnie bez Dockera: rozpakuj `ZAP_<wersja>_Crossplatform.zip` (wymaga Javy) i uruchom `zap.sh -cmd -autorun plan.yaml`. W planie Automation Framework job `alertFilter` musi stać przed skanem, a katalog `reportDir` musi istnieć ([szczegóły](lessons/2026-12-12-zap-automation-framework.md)).
+- 2026-12-12 — `next dev` (Next 16) tworzy w `packages/app/` plik `AGENTS.md` z regułami Next.js (`generate-agent-files.js`); użytkownik zdecydował, że plik jest wersjonowany, więc commituj jego zmiany zamiast je usuwać.
+
 ## Kod i architektura
+
+- 2026-12-12 — Next.js (self-hosted) nie dodaje nagłówków z `headers()` do odpowiedzi przekierowań (z `redirects()` i ukośnika końcowego), bo `resolve-routes.js` zwraca dla nich `resHeaders: null`. Nagłówki bezpieczeństwa sprawdzaj osobno dla 308.
+- 2026-12-12 — W Playwright `request.get('//host')` to adres bez protokołu, a nie ścieżka; surowe ścieżki (`//`, `\`) wysyłaj przez `node:http`. Po zablokowanym przez CSP `form.submit()` lokatory czekają na nawigację, więc stan strony czytaj przez `page.evaluate`.
 
 - 2026-12-12 — Dla aktywnej strony stosuj wariant Tailwind `aria-[current=page]:` i testuj styl w przeglądarce, bo `aria-current:` wymaga wartości `true`.
 - 2026-12-12 — W pakiecie budowanym przez Turbopack nie twórz ścieżki katalogu przez `new URL('dir/', import.meta.url)`, bo Next traktuje to jako import zasobu i build kończy się błędem module-not-found. Użyj `join(dirname(fileURLToPath(import.meta.url)), …)`.

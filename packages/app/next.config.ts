@@ -1,13 +1,30 @@
 import { readFileSync } from 'node:fs';
 import type { NextConfig } from 'next';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 
-// Baseline headers from the engineering standards (12.5). CSP with script hashes/nonces comes in phase 4.
-const securityHeaders = [
+// Threat model T6, finding F1 (docs/security/threat-model.md): a fetch-directive CSP without nonces keeps the
+// pages static. Next.js inlines its bootstrap scripts, so script-src still needs 'unsafe-inline'
+// until phase 4 decides between nonces and experimental SRI. React refresh in dev needs eval.
+const contentSecurityPolicy = (isDev: boolean) =>
+  [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' blob: data:",
+    "font-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ');
+
+// Baseline headers from the engineering standards (12.5).
+const securityHeaders = (isDev: boolean) => [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+  { key: 'Content-Security-Policy', value: contentSecurityPolicy(isDev) },
 ];
 
 // Browser theme metadata needs a literal color and cannot resolve CSS variables.
@@ -16,7 +33,7 @@ const themeColor = readFileSync(require.resolve('@hub-cnc/ui/tokens.css'), 'utf8
 )?.[1];
 if (!themeColor) throw new Error('Missing --color-brand in tokens.css');
 
-const nextConfig: NextConfig = {
+const nextConfig = (phase: string): NextConfig => ({
   env: { THEME_COLOR: themeColor },
   reactStrictMode: true,
   poweredByHeader: false,
@@ -29,8 +46,8 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [{ source: '/:path*', headers: securityHeaders(phase === PHASE_DEVELOPMENT_SERVER) }];
   },
-};
+});
 
 export default nextConfig;

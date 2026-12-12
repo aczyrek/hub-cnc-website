@@ -1,0 +1,70 @@
+# OWASP ZAP Automation Framework plan: basic DAST (spider + passive scan) of the production build.
+# Used by the `dast` job in .github/workflows/ci.yml; see docs/security/threat-model.md for scope and gaps.
+# Run locally: zap.sh -cmd -autorun "$PWD/.zap/baseline.yaml" with TARGET_URL and REPORT_DIR set.
+env:
+  contexts:
+    - name: hub-cnc
+      urls:
+        - ${TARGET_URL}
+      includePaths:
+        - ${TARGET_URL}.*
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+  vars:
+    TARGET_URL: http://localhost:3000/
+    REPORT_DIR: /zap/wrk/zap-report
+
+jobs:
+  # Accepted risks, documented in docs/security/threat-model.md. Lowered to Info so they stay in the
+  # report but do not fail the build; any other Low, Medium or High alert does. Filters only affect
+  # alerts raised after them, so this job comes first.
+  - type: alertFilter
+    alertFilters:
+      # CSP: script-src/style-src 'unsafe-inline' (Next.js inline bootstrap); nonce or SRI in phase 4.
+      - ruleId: 10055
+        newRisk: Info
+
+  - type: passiveScan-config
+    parameters:
+      scanOnlyInScope: true
+      maxAlertsPerRule: 10
+
+  - type: spider
+    parameters:
+      context: hub-cnc
+      maxDuration: 2
+
+  # Pages the spider does not reach from links: 404, sitemap, robots and the legacy redirect.
+  - type: requestor
+    requests:
+      - url: ${TARGET_URL}nie-istnieje/
+        responseCode: 404
+      - url: ${TARGET_URL}sitemap.xml
+      - url: ${TARGET_URL}robots.txt
+      - url: ${TARGET_URL}uslugi/toczenie-cnc/
+        responseCode: 308
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: ${REPORT_DIR}
+      reportFile: zap-report.html
+  - type: report
+    parameters:
+      template: traditional-md
+      reportDir: ${REPORT_DIR}
+      reportFile: zap-report.md
+
+  - type: exitStatus
+    parameters:
+      errorLevel: Low
+      warnLevel: Info
+      okExitValue: 0
+      warnExitValue: 0
+      errorExitValue: 1
