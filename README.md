@@ -64,6 +64,22 @@ pnpm dev               # http://localhost:3000
 
 Zmienne środowiskowe opisuje `packages/app/.env.example`.
 
+## Wydania
+
+Zmiany do wydania opisujesz w sekcji `[Unreleased]` pliku [CHANGELOG.md](CHANGELOG.md) w tym samym PR, który je wprowadza. Wydanie uruchamiasz ręcznie: **Actions → Release → Run workflow**. Wybierasz gałąź i nową wersję: `patch`, `minor`, `major` albo `custom` z własnym numerem, np. `1.4.0` lub `2.0.0-rc.1`.
+
+Workflow ([release.yml](.github/workflows/release.yml), logika w `scripts/release.mjs`):
+
+1. podbija pole `version` w `package.json` w katalogu głównym i we wszystkich `packages/*`,
+2. przenosi wpis `[Unreleased]` z `CHANGELOG.md` pod `## [X.Y.Z] - data`,
+3. uruchamia `pnpm check` i `pnpm test`,
+4. tworzy commit `chore(release): vX.Y.Z` i tag `vX.Y.Z`, a potem wypycha je razem do wybranej gałęzi,
+5. publikuje GitHub Release `vX.Y.Z` z wpisem z changeloga jako opisem. Wersje z sufiksem, np. `-rc.1`, są oznaczane jako prerelease.
+
+Wydanie się nie uda, jeśli sekcja `[Unreleased]` jest pusta, numer nie jest poprawnym semver albo nie jest większy od obecnej wersji, numer wpisano przy wyborze innym niż `custom`, a także wtedy, gdy tag `vX.Y.Z` już istnieje. Istniejących tagów workflow nigdy nie nadpisuje. Wersję wydaną wcześniej przywrócisz poleceniem `git checkout vX.Y.Z` albo pobierzesz z jej strony w zakładce Releases.
+
+Jeśli tag został wypchnięty, a krok publikacji Release się nie udał, ponowne uruchomienie odrzuci istniejący tag. Release utworzysz wtedy ręcznie: `gh release create vX.Y.Z --verify-tag --title vX.Y.Z --notes-file <wpis z CHANGELOG.md>`.
+
 ## Praca z agentami AI
 
 Zasady dla agentów są w [AGENTS.md](AGENTS.md), a specyfikacje, dzienniki zadań i wnioski w katalogu `.ai/`.
