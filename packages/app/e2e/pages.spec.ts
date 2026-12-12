@@ -52,3 +52,16 @@ test('page has no horizontal overflow', async ({ page }) => {
   );
   expect(overflow).toBe(false);
 });
+
+test('home metadata and shared navigation and contact survive a 404', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle(/HUB-CNC/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /^https?:\/\/[^/]+\/$/,
+  );
+  await page.goto('/nie-istnieje/');
+  await expect(page.getByRole('contentinfo')).toContainText('HUB-CNC');
+  await page.getByRole('navigation').getByRole('link', { name: 'Strona główna' }).click();
+  await expect(page).toHaveURL('/');
+});

@@ -24,3 +24,8 @@ Zakres: użytkownik zatwierdził E01 i E04. Uzgodniono brief i standardy z dziew
 Decyzje: prywatny podgląd ze szkicami i symulacją, telefon przy pilnych sprawach, ręczne ponowienie i dosyłanie plików. Cel obejmuje również dokumentację dosłaną.
 Weryfikacja: pnpm verify obecnej aplikacji (check, 13 unit, build, 16 E2E), statusy, ścieżki linków, nowa kotwica i diff poprawne. Bez implementacji i prób na hostingu.
 Do zrobienia: nic
+
+### 2026-12-12 — #20, test bazowy
+Zakres: sprawdzenie metadanych home, stopki i powrotu przez nawigację z 404 przed zmianą aplikacji.
+Decyzje i kontrola: zatwierdzono przekrój z jedną usługą. Bazowy pnpm verify przeszedł (Biome, typy, 4 testy skryptów, 13 Vitest, build i 18 E2E).
+Do zrobienia: strona usługi, wspólne UI, dane firmy, SEO i weryfikacja.
