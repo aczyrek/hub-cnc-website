@@ -7,6 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "setup": "node scripts/setup.mjs",
     "dev": "pnpm --filter @hub-cnc/app dev",
     "build": "pnpm --filter @hub-cnc/app build",
     "check:prerender": "pnpm --filter @hub-cnc/app check:prerender",

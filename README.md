@@ -48,14 +48,43 @@ Next.js 16 (App Router, Turbopack), React 19, TypeScript 6 (strict), Tailwind CS
 
 Wymagany jest Node 24 (`.nvmrc`). Wersję pnpm dostarcza `corepack` na podstawie pola `packageManager` w `package.json`.
 
+### Instalator (zalecane)
+
+```sh
+npm run setup          # albo: pnpm run setup
+pnpm dev               # http://localhost:3000; jeśli pnpm nie jest w PATH, najpierw `corepack enable`
+```
+
+`npm run setup` (`scripts/setup.mjs`) wykonuje po kolei:
+
+1. sprawdza wersję Node z `.nvmrc`,
+2. instaluje zależności (`corepack pnpm install --frozen-lockfile`),
+3. tworzy `packages/app/.env` z `packages/app/.env.example`,
+4. buduje projekt (`pnpm build`).
+
+Polecenie jest idempotentne i przy ponownym uruchomieniu pomija wykonane kroki:
+
+- instalację, gdy od ostatniej instalacji nie zmienił się lockfile ani żaden `package.json`,
+- tworzenie `.env`, gdy plik już istnieje (nigdy go nie nadpisuje, a jedynie wypisuje nazwy kluczy z `.env.example`, których w nim brakuje),
+- build, gdy `packages/app/.next` jest nowszy niż źródła.
+
+`npm run setup -- --force` wymusza instalację i build. Nie wpisuj `pnpm setup` bez `run`: to wbudowane polecenie pnpm, które konfiguruje jego globalny katalog, a nie ten instalator. Sam instalator nie wymaga pnpm w `PATH`, bo wywołuje go przez `corepack`. Pozostałe polecenia, np. `pnpm dev`, wymagają go, bo skrypty w `package.json` same wołają `pnpm`; dlatego raz uruchom `corepack enable`.
+
+### Ręcznie
+
 ```sh
 corepack enable        # jednorazowo; bez tego używaj `corepack pnpm …`
 pnpm install
+cp packages/app/.env.example packages/app/.env
+pnpm build             # potrzebne do `pnpm start` i `pnpm test:e2e`
 pnpm dev               # http://localhost:3000
 ```
 
+### Polecenia
+
 | Polecenie | Co robi |
 |---|---|
+| `npm run setup` | instalator: Node, zależności, `.env`, build; pomija wykonane kroki (`-- --force` wymusza) |
 | `pnpm check` | Biome (lint, format, granice pakietów) i `tsc` we wszystkich pakietach; osobno `pnpm lint` i `pnpm typecheck` |
 | `pnpm test` | testy jednostkowe (Vitest) |
 | `pnpm test:coverage` | testy jednostkowe z pokryciem; wymagane jest 100% |

@@ -1,6 +1,6 @@
 # Instalator projektu `npm run setup`
 
-Status: approved
+Status: implemented
 Utworzono: 2026-12-12
 Dziennik: .ai/runs/2026-12-12-setup-installer.md
 Zgłoszenie: #7
@@ -28,7 +28,7 @@ Po sklonowaniu repozytorium trzeba ręcznie wykonać kroki z sekcji „Uruchomie
 2. **Krok 0, Node:** wersja główna Node musi być ≥ wersji z `.nvmrc`. W przeciwnym razie skrypt kończy się błędem i nie wykonuje kolejnych kroków.
 3. **Krok 1, zależności:** `corepack pnpm install --frozen-lockfile`. Po udanej instalacji skrypt zapisuje w `node_modules/.hub-cnc-setup-install` hash SHA-256 plików wejściowych instalacji: root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml` i `packages/*/package.json`. Krok jest pomijany, gdy zapisany hash zgadza się z bieżącym. Plików stanu pnpm nie da się do tego użyć: w pnpm 12 `node_modules/.pnpm/lock.yaml` ma inną postać niż `pnpm-lock.yaml`, a instalacja bez zmian nie odświeża `node_modules/.modules.yaml`.
 4. **Krok 2, `.env`:** gdy `packages/app/.env` nie istnieje, powstaje jako kopia `packages/app/.env.example`. Istniejącego pliku skrypt nigdy nie nadpisuje, także z `--force`. Gdy w `.env` brakuje kluczy z `.env.example`, skrypt wypisuje same nazwy tych kluczy, bez wartości.
-5. **Krok 3, build:** `corepack pnpm build`. Krok jest pomijany, gdy `packages/app/.next/BUILD_ID` jest nowszy niż każdy plik wejściowy, czyli pliki w `packages/` (bez `node_modules`, `.next`, `coverage`, `test-results`, `playwright-report`) oraz root `package.json` i `pnpm-lock.yaml`.
+5. **Krok 3, build:** `corepack pnpm build`. Krok jest pomijany, gdy `packages/app/.next/BUILD_ID` jest nowszy niż każdy plik wejściowy, czyli pliki w `packages/` (bez katalogów `node_modules`, `.next`, `coverage`, `test-results`, `playwright-report` i bez generowanych plików `next-env.d.ts`, `*.tsbuildinfo`, `.DS_Store`, które `next dev` i `tsc` przepisują bez zmiany źródeł) oraz root `package.json` i `pnpm-lock.yaml`.
 6. `--force` (`npm run setup -- --force`) wykonuje kroki 1 i 3 bez sprawdzania, czy są aktualne.
 7. Każdy krok wypisuje jedną linię: `✔ <krok>: wykonano`, `↷ <krok>: pominięto (<powód>)` albo `✖ <krok>: <błąd>`. Pierwszy błąd przerywa skrypt z kodem wyjścia 1.
 8. Polecenia pnpm idą przez `corepack`, z `COREPACK_ENABLE_DOWNLOAD_PROMPT=0`, żeby pobranie pnpm nie czekało na odpowiedź. Na Windows ze `shell: true`. Root skrypt `build` sam wywołuje `pnpm`, więc na czas polecenia skrypt dopisuje na początek `PATH` katalog tymczasowy ze shimami `pnpm` i `pnpm.cmd`, które przekazują wywołanie do `corepack pnpm`. Po zakończeniu polecenia katalog jest usuwany.
@@ -43,12 +43,12 @@ Po sklonowaniu repozytorium trzeba ręcznie wykonać kroki z sekcji „Uruchomie
 
 ## Kryteria akceptacji
 
-- [ ] W świeżym worktree `npm run setup` kończy się kodem 0, a potem `pnpm dev` i `pnpm check:prerender` działają.
-- [ ] Drugie uruchomienie od razu po pierwszym pomija kroki 1–3 i kończy się kodem 0.
-- [ ] Zmieniony ręcznie `packages/app/.env` nie zostaje nadpisany, także z `--force`.
-- [ ] Zmiana pliku w `packages/*/src` powoduje ponowny build przy kolejnym `setup`.
-- [ ] `README.md` (sekcja „Uruchomienie”) i `AGENTS.md` (tabela poleceń) opisują `npm run setup`, a kroki ręczne zostają jako alternatywa.
-- [ ] `pnpm verify` przechodzi, w tym 100% pokrycia `scripts/lib/`.
+- [x] W świeżym worktree `npm run setup` kończy się kodem 0, a potem `pnpm dev` i `pnpm check:prerender` działają.
+- [x] Drugie uruchomienie od razu po pierwszym pomija kroki 1–3 i kończy się kodem 0.
+- [x] Zmieniony ręcznie `packages/app/.env` nie zostaje nadpisany, także z `--force`.
+- [x] Zmiana pliku w `packages/*/src` powoduje ponowny build przy kolejnym `setup`.
+- [x] `README.md` (sekcja „Uruchomienie”) i `AGENTS.md` (tabela poleceń) opisują `npm run setup`, a kroki ręczne zostają jako alternatywa.
+- [x] `pnpm verify` przechodzi, w tym 100% pokrycia `scripts/lib/`.
 
 ## Otwarte pytania
 
