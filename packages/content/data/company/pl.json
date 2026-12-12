@@ -1,0 +1,19 @@
+{
+  "name": "HUB-CNC",
+  "legalName": "HUB-CNC",
+  "tagline": "Frezowanie i toczenie CNC oraz produkcja części na zamówienie",
+  "description": "Wykonujemy części metalowe i z tworzyw sztucznych na podstawie rysunków technicznych i modeli 3D, od prototypów po serie produkcyjne.",
+  "address": {
+    "street": "ul. Przykładowa 1",
+    "postalCode": "00-001",
+    "city": "Warszawa",
+    "country": "PL"
+  },
+  "email": "kontakt@example.com",
+  "phone": "+48 000 000 000",
+  "openingHours": [{ "days": "Pon.–Pt.", "opens": "07:00", "closes": "15:00" }],
+  "seo": {
+    "title": "HUB-CNC — frezowanie i toczenie CNC na zamówienie",
+    "description": "Frezowanie i toczenie CNC, produkcja części na zamówienie od prototypu po serię. Wyślij rysunek i otrzymaj wycenę."
+  }
+}

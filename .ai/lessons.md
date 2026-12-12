@@ -8,8 +8,14 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 
 - 2026-12-12 — Gdy WebSearch lub WebFetch są zablokowane (tryb headless cezar), wersje pakietów sprawdzaj przez `npm view <pakiet> version`, a API biblioteki w plikach `.d.ts` pobranych przez `npm pack` do katalogu tymczasowego.
 
+- 2026-12-12 — Biome 2.6 formatuje też Markdown, więc `biome.json` musi wykluczać `**/*.md` i `.ai`; inaczej `biome check --write` przepisuje specyfikacje i dzienniki ([szczegóły](lessons/2026-12-12-biome-formats-markdown.md)).
+- 2026-12-12 — `pnpm` może nie być w `PATH`: uruchamiaj go przez `corepack pnpm …`, a skrypty, które wołają `pnpm` wewnątrz, przez katalog tymczasowy z shimem `pnpm` → `exec corepack pnpm "$@"` dopisany na początek `PATH`.
+- 2026-12-12 — `minimumReleaseAge` w `pnpm-workspace.yaml` odrzuca wersje młodsze niż 3 dni; przypnij ostatnią starszą wersję (`npm view <pakiet> time --json`) zamiast dodawać wyjątek.
+
 ## Kod i architektura
 
 - 2026-12-12 — Przed podbiciem TypeScript sprawdź `npm view @astrojs/check peerDependencies`. W grudniu 2026 `@astrojs/check` 0.9.12 obsługuje tylko TS ^5 i ^6, choć TS 7 jest już wydany.
+
+- 2026-12-12 — TypeScript 7 (natywny) nie eksportuje klasycznego JS API (`require('typescript')` zwraca tylko wersję), a `next build` z niego korzysta; w projekcie Next.js zostań przy TS 6.x, dopóki Next nie ogłosi wsparcia TS 7.
 
 ## Środowisko i wdrożenie
