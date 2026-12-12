@@ -1,7 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const ROUTES_TO_SCAN = ['/', '/nie-istnieje/'];
+const turning = '/uslugi/toczenie-cnc/';
+const ROUTES_TO_SCAN = ['/', turning, '/nie-istnieje/'];
 
 for (const path of ROUTES_TO_SCAN) {
   test(`${path} has no axe violations (WCAG 2.2 AA)`, async ({ page }) => {
@@ -51,4 +52,43 @@ test('page has no horizontal overflow', async ({ page }) => {
     () => document.documentElement.scrollWidth > window.innerWidth,
   );
   expect(overflow).toBe(false);
+});
+
+test('home metadata and shared navigation and contact survive a 404', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle(/HUB-CNC/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /^https?:\/\/[^/]+\/$/,
+  );
+  await page.goto('/nie-istnieje/');
+  await expect(page.getByRole('contentinfo')).toContainText('HUB-CNC');
+  await page.getByRole('navigation').getByRole('link', { name: 'Strona główna' }).click();
+  await expect(page).toHaveURL('/');
+});
+
+test('turning has its own metadata and shares the company address', async ({ page }) => {
+  await page.goto('/');
+  const script = page.locator('script[type="application/ld+json"]');
+  const business = JSON.parse((await script.textContent()) ?? '');
+  expect(business).toMatchObject({
+    '@type': 'LocalBusiness',
+    name: 'HUB-CNC',
+    address: { streetAddress: 'Krasne 961A', postalCode: '36-007' },
+  });
+  const nav = page.getByRole('navigation');
+  await nav.getByRole('link', { name: 'Toczenie CNC' }).click();
+  await expect(page).toHaveURL(turning);
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Toczenie CNC');
+  await expect(nav.locator('[aria-current="page"]')).toHaveCSS('text-decoration-line', 'underline');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Toczenie CNC');
+  await expect(page).toHaveTitle(/Toczenie CNC/);
+  const url = new URL(turning, business.url).href;
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url);
+  await expect(script).toHaveCount(0);
+  await expect(page.getByRole('contentinfo')).toContainText(business.address.streetAddress);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(
+    false,
+  );
 });

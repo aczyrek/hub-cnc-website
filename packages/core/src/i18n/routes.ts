@@ -7,6 +7,7 @@ import type { Locale } from './config';
  */
 export const ROUTES = {
   home: { pl: '/' },
+  turning: { pl: '/uslugi/toczenie-cnc/' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type RouteKey = keyof typeof ROUTES;

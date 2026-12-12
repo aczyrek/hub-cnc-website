@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
 import { getCompany } from '@hub-cnc/content';
-import { buildMetadata, DEFAULT_LOCALE, localizedPath } from '@hub-cnc/core';
+import { DEFAULT_LOCALE } from '@hub-cnc/core';
 import { SkipLink } from '@hub-cnc/ui';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -14,27 +13,9 @@ import './globals.css';
 const locale = DEFAULT_LOCALE;
 const MAIN_ID = 'main';
 
-export function generateMetadata(): Metadata {
-  const company = getCompany(locale);
-  return {
-    metadataBase: new URL(env.SITE_URL),
-    ...buildMetadata({
-      seo: company.seo,
-      siteUrl: env.SITE_URL,
-      path: localizedPath('home', locale),
-      siteName: company.name,
-      locale: 'pl_PL',
-    }),
-  };
-}
+export const metadata: Metadata = { metadataBase: new URL(env.SITE_URL) };
 
-// Browser theme metadata needs a literal color and cannot resolve CSS variables.
-const themeColor = readFileSync('src/app/globals.css', 'utf8').match(
-  /--color-brand:\s*([^;]+)/,
-)?.[1];
-if (!themeColor) throw new Error('Missing --color-brand in globals.css');
-
-export const viewport: Viewport = { themeColor };
+export const viewport: Viewport = { themeColor: env.THEME_COLOR };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const company = getCompany(locale);

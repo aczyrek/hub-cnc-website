@@ -14,7 +14,7 @@ export function SiteFooter({ company, locale }: SiteFooterProps) {
       <Container>
         <CompanyContact company={company} locale={locale} />
         <p className="mt-8 text-sm text-muted">
-          © {new Date().getFullYear()} {company.legalName}
+          © {new Date().getFullYear()} {company.legalName ?? company.name}
         </p>
       </Container>
     </footer>
