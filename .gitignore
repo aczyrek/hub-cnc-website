@@ -13,3 +13,8 @@ next-env.d.ts
 
 # Internal reference screenshots
 /design/referencje/*.jpg
+
+# Local QA sessions
+.ai/qa/artifacts_*/
+.ai/qa/test-env.json
+.ai/qa/test-env.env
