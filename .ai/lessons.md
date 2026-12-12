@@ -6,7 +6,7 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 
 ## Proces i narzędzia
 
-- 2026-12-12 — Gdy WebSearch lub WebFetch są zablokowane (tryb headless cezar), wersje pakietów sprawdzaj przez `npm view <pakiet> version`, a API biblioteki w plikach `.d.ts` pobranych przez `npm pack` do katalogu tymczasowego.
+- 2026-12-12 — Gdy WebSearch lub WebFetch są zablokowane (tryb headless cezar), wersje pakietów sprawdzaj przez `npm view <pakiet> version`, a API biblioteki w plikach `.d.ts` pobranych przez `npm pack` do katalogu tymczasowego. Zadań badawczych (np. analizy konkurencji) nie uzupełniaj z pamięci: oznacz sekcję jako niewykonaną i zostaw ramę do wykonania w sesji z dostępem do sieci.
 
 - 2026-12-12 — Biome 2.6 formatuje też Markdown, więc `biome.json` musi wykluczać `**/*.md` i `.ai`; inaczej `biome check --write` przepisuje specyfikacje i dzienniki ([szczegóły](lessons/2026-12-12-biome-formats-markdown.md)).
 - 2026-12-12 — `pnpm` może nie być w `PATH`: uruchamiaj go przez `corepack pnpm …`, a skrypty, które wołają `pnpm` wewnątrz, przez katalog tymczasowy z shimem `pnpm` → `exec corepack pnpm "$@"` dopisany na początek `PATH`.
