@@ -12,9 +12,11 @@
     "start": "pnpm --filter @hub-cnc/app start",
     "check": "biome ci . && pnpm -r typecheck",
     "format": "biome check --write .",
-    "test": "vitest run",
+    "test": "node --test scripts/*.test.mjs && vitest run",
     "test:e2e": "pnpm --filter @hub-cnc/app test:e2e",
-    "verify": "pnpm check && pnpm test && pnpm build && pnpm test:e2e"
+    "verify": "pnpm check && pnpm test && pnpm build && pnpm test:e2e",
+    "check:design-tokens": "node scripts/check-design-tokens.mjs",
+    "test:storybook": "pnpm --filter @hub-cnc/app exec vitest run --config vitest.storybook.config.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

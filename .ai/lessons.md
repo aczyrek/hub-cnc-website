@@ -25,3 +25,4 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 - 2026-12-12 — Rozdzielaj zakres wdrożenia epiku od wymagań kolejnych epików użytych do weryfikacji wspólnych prymitywów (E01–E05).
 
 ## Środowisko i wdrożenie
+- 2026-12-12 — W Storybooku 11 addon-vitest automatycznie ładuje preview i dodatki z main.ts. Ponowne wywołanie setProjectAnnotations w setupFiles przerywa testy.
