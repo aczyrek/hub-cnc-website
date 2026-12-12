@@ -5,7 +5,7 @@ Cele:
 - Przeanalizować trzy strony konkurencyjnych zakładów CNC z Podkarpacia.
 - Wypisać niejasności, sprzeczności, ryzyka i pytania do właściciela.
 Specyfikacja: [.ai/specs/2026-12-12-product-brief.md](../specs/2026-12-12-product-brief.md)
-Status: in-progress
+Status: done
 
 ---
 
@@ -18,3 +18,8 @@ Do zrobienia: analiza 3 stron konkurencji w sesji z dostępem do sieci; odpowied
 Zakres: sekcja „Założenia prototypu” w briefie; pełny wypełniony arkusz założeń jest w artefaktach cezar (`hub-cnc-zalozenia-prototypu.md`), poza repo.
 Decyzje/pułapki: na prośbę użytkownika przyjęto typowe dla branży dane jako założenia; kontakt, NIP i domena zostają placeholderami, żeby nie wymyślać cudzych danych. Konkurencja tylko jako archetypy, bez nazw firm.
 Do zrobienia: potwierdzenie założeń u właściciela; analiza prawdziwych stron konkurencji; akceptacja briefu.
+
+### 2026-12-12
+Zakres: użytkownik zaakceptował brief i założenia prototypu; spec ma `Status: approved`, kryterium akceptacji zakresu MVP odhaczone.
+Decyzje/pułapki: brief zostaje w `.ai/specs/` (nie `implemented/`), bo jest podstawą faz 2–3; potwierdzenie założeń u właściciela i analiza prawdziwych stron konkurencji przechodzą do kolejnych zadań.
+Do zrobienia: nic

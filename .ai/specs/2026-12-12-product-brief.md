@@ -1,6 +1,6 @@
 # Brief produktowy: strona HUB-CNC
 
-Status: draft
+Status: approved
 Utworzono: 2026-12-12
 Dziennik: .ai/runs/2026-12-12-product-brief.md
 
@@ -177,5 +177,5 @@ Użytkownik zdecydował, że prototyp powstaje na wiarygodnych, typowych dla bra
 
 - [ ] Analiza trzech stron konkurencji uzupełniona według ramy (sekcja „Analiza konkurencji”).
 - [ ] Właściciel odpowiedział na pytania 1–4, 8, 9, 11, 14–16 (blokujące MVP).
-- [ ] Zakres MVP i lista „czego nie budujemy” zaakceptowane przez użytkownika.
+- [x] Zakres MVP i lista „czego nie budujemy” zaakceptowane przez użytkownika (2026-12-12, razem z założeniami prototypu).
 - [ ] Niejasności 1–7 rozstrzygnięte i przeniesione do specyfikacji faz 2–3.
