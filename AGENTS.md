@@ -35,6 +35,7 @@ Zasady z tego pliku są **obowiązkowe**. Jeśli polecenie użytkownika jest z n
 1. Przeczytaj `.ai/lessons.md`. Jeśli któryś wniosek dotyczy Twojego zadania, otwórz jego szczegółowy opis w `.ai/lessons/`.
 2. Sprawdź, czy zadanie ma specyfikację w `.ai/specs/`. Jeśli ma, pracuj zgodnie z nią.
 3. Sprawdź, czy w `.ai/runs/` jest już dziennik tego zadania. Jeśli jest, to **wznawiasz zadanie**: przeczytaj cały dziennik, ustal z ostatniego wpisu, co zostało do zrobienia, i dopisuj kolejne wpisy w tym samym pliku. Nie twórz nowego dziennika dla wznowionego zadania.
+4. **Złożone zadanie zaczynaj od planu.** Złożone zadanie to takie, które dotyczy kilku plików, wymaga decyzji projektowej albo nie wiesz od razu, jak je wykonać. Zanim zaczniesz edytować pliki, przygotuj plan: kroki, pliki do zmiany i sposób weryfikacji. Użyj trybu planowania, jeśli Twoje narzędzie go ma. Jeśli zadanie ma specyfikację, plan wynika z niej. Jeśli nie ma, przedstaw plan użytkownikowi. Gdy implementacja idzie inaczej, niż zakładałeś, przerwij ją i przygotuj nowy plan, zamiast łatać kolejne problemy.
 
 ### 2. Specyfikacje (`.ai/specs/`)
 
@@ -65,7 +66,7 @@ Szablon dziennika jest w [.ai/runs/README.md](.ai/runs/README.md).
 
 ### 4. Wnioski (`.ai/lessons.md`, `.ai/lessons/`)
 
-Zapisuj wniosek zawsze, gdy dowiesz się czegoś, co oszczędzi czas kolejnemu agentowi lub człowiekowi. Na przykład:
+Zapisuj wniosek zawsze, gdy dowiesz się czegoś, co oszczędzi czas kolejnemu agentowi lub człowiekowi. **Po każdej poprawce od użytkownika** zapisz wniosek od razu, w trakcie tego samego zadania. Sformułuj go jako regułę, która zapobiegnie powtórzeniu błędu, a nie jako opis zdarzenia. Jeśli reguła dotyczy całego sposobu pracy, a nie jednego przypadku, zaproponuj jej dopisanie do `AGENTS.md`. Przykłady sytuacji, w których zapisujesz wniosek:
 
 - naprawiłeś błąd, którego przyczyna nie była oczywista,
 - trafiłeś na pułapkę w narzędziu, bibliotece, konfiguracji lub środowisku,
@@ -79,8 +80,24 @@ Jak zapisywać:
 3. Zanim dopiszesz wniosek, sprawdź, czy podobny już nie istnieje. Jeśli istnieje, zaktualizuj go zamiast dublować. Wniosek, który okazał się błędny, usuń lub popraw.
 4. Wniosek trafia do tego samego commita co zmiana, która go uzasadnia. Odnotuj go też we wpisie w dzienniku.
 
+### 5. Weryfikacja zmian
+
+Nie uznawaj zadania za skończone, dopóki nie sprawdzisz, czy zmiana działa.
+
+- Uruchom wszystkie dostępne kontrole: build, testy, linter. Gdy zmiana dotyczy strony, otwórz ją w przeglądarce i sprawdź zmieniony fragment, w tym formularz kontaktowy i widok mobilny. Wynik kontroli zapisz we wpisie w dzienniku.
+- Jeśli czegoś nie dało się sprawdzić, napisz to wprost w podsumowaniu dla użytkownika i w dzienniku. Nie twierdź, że coś działa, jeśli tego nie sprawdziłeś.
+- Przejrzyj własny diff tak, jakby przygotował go ktoś inny. Jeśli poprawka wyszła zawiła albo doraźna, napisz ją od nowa, korzystając z tego, co już wiesz, zanim zrobisz commit.
+
+## Dobre praktyki
+
+- **Błędy naprawiaj samodzielnie.** Gdy dostaniesz zgłoszenie błędu, nieprzechodzący test albo log, sam ustal przyczynę i ją napraw. Pytaj użytkownika tylko o decyzje, których nie da się wyprowadzić z kodu, specyfikacji ani wniosków.
+- **Niezależne zadania wykonuj równolegle.** Każde zadanie wykonuj w osobnym worktree lub osobnej gałęzi. Równoległe zadania nie mogą zmieniać tych samych plików.
+- **Szerokie przeszukiwanie oddawaj podagentom**, jeśli narzędzie je ma, na przykład przegląd wielu plików albo dokumentacji. Dzięki temu w kontekście głównej sesji zostają tylko wnioski.
+- **Powtarzalne czynności automatyzuj.** Jeśli robisz coś po raz kolejny, zaproponuj skrypt lub polecenie zapisane w repozytorium i opisz je tutaj albo w `README.md`.
+
 ## Lista kontrolna przed każdym commitem
 
+- [ ] Zmiana jest zweryfikowana (punkt 5), a wynik weryfikacji jest zapisany w dzienniku.
 - [ ] Dziennik `.ai/runs/YYYY-MM-DD-slug.md` istnieje. Jeśli to pierwszy commit zadania, właśnie go utworzyłeś.
 - [ ] Na końcu dziennika jest nowy wpis o długości 2–5 linii: data, zakres, decyzje lub pułapki, co zostało.
 - [ ] Status w nagłówku dziennika jest aktualny.
