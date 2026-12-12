@@ -17,6 +17,8 @@
     {
       "includes": [
         "**/*.config.ts",
+        "packages/app/.storybook/*.ts",
+        "packages/app/src/**/*.stories.tsx",
         "**/*.config.mjs",
         "packages/app/src/app/**/page.tsx",
         "packages/app/src/app/**/layout.tsx",

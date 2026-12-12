@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { getCompany } from '@hub-cnc/content';
 import { buildMetadata, DEFAULT_LOCALE, localizedPath } from '@hub-cnc/core';
 import { SkipLink } from '@hub-cnc/ui';
@@ -27,9 +28,13 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: '#0b5394',
-};
+// Browser theme metadata needs a literal color and cannot resolve CSS variables.
+const themeColor = readFileSync('src/app/globals.css', 'utf8').match(
+  /--color-brand:\s*([^;]+)/,
+)?.[1];
+if (!themeColor) throw new Error('Missing --color-brand in globals.css');
+
+export const viewport: Viewport = { themeColor };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const company = getCompany(locale);
