@@ -31,36 +31,47 @@ export function Header({
             {location}
           </span>
         </a>
-        <button
-          type="button"
-          className="size-touch border border-border-strong text-xl md:hidden"
-          aria-label={menuLabel}
-          aria-expanded={open}
-          aria-controls={id}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? '×' : '☰'}
-        </button>
-        <nav
-          id={id}
-          aria-label={menuLabel}
-          className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-4 md:flex md:w-auto md:flex-row md:flex-wrap md:items-center md:gap-6`}
-        >
-          {links.map(({ href, label, current }) => (
-            <a
-              key={href}
-              aria-current={current ? 'page' : undefined}
-              href={href}
-              onClick={() => setOpen(false)}
-              className="inline-flex min-h-touch min-w-touch items-center font-medium hover:underline aria-[current=page]:underline"
-            >
-              {label}
-            </a>
-          ))}
-          <a href={cta.href} className={buttonClasses()}>
-            {cta.label}
+        {links.length === 0 ? (
+          <a
+            href={cta.href}
+            className="inline-flex min-h-touch items-center text-label font-medium underline"
+          >
+            ← {cta.label}
           </a>
-        </nav>
+        ) : (
+          <>
+            <button
+              type="button"
+              className="size-touch border border-border-strong text-xl md:hidden"
+              aria-label={menuLabel}
+              aria-expanded={open}
+              aria-controls={id}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? '×' : '☰'}
+            </button>
+            <nav
+              id={id}
+              aria-label={menuLabel}
+              className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-4 md:flex md:w-auto md:flex-row md:flex-wrap md:items-center md:gap-6`}
+            >
+              {links.map(({ href, label, current }) => (
+                <a
+                  key={href}
+                  aria-current={current ? 'page' : undefined}
+                  href={href}
+                  onClick={() => setOpen(false)}
+                  className="inline-flex min-h-touch min-w-touch items-center font-medium hover:underline aria-[current=page]:underline"
+                >
+                  {label}
+                </a>
+              ))}
+              <a href={cta.href} className={buttonClasses()}>
+                {cta.label}
+              </a>
+            </nav>
+          </>
+        )}
       </Container>
     </header>
   );

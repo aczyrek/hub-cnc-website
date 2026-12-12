@@ -16,6 +16,11 @@ export function SiteFooter({
       links={[
         { href: localizedPath('home', locale), label: t(locale, 'nav.home') },
         { href: localizedPath('offer', locale), label: t(locale, 'nav.offer') },
+        { href: localizedPath('privacy', locale), label: t(locale, 'privacy.link') },
+        {
+          href: `${localizedPath('privacy', locale)}#cookies`,
+          label: t(locale, 'privacy.cookies'),
+        },
       ]}
     >
       © {new Date().getFullYear()} {company.name} · {company.address.street},{' '}

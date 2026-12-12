@@ -34,3 +34,6 @@ export const Mobile: Story = {
     }
   },
 };
+export const Back: Story = {
+  args: { links: [], cta: { href: '/', label: 'Wróć na stronę główną' } },
+};

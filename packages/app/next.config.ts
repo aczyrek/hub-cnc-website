@@ -41,12 +41,16 @@ if (!themeColor) throw new Error('Cannot resolve --color-action-primary in token
 
 const nextConfig = (phase: string): NextConfig => ({
   env: { THEME_COLOR: themeColor },
+  experimental: { serverActions: { bodySizeLimit: '5mb' } },
   reactStrictMode: true,
   poweredByHeader: false,
   trailingSlash: true,
   transpilePackages: ['@hub-cnc/core', '@hub-cnc/content', '@hub-cnc/ui'],
   async redirects() {
-    return [{ source: '/oferta/:slug/', destination: '/uslugi/:slug/', permanent: true }];
+    return [
+      { source: '/oferta/:slug/', destination: '/uslugi/:slug/', permanent: true },
+      { source: '/wycena/', destination: '/zapytanie/', permanent: true },
+    ];
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders(phase === PHASE_DEVELOPMENT_SERVER) }];
