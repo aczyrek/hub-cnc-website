@@ -309,21 +309,21 @@ Formularz działa też bez JS. Wtedy `<form method="POST" action={actions.inquir
 | `quantity` | int, 1–1 000 000, opcjonalne | n/d |
 | `deadline` | data ISO, nie w przeszłości, opcjonalne | n/d |
 | `message` | string, 20–5000 znaków | n/d |
-| `attachments` | 0–5 plików, każdy ≤ 10 MB, razem ≤ 20 MB; rozszerzenia: `pdf, step, stp, igs, iges, dxf, dwg, stl, png, jpg, jpeg` | n/d |
+| `attachments` | 0–5 plików, razem ≤ 4 000 000 bajtów w prototypie; rozszerzenia: `pdf, step, stp, igs, iges, dxf, dwg, stl, png, jpg, jpeg` | n/d |
 | `consent` | `z.literal(true)`: zgoda na przetwarzanie danych w celu przygotowania oferty | n/d |
 | `website` | honeypot, musi być pusty, ukryty przed użytkownikami i czytnikami | `off` |
-| `startedAt` | znacznik czasu renderu formularza. Odrzucamy wysyłkę szybszą niż 3 s | n/d |
+| urgent, source | pilność domyślnie false, opcjonalne źródło zgodnie z [E04](2026-12-12-e04-inquiry.md) | n/d |
 
 **Przepływ `submitInquiry` (serwer):**
 
-1. Astro Actions waliduje dane schematem Zod. Przy błędzie klient dostaje `fieldErrors`.
-2. Anti-spam: honeypot i minimalny czas wypełnienia. Przy podejrzeniu spamu serwer zwraca „sukces” bez wysyłki, żeby bot nie dostał sygnału.
+1. Server Action sprawdza pochodzenie żądania i honeypot. Wypełnione website daje blocked bez poczty i numeru. Czas wypełnienia nie wpływa na wynik.
+2. Zod waliduje pola. Przy błędzie klient dostaje invalid z fieldErrors.
 3. Załączniki są weryfikowane jeszcze raz po stronie serwera: rozmiar, rozszerzenie i sygnatura pliku (magic bytes) dla PDF, PNG i JPG. Nazwy plików są sanityzowane.
 4. `mailer.send()` wysyła powiadomienie do `INQUIRY_TO_EMAIL` z danymi i załącznikami oraz z `Reply-To` ustawionym na adres klienta.
-5. `mailer.send()` wysyła klientowi potwierdzenie: krótkie, bez załączników i bez powtarzania całej treści, żeby formularz nie służył do wysyłania spamu na cudze adresy.
-6. Wynik to `{ ok: true, reference }`, gdzie `reference` to krótki identyfikator zapytania podawany w obu e-mailach. Błąd dostawcy jest logowany bez danych osobowych, a klient dostaje komunikat z alternatywnym kontaktem (e-mail lub telefon firmy).
+5. Dopiero po przyjęciu pierwszej wiadomości przez dostawcę `mailer.send()` wysyła klientowi potwierdzenie: krótkie, bez załączników i bez powtarzania całej treści, żeby formularz nie służył do wysyłania spamu na cudze adresy.
+6. Stany wyniku określa [E04](2026-12-12-e04-inquiry.md#wynik-wysyłki). Błąd dostawcy logować bez danych osobowych. Awaria potwierdzenia nie cofa przyjęcia zapytania.
 
-**Konfiguracja:** `security.actionBodySizeLimit` podnosimy z domyślnego 1 MB do 21 MB (20 MB plików + pola). Limit hostingu i dostawcy e-mail trzeba potwierdzić (sekcja „Otwarte pytania”). Jeśli któryś jest niższy, obniżamy limity w `inquirySchema`, bo to jedno źródło prawdy dla klienta i serwera.
+Limit plików w core obowiązuje klienta i serwer. Limit całego żądania Server Action uwzględnia dodatkowo pola i narzut multipart. Sprawdzić go na docelowym hostingu wraz z limitem poczty.
 
 **Dostępność formularza (WCAG 2.2 AA):**
 
@@ -388,7 +388,7 @@ Formularz działa też bez JS. Wtedy `<form method="POST" action={actions.inquir
 ### 12. Bezpieczeństwo: minimalne wymagania
 
 1. **Sekrety** (`RESEND_API_KEY`) są tylko w zmiennych środowiskowych hostingu, deklarowane jako `envField.string({ context: 'server', access: 'secret' })`. `.env` jest w `.gitignore`, a w repozytorium leży `.env.example` bez wartości.
-2. **Walidacja po stronie serwera** zawsze, niezależnie od klienta. Obejmuje limity długości wszystkich pól, limity rozmiaru, liczby i typu plików oraz `security.actionBodySizeLimit`.
+2. **Walidacja po stronie serwera** zawsze, niezależnie od klienta. Obejmuje limity długości wszystkich pól, limity rozmiaru, liczby i typu plików oraz limit żądania Server Action.
 3. **CSRF:** zostawiamy `security.checkOrigin: true` (domyślnie). Ta opcja działa dla żądań na żądanie z typami formularzowymi.
 4. **CSP:** `security.csp: true` w Astro. Astro generuje `<meta http-equiv="content-security-policy">` z hashami własnych skryptów i stylów. Nie dodajemy skryptów zewnętrznych. Wyjątek, np. Turnstile, wymaga wpisu w `scriptDirective.resources`.
 5. **Nagłówki HTTP** z konfiguracji hostingu (`public/_headers` lub odpowiednik):
@@ -399,7 +399,7 @@ Formularz działa też bez JS. Wtedy `<form method="POST" action={actions.inquir
    - `Content-Security-Policy: frame-ancestors 'none'`, bo tej dyrektywy nie da się ustawić w `<meta>`.
 6. **Wstrzykiwanie w e-mailach:** dane użytkownika w szablonach HTML są escapowane. Nagłówki `Subject` i `Reply-To` są budowane z wartości po walidacji, bez znaków nowej linii. Adres odbiorcy powiadomienia pochodzi wyłącznie z konfiguracji.
 7. **Załączniki** nie są zapisywane na dysku ani w storage'u. Przechodzą tylko w pamięci do e-maila. Obowiązuje whitelist rozszerzeń, sprawdzanie sygnatur i sanityzacja nazw. Serwer nie parsuje ani nie renderuje treści plików.
-8. **Anti-spam:** honeypot i minimalny czas wypełnienia (v1). Jeśli pojawi się spam, dodajemy rate limiting po IP w mechanizmie hostingu (np. reguła WAF lub limiter platformy) albo Cloudflare Turnstile w trybie bez zagadki. Wymaga to wpisu w dzienniku i aktualizacji tej specyfikacji.
+8. **Anti-spam:** honeypot (v1). Jeśli pojawi się spam, dodajemy rate limiting po IP w mechanizmie hostingu (np. reguła WAF lub limiter platformy) albo Cloudflare Turnstile w trybie bez zagadki. Wymaga to wpisu w dzienniku i aktualizacji tej specyfikacji.
 9. **Zależności:** lockfile w repozytorium, `pnpm install --frozen-lockfile` w CI, `pnpm audit --prod` w CI (błąd przy `high`), Renovate lub Dependabot, `minimumReleaseAge` w pnpm (np. 3 dni) jako ochrona przed świeżo przejętymi pakietami.
 10. **RODO:**
     - pod formularzem jest klauzula informacyjna (administrator, cel, podstawa, okres przechowywania w skrzynce, prawa) z linkiem do `/polityka-prywatnosci/`,
@@ -425,7 +425,7 @@ GitHub Actions (każdy PR) uruchamia kolejno: `pnpm install --frozen-lockfile`, 
 
 Minimalny zestaw testów:
 
-- **unit:** każdy `schema.ts` (poprawne i błędne przykłady), `queries.ts` (filtrowanie szkiców i języka, sortowanie), `submit-inquiry.ts` (sukces, honeypot, za szybka wysyłka, błąd dostawcy, odrzucenie złego załącznika), `localizedPath` (każdy klucz trasy ma plik strony).
+- **unit:** każdy `schema.ts` (poprawne i błędne przykłady), `queries.ts` (filtrowanie szkiców i języka, sortowanie), `submit-inquiry.ts` (sukces, honeypot, poprawna szybka wysyłka, błąd dostawcy, odrzucenie złego załącznika), `localizedPath` (każdy klucz trasy ma plik strony).
 - **e2e:** wysłanie formularza z JS i bez JS (z fałszywym adapterem `Mailer` wybieranym przez `MAIL_DRIVER=fake` w środowisku testowym), komunikaty błędów i fokus, nawigacja klawiaturą, menu mobilne (390×844), skan axe każdej trasy bez naruszeń.
 
 ### 14. Kiedy porzucić prostotę
@@ -466,7 +466,7 @@ Specyfikacja jest zrealizowana, gdy w repozytorium:
 
 1. **Hosting.** Rekomendacja: **Cloudflare (Workers/Pages + `@astrojs/cloudflare`)**, bo ma darmowy plan, CDN w Europie, plik `_headers`, wbudowany rate limiting i Turnstile, a Resend działa na nim przez `fetch`. Alternatywy: Netlify lub Vercel (podobna prostota), własny VPS z `@astrojs/node` (więcej utrzymania). Do potwierdzenia przy wyborze: limit rozmiaru żądania dla funkcji (wpływa na limit załączników) i region przetwarzania danych.
 2. **Dostawca e-mail.** Rekomendacja: Resend, z weryfikacją domeny (SPF, DKIM, DMARC). Do potwierdzenia: aktualny limit rozmiaru wiadomości z załącznikami, dostępność regionu UE i DPA. Jeśli firma ma własny serwer SMTP, możliwy jest adapter SMTP, ale tylko na hostingu z Node.
-3. **Załączniki w v1.** Czy formularz od razu przyjmuje pliki CAD (STEP, DXF, DWG)? To zwiększa limity i złożoność. Alternatywa na v1: bez plików i z informacją „rysunek prześlemy w odpowiedzi na e-mail”.
+3. **Załączniki w v1.** Brief potwierdza CAD. Czy limit prototypu wystarczy dla typowych rysunków klientów?
 4. **Adresy e-mail:** na jaki adres trafiają zapytania (`INQUIRY_TO_EMAIL`) i z jakiego adresu firma wysyła potwierdzenia.
 5. **Analityka:** czy jest potrzebna od startu. Jeśli tak, to w wersji bez cookies (sekcja 12.10).
 6. **Obowiązki prawne dostępności:** czy firma podlega przepisom wdrażającym European Accessibility Act. Mikroprzedsiębiorstwa usługowe są z nich zwolnione, a strona B2B może nie być objęta. Niezależnie od odpowiedzi celujemy w WCAG 2.2 AA. Do potwierdzenia z firmą.

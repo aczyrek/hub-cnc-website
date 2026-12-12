@@ -92,7 +92,7 @@ core ──▶ (tylko zod)
 ## Fazy
 
 1. **Scaffold monorepo** — workspace pnpm, cztery pakiety, TS, Tailwind 4 z tokenami, Biome z granicami, Vitest, Playwright + axe, CI (GitHub Actions). `core`: i18n (`LOCALES`, `ROUTES`, `localizedPath`) i `buildMetadata`. `content`: koncept `company` (schemat, loader JSON, `getCompany`). `ui`: `SkipLink`, `Container`. `app`: root layout (header, nav, footer z danymi `company`), strona główna, 404, nagłówki bezpieczeństwa, `poweredByHeader: false`, test kompletności `ROUTES`. **Zrealizowana 2026-12-12.**
-2. **Domeny treści** — `offer`, `machine-park`, `certificate`, `case-study`: schematy, loader MDX, przykładowe treści, widoki, trasy; trasy `about`, `contact` (bez formularza), `privacy`; każda nowa trasa w `ROUTES` i w skanie axe.
+2. **Domeny treści** — `offer`, `machine-park`, `certificate`, `case-study`: schematy, loader MDX, przykładowe treści, widoki, trasy; trasy `about`, `contact` (bez formularza), `privacy`; każda nowa trasa w `ROUTES` i w skanie axe. [E01](2026-12-12-e01-page-primitives.md) przewiduje odczyt lokalnego tekstu MDX w content oraz kontrolę składni i kompilację w app podczas SSG.
 3. **Formularz `inquiry`** — schemat w `core`, Server Action, port `Mailer` + adapter Resend + fake, `src/lib/api`, progressive enhancement, klauzula RODO, testy unit i E2E (z JS i bez JS).
 4. **SEO, bezpieczeństwo, wydajność** — JSON-LD (`schema-dts`), `sitemap.ts`, `robots.ts`, OG, CSP, Lighthouse CI z progami.
 5. **Wdrożenie** — hosting, domena, DPA, weryfikacja nagłówków na produkcji. Wtedy ta specyfikacja i standardy dostają `Status: implemented`.
@@ -109,4 +109,3 @@ core ──▶ (tylko zod)
 
 - Pytania 1–6 ze [standardów](2026-12-12-engineering-standards.md#otwarte-pytania) (hosting, e-mail, załączniki, adresy, analityka, EAA) są nadal otwarte. Next.js zmienia rekomendację hostingu: najprostszy jest **Vercel**, a Cloudflare wymaga adaptera OpenNext.
 - Sposób CSP (nonce kontra SRI) — decyzja w fazie 4.
-- Renderowanie MDX (`@next/mdx` kontra kompilacja w loaderze `content`) — decyzja w fazie 2.

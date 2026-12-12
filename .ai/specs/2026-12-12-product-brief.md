@@ -114,7 +114,7 @@ Decyzja wynikająca z celu biznesowego: **załączniki są w MVP** (rozstrzyga o
 3. **Dane firmy.** W repo są dane tymczasowe (Warszawa, `example.com`). Adres jest znany (Krasne 961A), brakuje telefonu, e-maila, NIP, nazwy prawnej i godzin.
 4. **Rysunek a utrzymanie ruchu.** Cel to zapytania z rysunkiem, ale UR często ma tylko zużytą część lub zdjęcie. Czy takie zapytania są pożądane (zdjęcie jako załącznik, dorabianie z wzoru), czy firma chce tylko zleceń z dokumentacją?
 5. **„Cała Polska” a SEO lokalne.** Strona ma przyciągać klientów z całego kraju, a najłatwiej wygrać frazy lokalne. Trzeba ustalić, które jest priorytetem.
-6. **Załączniki a hosting.** Standardy zakładają do 20 MB plików przez Server Action i bez storage'u. Rekomendowany w specyfikacji monorepo Vercel ma limit ciała żądania funkcji rzędu kilku MB (do potwierdzenia w aktualnej dokumentacji), więc 20 MB może być niemożliwe bez storage'u. To sprzeczność między „bez storage'u” a „duże pliki CAD”.
+6. **Załączniki a hosting.** Limit prototypu określa [§7 standardów](2026-12-12-engineering-standards.md). Przed publikacją potwierdzić, że hosting i poczta obsłużą pełne zgłoszenie bez dodatkowego magazynu plików.
 7. **Realizacje.** Części często są objęte poufnością klienta (NDA). Nie wiadomo, czy firma ma zdjęcia, które może pokazać.
 
 ## Ryzyka

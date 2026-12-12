@@ -12,3 +12,9 @@ Zakres: dwa szkice do akceptacji, 15 historii i modele danych. Bez zmian aplikac
 Decyzje: po doprecyzowaniu epików formularz przypisano E04. Wniosek w lessons.md oddziela zakres od przykładów przyszłych zastosowań.
 Weryfikacja: niezależny przegląd zakresu, kontrola odnośników, oba grafy w Chromium. pnpm verify obecnej aplikacji przeszedł (13 unit, 16 E2E, build i check). Przyszłe funkcje nie są zaimplementowane.
 Do zrobienia: nic
+
+### 2026-12-12 — korekta po przeglądzie
+Zakres: uproszczono szkice E01 i E04, model E01 i powiązane zapisy briefu, monorepo i standardów.
+Decyzje: lokalna para JSON/MDX, SSG, bez progu czasu i fikcyjnego sukcesu, fake tylko lokalnie i w testach, 4 MB łącznie, limiter po wykryciu spamu.
+Weryfikacja: pnpm verify obecnej aplikacji przeszedł (check, unit, build, 16 E2E), sprawdzono ścieżki odnośników, składnię skryptów modeli i diff. Bez wdrożenia i prób poczty na hostingu.
+Do zrobienia: nic
