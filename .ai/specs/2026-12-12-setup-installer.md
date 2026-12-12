@@ -26,17 +26,17 @@ Po sklonowaniu repozytorium trzeba ręcznie wykonać kroki z sekcji „Uruchomie
 
 1. `npm run setup` (i `pnpm run setup`) uruchamia `node scripts/setup.mjs`. Skrypt korzysta tylko z modułów wbudowanych w Node, bo działa, zanim zależności są zainstalowane.
 2. **Krok 0, Node:** wersja główna Node musi być ≥ wersji z `.nvmrc`. W przeciwnym razie skrypt kończy się błędem i nie wykonuje kolejnych kroków.
-3. **Krok 1, zależności:** `corepack pnpm install --frozen-lockfile`. Krok jest pomijany, gdy `node_modules/.pnpm/lock.yaml`, czyli kopia lockfile'a zapisywana przez pnpm po instalacji, ma tę samą treść co `pnpm-lock.yaml`.
+3. **Krok 1, zależności:** `corepack pnpm install --frozen-lockfile`. Po udanej instalacji skrypt zapisuje w `node_modules/.hub-cnc-setup-install` hash SHA-256 plików wejściowych instalacji: root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml` i `packages/*/package.json`. Krok jest pomijany, gdy zapisany hash zgadza się z bieżącym. Plików stanu pnpm nie da się do tego użyć: w pnpm 12 `node_modules/.pnpm/lock.yaml` ma inną postać niż `pnpm-lock.yaml`, a instalacja bez zmian nie odświeża `node_modules/.modules.yaml`.
 4. **Krok 2, `.env`:** gdy `packages/app/.env` nie istnieje, powstaje jako kopia `packages/app/.env.example`. Istniejącego pliku skrypt nigdy nie nadpisuje, także z `--force`. Gdy w `.env` brakuje kluczy z `.env.example`, skrypt wypisuje same nazwy tych kluczy, bez wartości.
 5. **Krok 3, build:** `corepack pnpm build`. Krok jest pomijany, gdy `packages/app/.next/BUILD_ID` jest nowszy niż każdy plik wejściowy, czyli pliki w `packages/` (bez `node_modules`, `.next`, `coverage`, `test-results`, `playwright-report`) oraz root `package.json` i `pnpm-lock.yaml`.
 6. `--force` (`npm run setup -- --force`) wykonuje kroki 1 i 3 bez sprawdzania, czy są aktualne.
 7. Każdy krok wypisuje jedną linię: `✔ <krok>: wykonano`, `↷ <krok>: pominięto (<powód>)` albo `✖ <krok>: <błąd>`. Pierwszy błąd przerywa skrypt z kodem wyjścia 1.
-8. Polecenia pnpm idą przez `corepack`, z `COREPACK_ENABLE_DOWNLOAD_PROMPT=0`, żeby pobranie pnpm nie czekało na odpowiedź. Na Windows ze `shell: true`.
+8. Polecenia pnpm idą przez `corepack`, z `COREPACK_ENABLE_DOWNLOAD_PROMPT=0`, żeby pobranie pnpm nie czekało na odpowiedź. Na Windows ze `shell: true`. Root skrypt `build` sam wywołuje `pnpm`, więc na czas polecenia skrypt dopisuje na początek `PATH` katalog tymczasowy ze shimami `pnpm` i `pnpm.cmd`, które przekazują wywołanie do `corepack pnpm`. Po zakończeniu polecenia katalog jest usuwany.
 
 ## Projekt rozwiązania
 
 - `scripts/setup.mjs` to cienki punkt wejścia: czyta `process.argv`, wywołuje `runSetup()` i ustawia `process.exitCode`.
-- `scripts/lib/setup.mjs` zawiera czyste funkcje decyzyjne (`isInstallFresh`, `isBuildFresh`, `missingEnvKeys`, `parseMajor`) i `runSetup({ root, force, exec, log, nodeVersion })`. `exec` i `log` są wstrzykiwane, więc testy nie uruchamiają pnpm.
+- `scripts/lib/setup.mjs` zawiera czyste funkcje decyzyjne (`installInputsHash`, `isInstallFresh`, `isBuildFresh`, `missingEnvKeys`, `parseMajor`, `pnpmEnv`), funkcję `runPnpm` (corepack ze shimem) i `runSetup({ root, force, exec, log, nodeVersion })`. `exec` i `log` są wstrzykiwane, więc testy nie uruchamiają pnpm.
 - Testy: `scripts/lib/setup.test.mjs` (Vitest) na katalogu tymczasowym. Root `vitest.config.ts` dostaje projekt `scripts`, a `coverage.include` dostaje `scripts/lib/**/*.mjs`, czyli obowiązuje próg 100%.
 - Nazwa `setup` koliduje z wbudowanym `pnpm setup`, który konfiguruje globalny katalog binarek pnpm. Dokumentacja wskazuje więc `npm run setup` albo `pnpm run setup` i ostrzega przed `pnpm setup`. Zostawiamy nazwę z prośby użytkownika. `npm run` działa zawsze, bo npm jest instalowany razem z Node.
 - Świeżość buildu oceniamy po czasach modyfikacji plików. To proste, wystarczająco dokładne lokalnie i ma `--force` jako furtkę. Przełączenie gałęzi zmienia czasy modyfikacji plików, więc build uruchomi się ponownie, i tak ma być.
