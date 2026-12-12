@@ -1,6 +1,6 @@
 # E01 — fundament strony HUB-CNC
 
-Status: draft
+Status: approved
 Utworzono: 2026-12-12
 Dziennik: [wspólny zapis zadania](../runs/2026-12-12-e01-page-primitives.md)
 
@@ -28,16 +28,22 @@ Zachować istniejące SkipLink, SiteHeader, main i SiteFooter z CompanyContact. 
 Page opisuje wynik odczytu dla pary klucz trasy i język. Home używa Company.tagline i Company.seo. Dokument ma własny tytuł i SEO. Dane firmy dla ramy strony pochodzą z getCompany(locale).
 
 1. W `packages/content/data/static-page/pl/` umieścić privacy.json (key, locale, title, draft, seo) i privacy.mdx. W `@hub-cnc/content` odczytać parę po wspólnej nazwie z dozwolonego klucza trasy. Bez indeksu plików, rejestru źródeł i ścieżek z URL. Sprawdzić cały katalog przy buildzie, także szkice. Odrzucać brak pary, duplikaty, rozbieżności ścieżki z key lub locale i błędy ścisłego schematu Zod. Wymagać niepustego tytułu, logicznego draft i poprawnego seoSchema.
-2. `getStaticPage(key, locale)` zwraca metadane z tekstem MDX albo null dla szkicu lub braku. Dla wymaganej polityki null przerywa build. W app podczas SSG sprawdzić składnię przed kompilacją. Dopuścić wyłącznie akapity, h2–h3, listy i bezpieczne linki. Odrzucać JSX, ESM, wyrażenia, HTML i nieznane protokoły. Linki wewnętrzne rozwiązywać przez localizedPath. Błędy wskazują plik i pole lub pozycję.
-3. `privacy` → `/polityka-prywatnosci/`. Root przechowuje metadataBase. Każda strona wywołuje buildMetadata z własnym seo, env.SITE_URL, localizedPath, nazwą firmy i pl_PL. `sitemap.ts` bierze publiczne indeksowalne strony z tego samego katalogu tras. `robots.ts` dopuszcza indeksowanie publikacji i wskazuje absolutny sitemap.xml. Podgląd ma noindex i wyłączone indeksowanie, dostęp do materiałów prywatnych zabezpiecza hosting.
+2. `getStaticPage(key, locale, includeDrafts)` zwraca metadane z tekstem MDX albo null przy braku dokumentu lub wykluczonym szkicu. Flaga domyślnie false, ustalana przez app podczas budowania. Dla wymaganej polityki null przerywa build. W app podczas SSG sprawdzić składnię przed kompilacją. Dopuścić wyłącznie akapity, h2–h3, listy i bezpieczne linki. Odrzucać JSX, ESM, wyrażenia, HTML i nieznane protokoły. Linki wewnętrzne rozwiązywać przez localizedPath. Błędy wskazują plik i pole lub pozycję.
+3. `privacy` → `/polityka-prywatnosci/`. Root przechowuje metadataBase. Każda strona wywołuje buildMetadata z własnym seo, env.SITE_URL, localizedPath, nazwą firmy i pl_PL. `sitemap.ts` bierze publiczne indeksowalne strony z tego samego katalogu tras. `robots.ts` dopuszcza indeksowanie publikacji i wskazuje absolutny sitemap.xml.
 4. Na home jeden LocalBusiness z trwałym @id na domenie firmy, name, url, telephone i PostalAddress z Company. Mapować godziny tylko dla rozpoznanych dni. Typ schema-dts i [bezpieczna serializacja JSON-LD](https://nextjs.org/docs/app/guides/json-ld) z zamianą znaku < na \u003c. Bez danych zastępczych w publikacji.
+
+## Podgląd i produkcja
+
+- W app/src/env.ts walidować APP_ENV (local, test, preview, production) i dodać nazwę do .env.example. Budować osobno dla każdego środowiska. W local, test i preview można wyświetlić oznaczone szkice, w tym roboczą politykę. Walidacja obowiązuje wszędzie.
+- Hosting ogranicza cały preview, łącznie z plikami, do właściciela i zespołu projektowego. Ustawić noindex i oznaczyć wersję demonstracyjną. Materiały poufne zastąpić przykładami. [E04](2026-12-12-e04-inquiry.md) symuluje wysyłkę.
+- Produkcja pomija opcjonalne szkice i wymaga zatwierdzonej polityki. Parametry URL nie mogą włączać szkiców.
 
 ## Kryteria akceptacji
 
 - P1–P2. Na home, polityce i 404 bez JS można otworzyć home, politykę, tel i mailto. Stopka pokazuje też adres i godziny firmy.
-- P3. Zatwierdzona polityka jest czytelna bez JS i nie uruchamia śledzenia.
-- P4. Home i polityka mają różne tytuły oraz własne canonical i og:url. Tylko home zawiera LocalBusiness. Mapa wskazana przez robots.txt zawiera każdy publiczny indeksowalny URL raz, pomija szkice i 404.
-- P5. Brak, szkic lub pusta treść polityki, błędne SEO i niedozwolona składnia przerywają build z diagnozą.
+- P3. W produkcji zatwierdzona polityka jest czytelna bez JS i nie uruchamia śledzenia.
+- P4. W produkcji home i polityka mają różne tytuły oraz własne canonical i og:url. Tylko home zawiera LocalBusiness. Mapa wskazana przez robots.txt zawiera każdy publiczny indeksowalny URL raz, pomija szkice i 404.
+- P5. Brak lub pusta treść polityki, błędne SEO i niedozwolona składnia przerywają każdy build z diagnozą. Ten sam poprawny szkic polityki ma być oznaczony w preview i zatrzymać build produkcyjny. Sprawdzić odmowę dostępu anonimowego do podglądu i jego plików.
 - P6. Nieznany URL zwraca HTTP 404 z nawigacją i kontaktem.
 
 ## Plan i weryfikacja

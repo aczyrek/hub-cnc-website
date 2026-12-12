@@ -320,8 +320,8 @@ Formularz działa też bez JS. Wtedy `<form method="POST" action={actions.inquir
 2. Zod waliduje pola. Przy błędzie klient dostaje invalid z fieldErrors.
 3. Załączniki są weryfikowane jeszcze raz po stronie serwera: rozmiar, rozszerzenie i sygnatura pliku (magic bytes) dla PDF, PNG i JPG. Nazwy plików są sanityzowane.
 4. `mailer.send()` wysyła powiadomienie do `INQUIRY_TO_EMAIL` z danymi i załącznikami oraz z `Reply-To` ustawionym na adres klienta.
-5. Dopiero po przyjęciu pierwszej wiadomości przez dostawcę `mailer.send()` wysyła klientowi potwierdzenie: krótkie, bez załączników i bez powtarzania całej treści, żeby formularz nie służył do wysyłania spamu na cudze adresy.
-6. Stany wyniku określa [E04](2026-12-12-e04-inquiry.md#wynik-wysyłki). Błąd dostawcy logować bez danych osobowych. Awaria potwierdzenia nie cofa przyjęcia zapytania.
+5. Dopiero po przyjęciu pierwszej wiadomości przez dostawcę `mailer.send()` wysyła klientowi potwierdzenie: krótkie, bez załączników i bez powtarzania całej treści, żeby formularz nie służył do wysyłania spamu na cudze adresy. W temacie umieścić numer zapytania, a w Reply-To adres firmy do dosyłania dokumentacji.
+6. Stany wyniku i dobór adaptera według APP_ENV określa [E04](2026-12-12-e04-inquiry.md). Błąd dostawcy logować bez danych osobowych. Awaria potwierdzenia nie cofa przyjęcia zapytania.
 
 Limit plików w core obowiązuje klienta i serwer. Limit całego żądania Server Action uwzględnia dodatkowo pola i narzut multipart. Sprawdzić go na docelowym hostingu wraz z limitem poczty.
 
@@ -371,7 +371,7 @@ Limit plików w core obowiązuje klienta i serwer. Limit całego żądania Serve
 
 - Layout ustawia `<html lang>`, `<title>`, `meta description`, canonical, Open Graph (`og:image` generowany z okładki) i `hreflang` (gdy jest EN) na podstawie pola `seo` lub domyślnych danych `company`.
 - JSON-LD: `Organization` + `LocalBusiness` na stronie głównej i w `/kontakt/`, `Service` na stronach oferty, `BreadcrumbList` na podstronach, `CreativeWork` dla realizacji. Typy pochodzą z `schema-dts`.
-- `@astrojs/sitemap` z `site` ustawionym w configu. `public/robots.txt` wskazuje na sitemap. Szkice (`draft: true`) nie trafiają do builda produkcyjnego.
+- `@astrojs/sitemap` z `site` ustawionym w configu. `public/robots.txt` wskazuje na sitemap. Szkice (`draft: true`) nie trafiają do builda produkcyjnego. Zasady prezentacji szkiców i ochrony podglądu określa [E01](2026-12-12-e01-page-primitives.md#podgląd-i-produkcja).
 - Każda strona ma jeden `<h1>` i logiczną hierarchię nagłówków, co sprawdza test E2E.
 
 ### 11. Dostępność (WCAG 2.2 AA): minimum
