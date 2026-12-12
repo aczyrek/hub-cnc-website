@@ -22,4 +22,6 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 
 - 2026-12-12 — TypeScript 7 (natywny) nie eksportuje klasycznego JS API (`require('typescript')` zwraca tylko wersję), a `next build` z niego korzysta; w projekcie Next.js zostań przy TS 6.x, dopóki Next nie ogłosi wsparcia TS 7.
 
+- 2026-12-12 — Rozdzielaj zakres wdrożenia epiku od wymagań kolejnych epików użytych do weryfikacji wspólnych prymitywów (E01–E05).
+
 ## Środowisko i wdrożenie

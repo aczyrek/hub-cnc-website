@@ -1,0 +1,14 @@
+# Specyfikacje fundamentu i zapytania
+
+Cele:
+- Zweryfikować zakres E01–E05 z briefem i opisać historie oraz wspólne mechanizmy.
+Specyfikacja: [E01](../specs/2026-12-12-e01-page-primitives.md), [E04](../specs/2026-12-12-e04-inquiry.md)
+Status: done
+
+---
+
+### 2026-12-12
+Zakres: dwa szkice do akceptacji, 15 historii i modele danych. Bez zmian aplikacji.
+Decyzje: po doprecyzowaniu epików formularz przypisano E04. Wniosek w lessons.md oddziela zakres od przykładów przyszłych zastosowań.
+Weryfikacja: niezależny przegląd zakresu, kontrola odnośników, oba grafy w Chromium. pnpm verify obecnej aplikacji przeszedł (13 unit, 16 E2E, build i check). Przyszłe funkcje nie są zaimplementowane.
+Do zrobienia: nic
