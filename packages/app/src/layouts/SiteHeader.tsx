@@ -20,7 +20,7 @@ export function SiteHeader({ locale, siteName }: SiteHeaderProps) {
           label={t(locale, 'nav.label')}
           links={[
             { href: localizedPath('home', locale), label: t(locale, 'nav.home') },
-            { href: localizedPath('turning', locale), label: t(locale, 'nav.turning') },
+            { href: localizedPath('offer', locale), label: t(locale, 'nav.offer') },
           ]}
         />
       </Container>

@@ -1,5 +1,11 @@
 import type { Company } from '@hub-cnc/content';
 import type { LocalBusiness, WithContext } from 'schema-dts';
+import { serializeJsonLd } from '../../lib/json-ld';
+
+/** Stable @id of the business, referenced by other pages (e.g. Service.provider). */
+export function businessId(homeUrl: string): string {
+  return new URL('#business', homeUrl).href;
+}
 
 export function localBusiness(company: Company, url: string) {
   const { address, phone, email, openingHours } = company;
@@ -9,7 +15,7 @@ export function localBusiness(company: Company, url: string) {
   const data: WithContext<LocalBusiness> = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': new URL('#business', url).href,
+    '@id': businessId(url),
     name: company.name,
     url,
     ...(phone && { telephone: phone }),
@@ -23,5 +29,5 @@ export function localBusiness(company: Company, url: string) {
       addressCountry: address.country,
     },
   };
-  return JSON.stringify(data).replaceAll('<', '\\u003c');
+  return serializeJsonLd(data);
 }

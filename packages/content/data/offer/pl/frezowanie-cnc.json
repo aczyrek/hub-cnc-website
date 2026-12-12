@@ -1,0 +1,20 @@
+{
+  "id": "milling",
+  "slug": "frezowanie-cnc",
+  "locale": "pl",
+  "draft": true,
+  "order": 3,
+  "title": "Frezowanie CNC",
+  "lead": "Frezowanie 3-osiowe jako uzupełnienie toczenia, np. płaszczyzny, kieszenie i otwory w częściach z metali i tworzyw.",
+  "scope": ["Frezowanie 3-osiowe płaszczyzn, kieszeni i otworów"],
+  "materials": ["Stal konstrukcyjna C45", "Aluminium", "Tworzywa POM i PA6"],
+  "dimensions": [
+    { "name": "Przesuw w osi X", "value": 800, "unit": "mm" },
+    { "name": "Przesuw w osi Y", "value": 500, "unit": "mm" },
+    { "name": "Przesuw w osi Z", "value": 500, "unit": "mm" }
+  ],
+  "seo": {
+    "title": "Frezowanie CNC 3-osiowe | HUB-CNC",
+    "description": "Frezowanie CNC 3-osiowe w Krasnem jako uzupełnienie toczenia. Usługa czeka na potwierdzenie zakresu przez właściciela przed publikacją."
+  }
+}

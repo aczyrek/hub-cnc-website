@@ -1,8 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const turning = '/uslugi/toczenie-cnc/';
-const ROUTES_TO_SCAN = ['/', turning, '/nie-istnieje/'];
+const catalog = '/oferta/';
+const turning = '/oferta/toczenie-cnc/';
+const spareParts = '/oferta/dorabianie-czesci/';
+const ROUTES_TO_SCAN = ['/', catalog, turning, spareParts, '/nie-istnieje/'];
 
 for (const path of ROUTES_TO_SCAN) {
   test(`${path} has no axe violations (WCAG 2.2 AA)`, async ({ page }) => {
@@ -67,7 +69,9 @@ test('home metadata and shared navigation and contact survive a 404', async ({ p
   await expect(page).toHaveURL('/');
 });
 
-test('turning has its own metadata and shares the company address', async ({ page }) => {
+test('offer detail has its own metadata, Service JSON-LD and the company address', async ({
+  page,
+}) => {
   await page.goto('/');
   const script = page.locator('script[type="application/ld+json"]');
   const business = JSON.parse((await script.textContent()) ?? '');
@@ -77,18 +81,88 @@ test('turning has its own metadata and shares the company address', async ({ pag
     address: { streetAddress: 'Krasne 961A', postalCode: '36-007' },
   });
   const nav = page.getByRole('navigation');
-  await nav.getByRole('link', { name: 'Toczenie CNC' }).click();
-  await expect(page).toHaveURL(turning);
-  await expect(nav.locator('[aria-current="page"]')).toHaveText('Toczenie CNC');
+  await nav.getByRole('link', { name: 'Oferta' }).click();
+  await expect(page).toHaveURL(catalog);
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Oferta');
   await expect(nav.locator('[aria-current="page"]')).toHaveCSS('text-decoration-line', 'underline');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Oferta obróbki CNC');
+  const cards = page.getByRole('main').getByRole('listitem');
+  await expect(cards).toHaveCount(2);
+  await expect(page.getByRole('link', { name: 'Frezowanie CNC' })).toHaveCount(0);
+
+  await page.getByRole('link', { name: 'Toczenie CNC' }).click();
+  await expect(page).toHaveURL(turning);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Toczenie CNC');
   await expect(page).toHaveTitle(/Toczenie CNC/);
   const url = new URL(turning, business.url).href;
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url);
-  await expect(script).toHaveCount(0);
+  const [service, breadcrumbs] = JSON.parse((await script.textContent()) ?? '');
+  expect(service).toMatchObject({
+    '@type': 'Service',
+    name: 'Toczenie CNC',
+    url,
+    provider: { '@id': business['@id'] },
+  });
+  expect(breadcrumbs.itemListElement.map((item: { item: string }) => item.item)).toEqual([
+    business.url,
+    new URL(catalog, business.url).href,
+    url,
+  ]);
   await expect(page.getByRole('contentinfo')).toContainText(business.address.streetAddress);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(
     false,
   );
+});
+
+test('offer detail lists scope, materials and parameters with units', async ({ page }) => {
+  await page.goto(turning);
+  const main = page.getByRole('main');
+  for (const heading of ['Zakres usługi', 'Materiały', 'Parametry', 'Kontakt w sprawie usługi']) {
+    await expect(main.getByRole('heading', { level: 2, name: heading })).toBeVisible();
+  }
+  await expect(main.getByRole('listitem').filter({ hasText: '42CrMo4' })).toBeVisible();
+  const parameters = main.locator('dl');
+  await expect(parameters.locator('dt', { hasText: 'Maksymalna średnica toczenia' })).toBeVisible();
+  await expect(parameters.locator('dd', { hasText: '350 mm' })).toBeVisible();
+  await expect(parameters.locator('dd', { hasText: '±0,02 mm' })).toBeVisible();
+  await expect(parameters.locator('dd', { hasText: '1–5000 szt.' })).toBeVisible();
+  await expect(
+    main.getByRole('heading', { level: 2, name: 'Co przygotować do wyceny?' }),
+  ).toBeVisible();
+});
+
+test('spare parts can be requested from a sample, without CAD or file upload', async ({ page }) => {
+  await page.goto(spareParts);
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Dorabianie części zamiennych');
+  await expect(main).toContainText('Nie musisz mieć dokumentacji CAD');
+  await expect(
+    main.getByRole('heading', { level: 2, name: 'Kontakt w sprawie usługi' }),
+  ).toBeVisible();
+  await expect(page.locator('input[type="file"]')).toHaveCount(0);
+  await expect(main.locator('dl')).not.toContainText('Tolerancja');
+});
+
+test('drafts and unknown offers return 404', async ({ request }) => {
+  for (const path of ['/oferta/frezowanie-cnc/', '/oferta/nie-istnieje/']) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+});
+
+test('the former turning URL redirects permanently to the offer', async ({ request }) => {
+  const response = await request.get('/uslugi/toczenie-cnc/', { maxRedirects: 0 });
+  expect(response.status()).toBe(308);
+  expect(response.headers().location).toBe(turning);
+});
+
+test('sitemap lists every public page once and robots points to it', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  const sitemapUrl = robots.match(/^Sitemap: (.+)$/m)?.[1] ?? '';
+  expect(sitemapUrl).toMatch(/\/sitemap\.xml$/);
+  const xml = await (await request.get(new URL(sitemapUrl).pathname)).text();
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    ([, loc = '']) => new URL(loc).pathname,
+  );
+  expect(paths).toEqual(['/', catalog, turning, spareParts]);
 });

@@ -1,0 +1,46 @@
+{
+  "id": "turning",
+  "slug": "toczenie-cnc",
+  "locale": "pl",
+  "draft": false,
+  "order": 1,
+  "title": "Toczenie CNC",
+  "lead": "Wykonujemy części obrotowe z metali i tworzyw sztucznych na podstawie rysunku technicznego lub modelu 3D, od prototypu po serię.",
+  "scope": [
+    "Wałki, tuleje, pierścienie i inne części o przekroju kołowym",
+    "Toczenie zewnętrzne i wewnętrzne, gwinty, rowki i fazy",
+    "Operacje z osią C, np. otwory poprzeczne i płaszczyzny"
+  ],
+  "materials": [
+    "Stal konstrukcyjna C45",
+    "Stal stopowa 42CrMo4",
+    "Stal nierdzewna 1.4301",
+    "Aluminium",
+    "Mosiądz",
+    "Brąz",
+    "Tworzywa POM i PA6"
+  ],
+  "dimensions": [
+    { "name": "Maksymalna średnica toczenia", "value": 350, "unit": "mm" },
+    { "name": "Maksymalna długość toczenia", "value": 800, "unit": "mm" }
+  ],
+  "tolerances": [
+    {
+      "name": "Tolerancja wymiarowa",
+      "value": "±0,02",
+      "unit": "mm",
+      "conditions": "dla wymiarów krytycznych oznaczonych na rysunku"
+    },
+    {
+      "name": "Chropowatość powierzchni",
+      "value": "Ra 1,6",
+      "unit": "µm",
+      "conditions": "na powierzchniach toczonych wykańczająco"
+    }
+  ],
+  "series": { "min": 1, "max": 5000 },
+  "seo": {
+    "title": "Toczenie CNC metali i tworzyw sztucznych | HUB-CNC",
+    "description": "Toczenie CNC części obrotowych w Krasnem. Średnica do 350 mm, długość do 800 mm, serie od 1 do 5000 sztuk. Sprawdź materiały i tolerancje."
+  }
+}

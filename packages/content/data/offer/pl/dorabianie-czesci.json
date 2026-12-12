@@ -1,0 +1,32 @@
+{
+  "id": "spare-parts",
+  "slug": "dorabianie-czesci",
+  "locale": "pl",
+  "draft": false,
+  "order": 2,
+  "title": "Dorabianie części zamiennych",
+  "lead": "Dorabiamy zużyte lub uszkodzone części maszyn dla działów utrzymania ruchu, także bez rysunku, na podstawie wzoru lub zdjęcia.",
+  "scope": [
+    "Odtworzenie części na podstawie wzoru, zdjęcia lub szkicu z wymiarami",
+    "Pojedyncze sztuki i krótkie serie części zamiennych",
+    "Wałki, tuleje, sworznie, koła i inne części obrotowe"
+  ],
+  "materials": [
+    "Stal konstrukcyjna C45",
+    "Stal stopowa 42CrMo4",
+    "Stal nierdzewna 1.4301",
+    "Aluminium",
+    "Mosiądz",
+    "Brąz",
+    "Tworzywa POM i PA6"
+  ],
+  "dimensions": [
+    { "name": "Maksymalna średnica części", "value": 350, "unit": "mm" },
+    { "name": "Maksymalna długość części", "value": 800, "unit": "mm" }
+  ],
+  "series": { "min": 1, "max": 50 },
+  "seo": {
+    "title": "Dorabianie części maszyn z wzoru | HUB-CNC",
+    "description": "Dorabianie części zamiennych dla utrzymania ruchu w Krasnem koło Rzeszowa. Wykonamy część na podstawie wzoru lub zdjęcia, także bez rysunku."
+  }
+}

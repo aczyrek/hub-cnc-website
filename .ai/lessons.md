@@ -19,6 +19,7 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 ## Kod i architektura
 
 - 2026-12-12 — Dla aktywnej strony stosuj wariant Tailwind `aria-[current=page]:` i testuj styl w przeglądarce, bo `aria-current:` wymaga wartości `true`.
+- 2026-12-12 — W pakiecie budowanym przez Turbopack nie twórz ścieżki katalogu przez `new URL('dir/', import.meta.url)`, bo Next traktuje to jako import zasobu i build kończy się błędem module-not-found. Użyj `join(dirname(fileURLToPath(import.meta.url)), …)`.
 - 2026-12-12 — Odczyt tokenu koloru z eksportu CSS przez `require.resolve` wykonuj w konfiguracji Next.js, ponieważ w layoucie Turbopack próbuje włączyć CSS do modułu JS.
 
 - 2026-12-12 — Przed podbiciem TypeScript sprawdź `npm view @astrojs/check peerDependencies`. W grudniu 2026 `@astrojs/check` 0.9.12 obsługuje tylko TS ^5 i ^6, choć TS 7 jest już wydany.
