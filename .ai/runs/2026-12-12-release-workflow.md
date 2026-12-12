@@ -1,0 +1,44 @@
+# Ręcznie uruchamiany workflow wydania (GitHub Release)
+
+Cele:
+- Workflow `Release` (`workflow_dispatch`) z wyborem wersji: `patch`, `minor`, `major` albo własny numer.
+- Podbicie pola `version` we wszystkich plikach `package.json` (root i `packages/*`).
+- Wpis wydania z `CHANGELOG.md` (sekcja `[Unreleased]` → `[X.Y.Z] - data`) jako opis GitHub Release.
+- Tag `vX.Y.Z` do powrotu do wersji; istniejący tag przerywa wydanie i nigdy nie jest nadpisywany.
+Specyfikacja: brak (zadanie od użytkownika przez `/om-auto-create-pr`; plan wykonania poniżej)
+Status: in-progress
+
+## Plan wykonania
+
+Cel: jedno kliknięcie w Actions wydaje wersję: commit z podbitymi wersjami i changelogiem, tag `vX.Y.Z`, GitHub Release z notatkami z changeloga.
+
+Zakres:
+- `scripts/release.mjs` (czysty Node, bez nowych zależności): obliczenie wersji, walidacja, podbicie `package.json`, przepisanie `CHANGELOG.md`, zapis notatek; testy w `scripts/release.test.mjs` (`node --test`, już w `pnpm test`).
+- `.github/workflows/release.yml`: `workflow_dispatch` z wejściami `bump` (choice) i `version` (tekst), kontrola istnienia taga lokalnie i na `origin`, commit `chore(release): vX.Y.Z`, tag z adnotacją, `git push --atomic` bez `--force`, `gh release create --verify-tag`.
+- `CHANGELOG.md` w formacie Keep a Changelog z sekcją `[Unreleased]`; root `package.json` dostaje `version: 0.0.0`.
+- Opis procesu w `README.md`.
+
+Poza zakresem: wdrożenie strony, automatyczne generowanie changeloga z commitów, publikacja pakietów npm.
+
+Ryzyka: ochrona gałęzi może blokować push `GITHUB_TOKEN` (wtedy trzeba dodać wyjątek dla Actions albo PAT); workflow nie da się uruchomić lokalnie, więc logikę sprawdzają testy skryptu i `actionlint`.
+
+## Progress
+
+> Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
+
+### Phase 1: Skrypt wydania
+
+- [ ] 1.1 scripts/release.mjs z testami
+- [ ] 1.2 CHANGELOG.md i wersja w root package.json
+
+### Phase 2: Workflow i dokumentacja
+
+- [ ] 2.1 .github/workflows/release.yml
+- [ ] 2.2 Opis wydawania w README.md
+
+---
+
+### 2026-12-12
+Zakres: dziennik z planem wykonania (pierwszy commit zadania, szkic PR).
+Decyzje/pułapki: odstępstwo od AGENTS.md (punkt 2): użytkownik zlecił autonomiczne `/om-auto-create-pr`, więc zamiast specyfikacji czekającej na akceptację jest plan w dzienniku, a akceptacja następuje w PR. Poprzednia sesja przerwana limitem użycia, nie zostawiła zmian. PR na `ai-workflow-structure` (`baseBranch`).
+Do zrobienia: fazy 1 i 2.
