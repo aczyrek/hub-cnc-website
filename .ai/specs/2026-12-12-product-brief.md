@@ -12,7 +12,7 @@ Strona HUB-CNC to wizytówka zakładu tokarskiego i CNC z Krasnego koło Rzeszow
 
 - Firma: HUB-CNC, Krasne 961A, 36-007 Krasne (pow. rzeszowski). Usługi tokarskie i obróbka CNC, klienci z całej Polski.
 - Dziś jedyną obecnością w sieci jest profil w Oferteo bez opisu, kontaktu i realizacji. Klient, który trafi na firmę, nie ma powodu jej zaufać ani sposobu, żeby łatwo wysłać zapytanie.
-- Cel biznesowy: **więcej zapytań ofertowych z załączonym rysunkiem technicznym** od dwóch grup:
+- Cel biznesowy: **więcej zapytań ofertowych z dokumentacją części** od dwóch grup:
   - **firmy produkcyjne** (zaopatrzenie, technolog, konstruktor): części seryjne i krótkie serie, liczy się powtarzalność, termin, cena, dokumentacja jakości;
   - **utrzymanie ruchu** (UR, mechanik, kierownik UR): pilne części zamienne, często jednostkowe, czasem bez rysunku (wzór, zużyta część, zdjęcie), liczy się czas reakcji.
 
@@ -62,13 +62,13 @@ Typowe strony małych zakładów CNC w regionie (do weryfikacji, nie fakty):
 ## Kryteria sukcesu
 
 Mierzone po 3 miesiącach od publikacji (wartości bazowe i docelowe ustala właściciel, patrz pytania):
-- **Główne:** liczba zapytań przez formularz z co najmniej jednym załącznikiem miesięcznie, wyższa niż łączna liczba zapytań z Oferteo w analogicznym okresie.
-- Udział zapytań z załącznikiem wśród wszystkich zapytań z formularza ≥ 60%.
+- **Główny cel po 3 miesiącach od publikacji** to co najmniej 10 zapytań z dokumentacją miesięcznie przez formularz. Oferteo służy wyłącznie do porównania.
+- Udział zapytań z dokumentacją wśród wszystkich zapytań z formularza ≥ 60%.
 - Udział zapytań „trafionych” (w zakresie możliwości firmy) ≥ 70%, oceniany przez właściciela.
 - Strona w top 10 Google dla 3 ustalonych fraz lokalnych (np. „usługi tokarskie Rzeszów”) i widoczna w Mapach Google po nazwie firmy.
 - Jakość techniczna (warunek konieczny, sprawdzany w CI): formularz działa z JS i bez JS, na desktopie i 390×844; axe bez błędów; Lighthouse ≥ 90 we wszystkich kategoriach na mobile.
 
-Pomiar: bez analityki z cookies. Licznik wysłanych formularzy i załączników po stronie serwera (log lub nagłówek w e-mailu) oraz pytanie w formularzu „Skąd o nas wiesz?” (opcjonalne).
+Właściciel sprawdza skrzynkę według numerów zapytań z formularza. Rysunek techniczny, model CAD lub zdjęcie części kwalifikują zapytanie także po dosłaniu e-mailem. Liczymy je raz, niezależnie od liczby plików i odpowiedzi. Trafność oceniamy osobno. Bez analityki z cookies. Pytanie „Skąd o nas wiesz?” pozostaje opcjonalne.
 
 ## Zakres MVP
 
@@ -161,14 +161,14 @@ Decyzja wynikająca z celu biznesowego: **załączniki są w MVP** (rozstrzyga o
 
 ## Założenia prototypu (2026-12-12)
 
-Użytkownik zdecydował, że prototyp powstaje na wiarygodnych, typowych dla branży danych, zanim właściciel odpowie na pytania. **To są założenia, a nie fakty o firmie**, i przed publikacją trzeba je potwierdzić. Prawdziwy jest tylko adres Krasne 961A, 36-007 Krasne. Telefon, e-mail, NIP i domena zostają placeholderami, żeby nie wymyślać danych, które mogą należeć do kogoś innego.
+Użytkownik zdecydował, że prototyp powstaje na wiarygodnych, typowych dla branży danych, zanim właściciel odpowie na pytania. **To są założenia, a nie fakty o firmie**, i przed publikacją trzeba je potwierdzić. Prawdziwy jest tylko adres Krasne 961A, 36-007 Krasne. Telefon, e-mail, NIP i domena zostają placeholderami, żeby nie wymyślać danych, które mogą należeć do kogoś innego. [Prywatny podgląd E01](2026-12-12-e01-page-primitives.md#podgląd-i-produkcja) pokazuje oznaczone szkice i symuluje wysyłkę.
 
 - Profil: toczenie jako specjalność, frezowanie 3-osiowe jako uzupełnienie; tokarki CNC do Ø 350 mm i długości 800 mm, oś C; centrum frezarskie 800 × 500 × 500 mm.
 - Materiały: stale (C45, 42CrMo4, 1.4301), aluminium, mosiądz, brąz, POM/PA6. Tolerancje IT7–IT8, ±0,02 mm, Ra 1,6.
-- Serie 1–5000 szt. (optimum 10–500). Wycena do 2 dni roboczych, pilne zlecenia UR tego samego dnia telefonicznie. Dorabianie z wzoru i zdjęcia: tak.
+- Serie 1–5000 szt. (optimum 10–500). Wycena do 2 dni roboczych, przy pilnych zleceniach UR zalecamy telefon i umożliwiamy wysłanie formularza. Dorabianie z wzoru i zdjęcia: tak.
 - Brak ISO, więc sekcja „Certyfikaty” nie wchodzi do MVP; na życzenie protokół pomiarowy i atest 3.1.
-- Wartość bazowa: ok. 15 zapytań miesięcznie ze wszystkich kanałów. Cel: co najmniej 10 zapytań z załącznikiem miesięcznie przez formularz po 3 miesiącach.
-- Limit plików w prototypie ok. 4 MB łącznie (limit funkcji na Vercelu do potwierdzenia), a przy większym pliku komunikat „wyślij na e-mail”.
+- Wartość bazowa: ok. 15 zapytań miesięcznie ze wszystkich kanałów.
+- Limit plików w prototypie ok. 4 MB łącznie (limit funkcji na Vercelu do potwierdzenia). Większe pliki klient dosyła w odpowiedzi na potwierdzenie.
 - SEO lokalne (Rzeszów, Podkarpacie) i komunikat o wysyłce na całą Polskę. Zapytania UR bez rysunku są pożądane.
 - 6 przykładowych realizacji bez nazw klientów (branża, materiał, seria, czas) i zdjęcia-placeholdery.
 - Analiza konkurencji: tylko archetypy (mały zakład, firma z Doliny Lotniczej, zakład dla UR) jako hipotezy; prawdziwe strony nadal do sprawdzenia.
