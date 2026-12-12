@@ -15,3 +15,8 @@ Zakres: specyfikacja monorepo z 5 fazami; faza 1: workspace pnpm, pakiety core (
 Decyzje/pułapki: odstępstwo na polecenie użytkownika: Next.js zamiast Astro ze standardów; plan zatwierdzony poleceniem „zapisz plan, potem zaimplementuj”. `{{FIRMA}}` = HUB-CNC z README; dane kontaktowe są tymczasowe (example.com). TS 6.0.3 (TS 7 bez JS API), Playwright 1.65.2 (1.66.0 blokuje `minimumReleaseAge`). Zależności runtime: next/react/react-dom (framework), zod (walidacja treści i env), server-only (blokada importu `content` w kliencie). Biome przeformatował `.ai/*.md`, przywrócone i wykluczone; 3 wnioski w `lessons.md`.
 Weryfikacja: `pnpm check` OK, `pnpm test` 13/13, `pnpm build` OK (`/` i 404 statyczne), `pnpm test:e2e` 16/16 (axe WCAG 2.2 AA, desktop i 390×844), `pnpm audit --prod` bez podatności; ręcznie: reguły granic zgłaszają błędy, zły `postalCode` przerywa build, zrzut mobile obejrzany. Nie sprawdzono: CI na GitHubie, czytnik ekranu.
 Do zrobienia: faza 2 (domeny treści, decyzja o MDX), potem fazy 3–5.
+
+### 2026-12-12
+Zakres: poprawka CI dla PR #4: `package-manager-cache: false` w `actions/setup-node@v5`.
+Decyzje/pułapki: setup-node v5 sam włącza cache pnpm na podstawie `packageManager` i pada („Unable to locate executable file: pnpm”), bo pnpm instaluje dopiero `corepack enable`; wniosek w `lessons.md`. Weryfikacja: wynik CI na GitHubie po pushu.
+Do zrobienia: faza 2 (domeny treści, decyzja o MDX), potem fazy 3–5.

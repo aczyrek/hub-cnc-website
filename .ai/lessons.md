@@ -11,6 +11,7 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 - 2026-12-12 — Biome 2.6 formatuje też Markdown, więc `biome.json` musi wykluczać `**/*.md` i `.ai`; inaczej `biome check --write` przepisuje specyfikacje i dzienniki ([szczegóły](lessons/2026-12-12-biome-formats-markdown.md)).
 - 2026-12-12 — `pnpm` może nie być w `PATH`: uruchamiaj go przez `corepack pnpm …`, a skrypty, które wołają `pnpm` wewnątrz, przez katalog tymczasowy z shimem `pnpm` → `exec corepack pnpm "$@"` dopisany na początek `PATH`.
 - 2026-12-12 — `minimumReleaseAge` w `pnpm-workspace.yaml` odrzuca wersje młodsze niż 3 dni; przypnij ostatnią starszą wersję (`npm view <pakiet> time --json`) zamiast dodawać wyjątek.
+- 2026-12-12 — `actions/setup-node@v5` przy polu `packageManager` sam włącza cache pnpm i pada, zanim `corepack enable` zainstaluje pnpm; ustaw `package-manager-cache: false` (albo zainstaluj pnpm przed setup-node).
 
 ## Kod i architektura
 
