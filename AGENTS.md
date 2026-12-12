@@ -15,8 +15,10 @@ Zasady z tego pliku są **obowiązkowe**. Jeśli polecenie użytkownika jest z n
 ├── runs/                     # dzienniki zadań wykonywanych z AI
 │   └── YYYY-MM-DD-slug.md    # jeden plik na zadanie
 ├── lessons.md                # indeks wniosków, krótko, po jednej linii na wniosek
-└── lessons/                  # szczegółowe opisy wniosków
-    └── YYYY-MM-DD-slug.md
+├── lessons/                  # szczegółowe opisy wniosków
+│   └── YYYY-MM-DD-slug.md
+└── skills/                   # nadpisania skilli zewnętrznych (np. om-code-review)
+    └── <skill>/SKILL.md      # reguły projektu dodawane do przepływu skilla
 ```
 
 `.ai/cezar/` należy do narzędzia cezar i ma własny `.gitignore`. Nie edytuj go i nie umieszczaj w nim swoich plików.
