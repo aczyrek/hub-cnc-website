@@ -76,7 +76,9 @@ Workflow ([release.yml](.github/workflows/release.yml), logika w `scripts/releas
 4. tworzy commit `chore(release): vX.Y.Z` i tag `vX.Y.Z`, a potem wypycha je razem do wybranej gałęzi,
 5. publikuje GitHub Release `vX.Y.Z` z wpisem z changeloga jako opisem. Wersje z sufiksem, np. `-rc.1`, są oznaczane jako prerelease.
 
-Wydanie się nie uda, jeśli sekcja `[Unreleased]` jest pusta, numer nie jest poprawnym semver albo nie jest większy od obecnej wersji, a także wtedy, gdy tag `vX.Y.Z` już istnieje. Istniejących tagów workflow nigdy nie nadpisuje. Wersję wydaną wcześniej przywrócisz poleceniem `git checkout vX.Y.Z` albo pobierzesz z jej strony w zakładce Releases.
+Wydanie się nie uda, jeśli sekcja `[Unreleased]` jest pusta, numer nie jest poprawnym semver albo nie jest większy od obecnej wersji, numer wpisano przy wyborze innym niż `custom`, a także wtedy, gdy tag `vX.Y.Z` już istnieje. Istniejących tagów workflow nigdy nie nadpisuje. Wersję wydaną wcześniej przywrócisz poleceniem `git checkout vX.Y.Z` albo pobierzesz z jej strony w zakładce Releases.
+
+Jeśli tag został wypchnięty, a krok publikacji Release się nie udał, ponowne uruchomienie odrzuci istniejący tag. Release utworzysz wtedy ręcznie: `gh release create vX.Y.Z --verify-tag --title vX.Y.Z --notes-file <wpis z CHANGELOG.md>`.
 
 ## Praca z agentami AI
 

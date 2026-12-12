@@ -53,6 +53,12 @@ export function compareVersions(a, b) {
 export function nextVersion(current, bump, custom = '') {
   const from = parseVersion(current);
   if (!from) throw new Error(`Current version "${current}" is not valid semver.`);
+  // A typed version with another bump is almost certainly a mistake; never ignore it silently.
+  if (bump !== 'custom' && custom.trim() !== '') {
+    throw new Error(
+      `Version "${custom}" was given with bump "${bump}"; choose "custom" to use it.`,
+    );
+  }
   let to;
   if (bump === 'major') to = { major: from.major + 1, minor: 0, patch: 0, prerelease: [] };
   else if (bump === 'minor')

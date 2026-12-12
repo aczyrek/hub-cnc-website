@@ -6,7 +6,7 @@ Cele:
 - Wpis wydania z `CHANGELOG.md` (sekcja `[Unreleased]` → `[X.Y.Z] - data`) jako opis GitHub Release.
 - Tag `vX.Y.Z` do powrotu do wersji; istniejący tag przerywa wydanie i nigdy nie jest nadpisywany.
 Specyfikacja: brak (zadanie od użytkownika przez `/om-auto-create-pr`; plan wykonania poniżej)
-Status: in-progress
+Status: done
 
 ## Plan wykonania
 
@@ -53,3 +53,8 @@ Zakres: `CHANGELOG.md` (Keep a Changelog, `[Unreleased]` z dotychczasowym zakres
 Decyzje/pułapki: dane wejściowe trafiają do skryptu przez `env`, nie przez `${{ }}` w `run`. Tag sprawdzany lokalnie i na `origin`, a `git push --atomic` bez `--force` dodatkowo odrzuca tag, który pojawił się w międzyczasie. `concurrency: release`, zadanie tylko z gałęzi. Workflow nie był uruchomiony w GitHub Actions (możliwe dopiero po scaleniu; ochrona gałęzi może blokować push `GITHUB_TOKEN`).
 Weryfikacja: `pnpm verify` OK (node --test 12/12, Vitest 50/50, build, E2E 56/56), `check:design-tokens` OK, `test:storybook` 2/2, actionlint OK, Semgrep (github-actions, javascript, secrets) 0 znalezisk, symulacja `--bump minor` lokalnie: 5 manifestów 0.1.0, changelog i notatki poprawne, `biome ci .` OK (cofnięta).
 Do zrobienia: przegląd PR.
+
+### 2026-12-12
+Zakres: poprawki po przeglądzie PR #27 (`om-auto-review-pr --autofix`): numer wpisany przy `bump` innym niż `custom` przerywa wydanie zamiast być ignorowany; README opisuje ręczne utworzenie Release, gdy tag już wypchnięto.
+Weryfikacja: `node --test` 12/12, `pnpm check` OK, Vitest 50/50 (build i E2E bez zmian względem poprzedniego wpisu, bo zmiana dotyczy tylko `scripts/` i README).
+Do zrobienia: nic.

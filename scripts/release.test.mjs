@@ -32,6 +32,8 @@ test('accepts a custom version only when it is valid semver and greater than the
   assert.throws(() => nextVersion('1.2.3', 'custom', '1.2.3-rc.1'), /must be greater/);
   assert.throws(() => nextVersion('1.2.3', 'custom', '1.0.0'), /must be greater/);
   assert.throws(() => nextVersion('1.2.3', 'bogus'), /Unknown bump/);
+  assert.throws(() => nextVersion('1.2.3', 'patch', '2.0.0'), /choose "custom"/);
+  assert.equal(nextVersion('1.2.3', 'patch', '  '), '1.2.4');
 });
 
 test('orders versions by semver precedence', () => {
