@@ -84,10 +84,17 @@ core ──▶ (tylko zod)
 | Skrypt | Polecenie |
 |---|---|
 | `dev` / `build` / `start` | `next dev` / `next build` / `next start` w `@hub-cnc/app` |
-| `check` | `biome ci . && pnpm -r typecheck` |
+| `lint` / `typecheck` | `biome ci .` / `pnpm -r typecheck` |
+| `check` | `pnpm lint && pnpm typecheck` |
 | `test` | `vitest run` (projekty: core, content, ui, app) |
+| `test:coverage` | `vitest run --coverage`; próg 100% linii, gałęzi, funkcji i instrukcji w `packages/*/src` |
+| `check:prerender` | po `build` sprawdza w `.next/prerender-manifest.json`, że każda strona z `src/app` jest statycznym HTML |
 | `test:e2e` | `playwright test` na buildzie produkcyjnym |
-| `verify` | `pnpm check && pnpm test && pnpm build && pnpm test:e2e` |
+| `verify` | `pnpm check && pnpm test:coverage && pnpm build && pnpm check:prerender && pnpm test:e2e` |
+
+### CI (GitHub Actions)
+
+Dodane 2026-12-12 (dziennik [ci-checks](../runs/2026-12-12-ci-checks.md)). `.github/workflows/ci.yml` uruchamia dla każdego PR-a i pusha do `main` niezależne joby, każdy jako osobny status check: `Lint`, `Typecheck & build` (z `check:prerender`), `Unit tests` (z progiem pokrycia 100%), `E2E tests` (własny build + Playwright) i `Audit`. Wszystkie pięć to checki wymagane w ochronie gałęzi `main`. Nowszy push do PR-a anuluje bieżący przebieg (`concurrency`). Zasady pokrycia i merge'a są w `AGENTS.md` (punkt 6).
 
 ## Fazy
 

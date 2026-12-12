@@ -25,11 +25,15 @@ export function localizedPath<Key extends RouteKey>(
   locale: Locale,
   ...[params]: [RouteParamName<Key>] extends [never] ? [] : [RouteParams<Key>]
 ): string {
-  const template: string = ROUTES[key][locale];
+  return fillPathParams(ROUTES[key][locale], params as Record<string, string> | undefined);
+}
+
+/** Replaces `[name]` segments with URL-encoded params; a missing or empty param throws. */
+export function fillPathParams(template: string, params?: Record<string, string>): string {
   return template.replace(/\[([^\]]+)\]/g, (_match, name: string) => {
-    const value = (params as Record<string, string> | undefined)?.[name];
+    const value = params?.[name];
     if (value === undefined || value === '') {
-      throw new Error(`Missing route param "${name}" for route "${key}"`);
+      throw new Error(`Missing route param "${name}" in path "${template}"`);
     }
     return encodeURIComponent(value);
   });

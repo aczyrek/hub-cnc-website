@@ -23,4 +23,8 @@ describe('getCompany', () => {
   it('returns validated data for the default locale', () => {
     expect(getCompany('pl').name).toBe('HUB-CNC');
   });
+
+  it('parses the content once and returns the cached object afterwards', () => {
+    expect(getCompany('pl')).toBe(getCompany('pl'));
+  });
 });

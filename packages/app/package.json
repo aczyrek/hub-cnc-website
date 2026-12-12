@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "check:prerender": "node scripts/check-prerender.mjs",
     "start": "next start",
     "typecheck": "tsc -p tsconfig.json",
     "test:e2e": "playwright test"

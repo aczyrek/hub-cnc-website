@@ -56,9 +56,11 @@ pnpm dev               # http://localhost:3000
 
 | Polecenie | Co robi |
 |---|---|
-| `pnpm check` | Biome (lint, format, granice pakietów) i `tsc` we wszystkich pakietach |
+| `pnpm check` | Biome (lint, format, granice pakietów) i `tsc` we wszystkich pakietach; osobno `pnpm lint` i `pnpm typecheck` |
 | `pnpm test` | testy jednostkowe (Vitest) |
+| `pnpm test:coverage` | testy jednostkowe z pokryciem; wymagane jest 100% |
 | `pnpm build` | build produkcyjny |
+| `pnpm check:prerender` | po buildzie sprawdza, że wszystkie strony są statycznym HTML |
 | `pnpm test:e2e` | testy E2E i dostępności (Playwright + axe) na buildzie; pierwszy raz: `pnpm --filter @hub-cnc/app exec playwright install chromium` |
 | `pnpm verify` | wszystkie powyższe po kolei |
 

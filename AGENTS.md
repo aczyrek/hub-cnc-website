@@ -88,6 +88,11 @@ Nie uznawaj zadania za skończone, dopóki nie sprawdzisz, czy zmiana działa.
 - Jeśli czegoś nie dało się sprawdzić, napisz to wprost w podsumowaniu dla użytkownika i w dzienniku. Nie twierdź, że coś działa, jeśli tego nie sprawdziłeś.
 - Przejrzyj własny diff tak, jakby przygotował go ktoś inny. Jeśli poprawka wyszła zawiła albo doraźna, napisz ją od nowa, korzystając z tego, co już wiesz, zanim zrobisz commit.
 
+### 6. Pokrycie testami i merge pull requestów
+
+- **100% pokrycia testami jednostkowymi.** Każda nowa funkcja, komponent, moduł i gałąź logiki w `packages/*/src` ma testy jednostkowe (Vitest), które dają **100% pokrycia linii, gałęzi, funkcji i instrukcji**. Próg jest ustawiony w `vitest.config.ts` i sprawdza go `pnpm test:coverage` oraz check `Unit tests` w CI. Kod bez pełnego pokrycia nie trafia do `main`. Nie obniżaj progów, nie dopisuj wykluczeń do `coverage.exclude` i nie używaj komentarzy `v8 ignore`/`istanbul ignore`. Jeśli kodu nie da się pokryć, zmień go tak, żeby dał się przetestować (np. wydziel czystą funkcję), albo zaproponuj zmianę zasady w specyfikacji. Testy E2E nie zastępują testów jednostkowych.
+- **Bez zielonych checków nie ma merge'a.** Pull requesta nie merdżujemy, dopóki wszystkie wymagane checki CI (`Lint`, `Typecheck & build`, `Unit tests`, `E2E tests`, `Audit`) nie są zielone **na najnowszym commicie PR-a**. Zielony wynik na starszym commicie się nie liczy: po każdym nowym pushu czekasz na nowy komplet wyników. Nie merdżujesz z czerwonym, anulowanym, pominiętym ani trwającym checkiem i nie omijasz ochrony gałęzi (`--admin`, wyłączanie reguł). Niestabilny test naprawiasz, a nie restartujesz do skutku.
+
 ## Architektura i standardy kodu
 
 Strona to monorepo pnpm na Next.js (App Router), React, TypeScript i Tailwind CSS. Obowiązują dwie specyfikacje: [monorepo Next.js](.ai/specs/2026-12-12-nextjs-monorepo.md) (stack, pakiety, fazy) i [standardy inżynieryjne](.ai/specs/2026-12-12-engineering-standards.md) (domeny, konwencje, a11y, SEO, bezpieczeństwo). Gdy się różnią, pierwszeństwo ma specyfikacja monorepo. Opis architektury jest w [README.md](README.md#architektura).
@@ -116,7 +121,7 @@ Strona to monorepo pnpm na Next.js (App Router), React, TypeScript i Tailwind CS
 - **Style:** klasy Tailwind, tokeny w `@theme` w `packages/app/src/app/globals.css`. Bez wartości spoza tokenów i bez `!important`. Nowy kolor wymaga sprawdzenia kontrastu (WCAG 2.2 AA) i wpisania wyniku w komentarzu przy tokenach.
 - **Nazwy:** komponenty React w plikach PascalCase (`SkipLink.tsx`, `CompanyContact.tsx`, komponenty domenowe z prefiksem konceptu), pozostałe moduły TS w kebab-case, pliki konwencji Next.js (`page.tsx`, `layout.tsx`) bez zmian. Kod i komentarze po angielsku, treści i dokumentacja po polsku.
 - **TypeScript** w trybie `strict` z `noUncheckedIndexedAccess` i `exactOptionalPropertyTypes`. Zakazane są `any`, `!` (non-null assertion) i `@ts-ignore`. Eksporty nazwane; eksport domyślny tylko tam, gdzie wymaga go Next.js lub narzędzie.
-- **Testy** jednostkowe leżą obok kodu (`*.test.ts(x)`, Vitest). Testy E2E i a11y (Playwright + axe, desktop i 390×844) są w `packages/app/e2e/*.spec.ts`. Każda nowa trasa trafia do skanu axe.
+- **Testy** jednostkowe leżą obok kodu (`*.test.ts(x)`, Vitest) i pokrywają 100% kodu (punkt 6); wspólne fixtures i stuby testowe są w katalogu `test/` pakietu. Testy E2E i a11y (Playwright + axe, desktop i 390×844) są w `packages/app/e2e/*.spec.ts`. Każda trasa z `ROUTES` trafia automatycznie do testu „strona się otwiera” i do skanu axe.
 
 ### Polecenia
 
@@ -126,11 +131,17 @@ pnpm uruchamiasz przez `corepack` (wersja z pola `packageManager`). Jeśli `pnpm
 |---|---|
 | `pnpm install` | instalacja; pnpm odrzuca wersje młodsze niż 3 dni (`minimumReleaseAge`), wtedy przypnij starszą wersję zamiast dodawać wyjątek |
 | `pnpm dev` | serwer deweloperski |
-| `pnpm check` | Biome (lint, format, granice) i `tsc` we wszystkich pakietach |
+| `pnpm lint` | Biome (lint, format, granice pakietów) |
+| `pnpm typecheck` | `tsc` we wszystkich pakietach |
+| `pnpm check` | `lint` i `typecheck` |
 | `pnpm test` | testy jednostkowe Vitest |
+| `pnpm test:coverage` | testy jednostkowe z pomiarem pokrycia; pada poniżej 100% (raport w `coverage/`) |
 | `pnpm build` | build produkcyjny Next.js |
+| `pnpm check:prerender` | sprawdza, że każda strona z `src/app` została wyeksportowana jako statyczny HTML (najpierw `pnpm build`) |
 | `pnpm test:e2e` | Playwright + axe na buildzie produkcyjnym (najpierw `pnpm build`) |
 | `pnpm verify` | wszystko powyżej po kolei; uruchom przed każdym commitem z kodem (punkt 5) |
+
+CI (`.github/workflows/ci.yml`) uruchamia dla każdego PR-a niezależne joby: `Lint` (`pnpm lint`), `Typecheck & build` (`typecheck`, `build`, `check:prerender`), `Unit tests` (`test:coverage`), `E2E tests` (`build`, `test:e2e`) i `Audit` (`pnpm audit --prod --audit-level high`). Wspólne przygotowanie środowiska jest w `.github/actions/setup/`.
 
 ## Dobre praktyki
 
@@ -142,6 +153,7 @@ pnpm uruchamiasz przez `corepack` (wersja z pola `packageManager`). Jeśli `pnpm
 ## Lista kontrolna przed każdym commitem
 
 - [ ] Zmiana jest zweryfikowana (punkt 5), a wynik weryfikacji jest zapisany w dzienniku.
+- [ ] Nowy i zmieniony kod ma 100% pokrycia testami jednostkowymi (`pnpm test:coverage`, punkt 6).
 - [ ] Dziennik `.ai/runs/YYYY-MM-DD-slug.md` istnieje. Jeśli to pierwszy commit zadania, właśnie go utworzyłeś.
 - [ ] Na końcu dziennika jest nowy wpis o długości 2–5 linii: data, zakres, decyzje lub pułapki, co zostało.
 - [ ] Status w nagłówku dziennika jest aktualny.

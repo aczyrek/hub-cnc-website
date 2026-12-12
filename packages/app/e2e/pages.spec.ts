@@ -1,7 +1,21 @@
 import AxeBuilder from '@axe-core/playwright';
+import { LOCALES, ROUTES } from '@hub-cnc/core';
 import { expect, test } from '@playwright/test';
 
-const ROUTES_TO_SCAN = ['/', '/nie-istnieje/'];
+// Every key page from ROUTES, so a new route is checked without editing this file.
+const KEY_PAGES = Object.values(ROUTES).flatMap((paths) =>
+  LOCALES.map((locale) => (paths as Record<string, string>)[locale] ?? ''),
+);
+const ROUTES_TO_SCAN = [...KEY_PAGES, '/nie-istnieje/'];
+
+for (const path of KEY_PAGES) {
+  test(`${path} opens with status 200, a title and a heading`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle(/\S/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+}
 
 for (const path of ROUTES_TO_SCAN) {
   test(`${path} has no axe violations (WCAG 2.2 AA)`, async ({ page }) => {

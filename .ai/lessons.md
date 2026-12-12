@@ -19,4 +19,6 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 
 - 2026-12-12 — TypeScript 7 (natywny) nie eksportuje klasycznego JS API (`require('typescript')` zwraca tylko wersję), a `next build` z niego korzysta; w projekcie Next.js zostań przy TS 6.x, dopóki Next nie ogłosi wsparcia TS 7.
 
+- 2026-12-12 — Kod z efektami przy imporcie testuj przez `vi.stubEnv` + `vi.resetModules()` + dynamiczny `import()`, dane JSON podmieniaj `vi.mock` w osobnym pliku testu, a logikę nieosiągalną przez publiczne API wydzielaj do czystej funkcji; pliki tras Next.js i `next/link` renderują się w Vitest przez `renderToStaticMarkup` ([szczegóły](lessons/2026-12-12-unit-testing-next-modules.md)).
+
 ## Środowisko i wdrożenie

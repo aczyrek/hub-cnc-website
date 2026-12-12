@@ -20,4 +20,9 @@ describe('Container', () => {
     );
     expect(html).toMatch(/^<section class="mx-auto[^"]* py-8">x<\/section>$/);
   });
+
+  it('renders a div with only the gutter classes by default', () => {
+    const html = renderToStaticMarkup(<Container>x</Container>);
+    expect(html).toBe('<div class="mx-auto w-full max-w-6xl px-4 sm:px-6">x</div>');
+  });
 });
