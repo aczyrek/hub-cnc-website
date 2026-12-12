@@ -117,7 +117,7 @@ test('the CSP blocks an injected foreign script and a foreign form target withou
 // flags the day the gap closes, for example after moving to a host that adds the headers.
 test('redirect responses carry the security headers', async ({ request }) => {
   test.fail(true, 'Known Next.js limitation, see threat model F2');
-  const response = await request.get('/uslugi/toczenie-cnc/', { maxRedirects: 0 });
+  const response = await request.get('/oferta/toczenie-cnc/', { maxRedirects: 0 });
   expect(response.status()).toBe(308);
   expect(response.headers()['strict-transport-security']).toBeDefined();
 });
@@ -138,9 +138,9 @@ test('trailing-slash and config redirects never leave the site (no open redirect
   baseURL,
 }) => {
   await test.step('Given a legitimate redirect (positive control)', async () => {
-    const response = await request.get('/uslugi/toczenie-cnc/', { maxRedirects: 0 });
+    const response = await request.get('/oferta/toczenie-cnc/', { maxRedirects: 0 });
     expect(response.status()).toBe(308);
-    expect(response.headers().location).toBe('/oferta/toczenie-cnc/');
+    expect(response.headers().location).toBe('/uslugi/toczenie-cnc/');
   });
 
   for (const path of ['//evil.example', '/\\evil.example', '/oferta//evil.example']) {
@@ -161,7 +161,7 @@ test('a cross-origin multipart Server Action call is rejected and the site keeps
     expect((await request.get('/')).status()).toBe(200);
   });
 
-  const paths = await sitemapPaths(request);
+  const paths = [...(await sitemapPaths(request)), '/zapytanie/'];
   for (const path of paths) {
     await test.step(`When a forged action with an EXE and CRLF headers hits ${path}`, async () => {
       const response = await request.post(path, {
@@ -175,8 +175,7 @@ test('a cross-origin multipart Server Action call is rejected and the site keeps
           file: { name: 'rysunek.pdf.exe', mimeType: 'application/pdf', buffer: Buffer.from('MZ') },
         },
       });
-      expect(response.status(), path).toBeGreaterThanOrEqual(400);
-      expect(response.status(), path).toBeLessThan(500);
+      expect(response.status(), path).toBe(403);
       expect(await response.text(), path).not.toMatch(/at \w+ \(|node_modules/);
     });
   }

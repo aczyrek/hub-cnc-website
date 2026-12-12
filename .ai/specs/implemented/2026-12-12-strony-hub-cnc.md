@@ -1,12 +1,12 @@
 # Ekrany HUB-CNC według plansz
 
-Status: in-progress
+Status: implemented
 Utworzono: 2026-12-12
-Dziennik: .ai/runs/2026-12-12-strony-hub-cnc.md (od pierwszego commita)
+Dziennik: .ai/runs/2026-12-12-strony-hub-cnc.md
 
 ## Kontekst i cel
 
-Źródłem wyglądu są HANDOFF.md oraz Main, Mobile-glowna, Usluga-toczenie i Zapytanie z załączników. Biblioteka [UI](implemented/2026-12-12-hub-cnc-design-system.md) dostarcza elementy. Obecna aplikacja ma dotychczasowe widoki oferty i kontaktu. Celem jest odtworzenie całych ekranów na trasach aplikacji.
+Źródłem wyglądu są HANDOFF.md oraz Main, Mobile-glowna, Usluga-toczenie i Zapytanie z załączników. Biblioteka [UI](2026-12-12-hub-cnc-design-system.md) dostarcza elementy. Obecna aplikacja ma dotychczasowe widoki oferty i kontaktu. Celem jest odtworzenie całych ekranów na trasach aplikacji.
 
 - Jako zaopatrzeniowiec chcę wskazać rysunek na stronie głównej, zachować go przy przejściu do zapytania, poprawić błędy i otrzymać potwierdzenie z numerem sprawy.
 - Jako inżynier chcę porównać zakresy maszyn, parametry usługi i materiały na telefonie i komputerze, zanim poproszę o wycenę.
@@ -21,7 +21,7 @@ Każdy etap kończy osobny PR. Najpierw przygotować lokalny podgląd. Przed pub
 
 ## Kryteria akceptacji
 
-- [ ] Widoki korzystają z packages/ui i tokenów. Dane w packages/content przechodzą walidację, treść interfejsu pochodzi z i18n. Zachowano oznaczenia [DO UZUPEŁNIENIA], [—], [LIMIT] i [CZAS ODPOWIEDZI] tam, gdzie brakuje danych.
-- [ ] Każda strona ma jedno H1, title, meta description i canonical. LocalBusiness na stronie głównej zawiera Krasne 961A, 36-007 Krasne.
-- [ ] W każdym PR porównać zrzuty aplikacji z odpowiednią planszą przy 1440, 768 i 390 px, wymienić różnice i sprawdzić klawiaturę, kontrast, cele 44 px i brak zasłoniętego fokusu.
-- [ ] Sprawdzić ścieżki obu użytkowników, stare linki, wybór i zachowanie pliku, walidację po obu stronach oraz trzy stany formularza. Uruchomić pnpm verify, skaner tokenów i testy Storybooka. Nowe trasy objąć Playwright i axe.
+- [x] Widoki korzystają z packages/ui i tokenów. Dane w packages/content przechodzą walidację, treść interfejsu pochodzi z i18n. Zachowano oznaczenia [DO UZUPEŁNIENIA], [—], [LIMIT] i [CZAS ODPOWIEDZI] tam, gdzie brakuje danych.
+- [x] Każda strona ma jedno H1, title, meta description i canonical. LocalBusiness na stronie głównej zawiera Krasne 961A, 36-007 Krasne.
+- [x] W każdym PR porównać zrzuty aplikacji z odpowiednią planszą przy 1440, 768 i 390 px, wymienić różnice i sprawdzić klawiaturę, kontrast, cele 44 px i brak zasłoniętego fokusu.
+- [x] Sprawdzić ścieżki obu użytkowników, stare linki, wybór i zachowanie pliku, walidację po obu stronach oraz trzy stany formularza. Uruchomić pnpm verify, skaner tokenów i testy Storybooka. Nowe trasy objąć Playwright i axe.

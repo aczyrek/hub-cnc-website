@@ -20,9 +20,9 @@ describe('localizedPath', () => {
 
   it('fills and encodes params of a dynamic route', () => {
     expect(localizedPath('offerDetail', 'pl', { slug: 'toczenie-cnc' })).toBe(
-      '/oferta/toczenie-cnc/',
+      '/uslugi/toczenie-cnc/',
     );
-    expect(localizedPath('offerDetail', 'pl', { slug: 'a b' })).toBe('/oferta/a%20b/');
+    expect(localizedPath('offerDetail', 'pl', { slug: 'a b' })).toBe('/uslugi/a%20b/');
   });
 
   it('rejects a missing param', () => {

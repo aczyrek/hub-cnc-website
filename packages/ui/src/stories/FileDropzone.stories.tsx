@@ -89,3 +89,6 @@ export const Drop: Story = {
     await expect(await canvas.findByText('detal.pdf · gotowy')).toBeVisible();
   },
 };
+export const Compact: Story = {
+  args: { compact: true, hint: 'PDF · STEP · DXF · DWG · do 4 MB łącznie', maxTotalBytes: 4000000 },
+};
