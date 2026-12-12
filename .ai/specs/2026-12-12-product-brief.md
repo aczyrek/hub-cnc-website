@@ -159,6 +159,20 @@ Decyzja wynikająca z celu biznesowego: **załączniki są w MVP** (rozstrzyga o
 18. Czy właściciel chce sam dodawać realizacje, czy wystarczy, że prześle je do wprowadzenia?
 19. Czy potrzebna jest wersja angielska w MVP (klienci zagraniczni)?
 
+## Założenia prototypu (2026-12-12)
+
+Użytkownik zdecydował, że prototyp powstaje na wiarygodnych, typowych dla branży danych, zanim właściciel odpowie na pytania. **To są założenia, a nie fakty o firmie**, i przed publikacją trzeba je potwierdzić. Prawdziwy jest tylko adres Krasne 961A, 36-007 Krasne. Telefon, e-mail, NIP i domena zostają placeholderami, żeby nie wymyślać danych, które mogą należeć do kogoś innego.
+
+- Profil: toczenie jako specjalność, frezowanie 3-osiowe jako uzupełnienie; tokarki CNC do Ø 350 mm i długości 800 mm, oś C; centrum frezarskie 800 × 500 × 500 mm.
+- Materiały: stale (C45, 42CrMo4, 1.4301), aluminium, mosiądz, brąz, POM/PA6. Tolerancje IT7–IT8, ±0,02 mm, Ra 1,6.
+- Serie 1–5000 szt. (optimum 10–500). Wycena do 2 dni roboczych, pilne zlecenia UR tego samego dnia telefonicznie. Dorabianie z wzoru i zdjęcia: tak.
+- Brak ISO, więc sekcja „Certyfikaty” nie wchodzi do MVP; na życzenie protokół pomiarowy i atest 3.1.
+- Wartość bazowa: ok. 15 zapytań miesięcznie ze wszystkich kanałów. Cel: co najmniej 10 zapytań z załącznikiem miesięcznie przez formularz po 3 miesiącach.
+- Limit plików w prototypie ok. 4 MB łącznie (limit funkcji na Vercelu do potwierdzenia), a przy większym pliku komunikat „wyślij na e-mail”.
+- SEO lokalne (Rzeszów, Podkarpacie) i komunikat o wysyłce na całą Polskę. Zapytania UR bez rysunku są pożądane.
+- 6 przykładowych realizacji bez nazw klientów (branża, materiał, seria, czas) i zdjęcia-placeholdery.
+- Analiza konkurencji: tylko archetypy (mały zakład, firma z Doliny Lotniczej, zakład dla UR) jako hipotezy; prawdziwe strony nadal do sprawdzenia.
+
 ## Kryteria akceptacji briefu
 
 - [ ] Analiza trzech stron konkurencji uzupełniona według ramy (sekcja „Analiza konkurencji”).
