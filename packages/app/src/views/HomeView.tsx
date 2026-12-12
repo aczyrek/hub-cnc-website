@@ -10,9 +10,9 @@ export function HomeView({ company, locale }: { company: Company; locale: Locale
       <Section id="services" title={t(locale, 'home.services')}>
         <Link
           className="inline-block py-2 font-semibold text-brand underline underline-offset-4"
-          href={localizedPath('turning', locale)}
+          href={localizedPath('offer', locale)}
         >
-          {t(locale, 'nav.turning')}
+          {t(locale, 'home.offerLink')}
         </Link>
       </Section>
     </>

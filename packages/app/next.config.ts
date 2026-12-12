@@ -22,6 +22,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: true,
   transpilePackages: ['@hub-cnc/core', '@hub-cnc/content', '@hub-cnc/ui'],
+  async redirects() {
+    // E02 moved the turning service from /uslugi/ to the offer catalog.
+    return [
+      { source: '/uslugi/toczenie-cnc/', destination: '/oferta/toczenie-cnc/', permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

@@ -22,7 +22,9 @@
         "**/*.config.mjs",
         "packages/app/src/app/**/page.tsx",
         "packages/app/src/app/**/layout.tsx",
-        "packages/app/src/app/**/not-found.tsx"
+        "packages/app/src/app/**/not-found.tsx",
+        "packages/app/src/app/sitemap.ts",
+        "packages/app/src/app/robots.ts"
       ],
       "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
     },
