@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Toczenie CNC | HUB-CNC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202122;background:#fafafa;font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{margin:auto;width:100%;max-width:72rem;padding-inline:1rem}
+@media(min-width:640px){.wrap{padding-inline:1.5rem}}
+a,button,summary{color:inherit;text-underline-offset:4px;cursor:pointer}
+:focus-visible{outline:3px solid #555;outline-offset:4px}
+.skip:not(:focus){position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.skip:focus{position:fixed;top:8px;left:8px;background:white;padding:12px;z-index:5}
+header,footer{background:white;border-block:1px solid #ccc}
+.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.row{padding-block:16px}nav a{padding:10px 0;font-weight:550}
+[aria-current]{text-decoration-thickness:3px}
+.logo{letter-spacing:-.05em;font-size:1.5rem;font-weight:900;text-decoration:none}
+button,.cta{display:inline-block;font:inherit;font-weight:600;background:white;border:1px solid #888;padding:11px 16px;border-radius:5px;text-decoration:none;text-align:center}
+.cta{background:#202122;color:white;border-color:#202122}
+button:hover,.cta:hover{background:#494949;color:white}
+.strip{background:#ededed;font-size:.875rem}#notice:empty{display:none}.strip button{padding:6px 10px}
+main{padding-block:clamp(28px,5vw,70px);min-height:64vh}
+h1,h2,p{margin:0 0 18px}h1{font-size:clamp(2rem,5vw,4rem);line-height:1.08;letter-spacing:-.045em}
+h2{font-size:1.28rem;line-height:1.3}
+small,.tag{font:600 .85rem/1.55 ui-monospace,monospace;color:#515151}
+.tag{text-transform:uppercase;letter-spacing:.08em}
+.grid,.pair,.cards{display:grid;gap:20px;align-items:start}
+.grid{grid-template-columns:1.1fr 1fr;gap:5%}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+article,fieldset,.box{background:white;border:1px solid #ccc;border-radius:8px;padding:clamp(16px,2.4vw,32px);min-width:0;margin:0 0 20px}
+figure{margin:0 0 20px;background:repeating-linear-gradient(135deg,#eee,#eee 9px,#e6e6e6 10px,#eee 11px);text-align:center;padding:32px 8px;font-size:.875rem}
+svg{display:block;width:100%;max-height:230px}
+dl{margin:0}dt{border-top:1px solid #ddd;padding-top:12px;color:#535353}dd{margin:3px 0 14px;font-weight:650}
+.actions{border-top:1px solid #ccc;margin-top:22px}
+label,legend,summary{font-weight:600}label{display:block;min-width:0;margin-bottom:16px}
+input,textarea,select{display:block;font:inherit;color:inherit;width:100%;min-width:0;padding:10px;border:1px solid #787878;background:white;border-radius:4px;margin-top:6px}
+input[type=checkbox]{display:inline-block;width:20px;height:20px;vertical-align:middle;accent-color:#222}
+[aria-invalid=true]{outline:2px dashed #222}#errors:not(:empty),#status:not(:empty){border-left:5px solid;padding:14px;background:#eee;margin-bottom:18px}
+details{margin:16px 0}form{max-width:52rem}legend{padding-inline:8px}#files button{margin:5px}
+@media(max-width:760px){.grid,.pair,.cards{grid-template-columns:minmax(0,1fr);gap:0}nav{width:100%;gap:0 12px;font-size:.9rem}nav .cta,.actions .cta{width:100%}.strip .row{padding-block:10px}.strip button{min-height:40px}}
+</style>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<div class="strip"><div class="wrap row"><span>Prototyp prywatny · Dane robocze · Bez wysyłki</span><button id="reset">Zacznij od nowa</button><span role="status" id="notice"></span></div></div>
+<header><div class="wrap row"><a class="logo" href="#usluga">HUB-CNC</a>
+<nav aria-label="Główna"><a href="#usluga">Toczenie CNC</a><a href="#park">Park maszynowy</a><a href="#prace">Realizacje</a><a class="cta" href="#formularz">Wyślij rysunek do wyceny</a></nav></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<section id="usluga">
+<p class="tag">Oferta / Krasne k. Rzeszowa</p>
+<div class="grid"><div><h1>Toczenie CNC</h1>
+<p>Obróbka części z rysunku, wzoru lub zdjęcia. Wysyłka kurierem na terenie całej Polski.</p>
+<figure><svg viewBox="0 0 420 190" role="img" aria-label="Schemat poglądowy toczenia">
+<defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#aaa"/><stop offset=".32" stop-color="#fff"/><stop offset="1" stop-color="#aaa"/></linearGradient></defs>
+<g fill="url(#metal)" stroke="#333" stroke-width="1.5"><path d="M75 41H184V63H302V76H355V114H302V127H184V149H75Z"/><path d="M184 63V127M302 76V114M75 47H184M75 143H184M184 69H302M184 121H302"/></g>
+<path stroke="#555" stroke-dasharray="14 4 3 4" d="M20 95H400"/><path stroke="#444" fill="none" d="M75 36V12M355 71V12M75 20H355M70 25L80 15M350 25L360 15M65 41H32M65 149H32M42 41V149M37 46L47 36M37 154L47 144"/>
+<text x="16" y="85">Ø</text><text x="210" y="16">L</text></svg>Schemat poglądowy</figure>
+<a class="cta" href="#park">Zobacz park maszynowy →</a></div>
+<article><p class="tag">Założenia do potwierdzenia</p><h2>Zakres toczenia</h2><dl>
+<dt>Maksymalna średnica i długość</dt><dd>Ø 350 mm × 800 mm</dd>
+<dt>Materiały</dt><dd>Stale C45, 42CrMo4, 1.4301, aluminium, mosiądz, brąz, POM, PA6</dd>
+<dt>Tolerancje i chropowatość</dt><dd>IT7–IT8 · ±0,02 mm · Ra 1,6</dd>
+<dt>Wielkość serii</dt><dd>1–5000 szt. · optymalnie 10–500</dd>
+<dt>Wycena</dt><dd>Do 2 dni roboczych</dd></dl><a href="#formularz">Wyślij rysunek do wyceny →</a></article></div></section>
+<section hidden id="park"><p class="tag">HUB-CNC / Wyposażenie</p><h1>Park maszynowy</h1>
+<p>Parametry są założeniami do potwierdzenia.</p>
+<div class="pair"><article><figure>Zdjęcie maszyny<br>[DO UZUPEŁNIENIA]</figure><h2>Tokarki CNC</h2><dl><dt>Zakres toczenia</dt><dd>Ø do 350 mm · długość do 800 mm</dd><dt>Wyposażenie</dt><dd>Oś C</dd><dt>Model i sterowanie</dt><dd>[DO UZUPEŁNIENIA]</dd></dl></article>
+<article><figure>Zdjęcie maszyny<br>[DO UZUPEŁNIENIA]</figure><h2>Centrum frezarskie</h2><dl><dt>Pole robocze</dt><dd>800 × 500 × 500 mm</dd><dt>Frezowanie</dt><dd>3-osiowe</dd><dt>Model i sterowanie</dt><dd>[DO UZUPEŁNIENIA]</dd></dl></article></div>
+<div class="row actions"><a href="#usluga">← Toczenie CNC</a><a class="cta" href="#prace">Zobacz realizacje →</a></div></section>
+<section hidden id="prace"><p class="tag">HUB-CNC / Części</p><h1>Realizacje</h1>
+<div class="cards" id="cards"></div><div class="row actions"><a href="#park">← Park maszynowy</a><a class="cta" href="#formularz">Przejdź do zapytania →</a></div></section>
+<section hidden id="formularz"><p class="tag">Toczenie CNC / Wycena</p><h1>Zapytanie ofertowe</h1>
+<p>Użyj fikcyjnych danych i plików testowych. Pola z * są wymagane.</p>
+<form novalidate autocomplete="off">
+<div id="errors" tabindex="-1" role="alert"></div>
+<fieldset><legend>01 / Dane kontaktowe</legend><div class="pair">
+<label>Imię *<input id="imie" required maxlength="100"></label>
+<label>E-mail *<input id="email" type="email" required maxlength="254"></label>
+<label>Firma<input id="firma" maxlength="150"></label>
+<label>Telefon<input id="tel" type="tel" maxlength="30"></label></div></fieldset>
+<fieldset><legend>02 / Szczegóły części</legend>
+<label>Usługa *<select id="service" required><option>Toczenie CNC</option><option>Inne</option></select></label>
+<label>Opis * (20–5000 znaków)<textarea id="opis" rows="4" required maxlength="5000"></textarea></label>
+<div class="pair"><label>Materiał<input id="material" maxlength="100"></label><label>Liczba sztuk<input id="qty" type="number" min="1" max="1000000"></label>
+<label>Termin<input id="date" type="date"></label><label>Skąd o nas wiesz?<select><option>Wybierz opcjonalnie</option><option>Wyszukiwarka</option><option>Polecenie</option><option>Oferteo</option><option>Inne</option></select></label></div>
+<label><input id="urgent" type="checkbox"> Pilne (utrzymanie ruchu)</label>
+<p id="urgentInfo" hidden>W pilnej sprawie zalecamy telefon [DO UZUPEŁNIENIA]. Możesz też wysłać formularz.</p></fieldset>
+<fieldset><legend>03 / Rysunek lub zdjęcie</legend>
+<p id="limits">Do 5 plików, łącznie 4 MB. PDF, STEP/STP, IGES/IGS, DXF, DWG, STL, JPG/JPEG, PNG. Większy plik możesz dosłać w odpowiedzi na potwierdzenie.</p>
+<label>Dodaj załączniki<input type="file" id="upload" multiple aria-describedby="limits"></label>
+<div id="files" aria-live="polite"></div></fieldset>
+<label><input id="consent" type="checkbox" required> Zgoda RODO * [DO UZUPEŁNIENIA]</label>
+<details><summary>Polityka prywatności</summary><p>[DO UZUPEŁNIENIA]</p></details>
+<details><summary>Test stanu wysyłki</summary><label>Wynik symulacji<select id="mode"><option>Przyjęcie</option><option>Błąd wysyłki</option><option>Nieznany wynik</option><option>Brak potwierdzenia e-mail</option><option>Blokada</option></select></label></details>
+<div role="status" id="status" tabindex="-1"></div>
+<div class="row actions"><a href="#prace">← Realizacje</a><button class="cta" id="send">Wyślij zapytanie</button></div></form></section>
+<section hidden id="sukces"><p class="tag">Symulacja / Potwierdzenie</p><h1>Zapytanie wysłane</h1><article><h2 id="ref"></h2><p id="result"></p><p id="mail"></p><p>Jeśli potwierdzenie nie dotrze, napisz na [DO UZUPEŁNIENIA]. W temacie wpisz numer zapytania.</p><strong>To symulacja. Żadne dane ani pliki nie opuściły urządzenia.</strong></article><a href="#usluga">← Wróć do usługi</a></section>
+<section hidden id="missing"><h1>Strona niedostępna</h1><a href="#usluga">Wróć do toczenia CNC</a></section>
+</main><footer><div class="wrap row"><strong>HUB-CNC</strong><span>Krasne 961A, 36-007 Krasne</span><span>Telefon i e-mail [DO UZUPEŁNIENIA]</span></div></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id), form=document.forms[0], errors=byId('errors'), send=byId('send'), statusBox=byId('status');
+let attachments=[], timer, serial=0, accepted=false;
+for(let i=1;i<=6;i++){
+ const card=document.createElement('article');
+ card.innerHTML='<figure>Zdjęcie<br>[DO UZUPEŁNIENIA]</figure><h2>Realizacja 0'+i+'</h2><p>Branża, materiał, seria i czas wykonania<br>[DO UZUPEŁNIENIA]</p>';
+ byId('cards').append(card);
+}
+function route(){
+ if(send.disabled){clearTimeout(timer);for(const el of form.elements)el.disabled=false;statusBox.textContent="Przerwano symulację. Możesz ponowić wysyłkę.";}
+ byId("notice").textContent="";
+ const key=location.hash.slice(1)||'usluga';
+ const sections=[...document.querySelectorAll('main section')];
+ const target=sections.find(s=>s.id===key && (key!=='sukces'||accepted))||byId('missing');
+ sections.forEach(s=>s.hidden=s!==target);
+ document.querySelectorAll('nav a').forEach(a=>{
+  if(a.hash==='#'+target.id)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ });
+ const h=target.querySelector('h1');
+ h.tabIndex=-1; h.focus({preventScroll:true});window.scrollTo(0,0);
+ document.title=h.textContent+' | HUB-CNC';
+}
+document.querySelector('.skip').onclick=e=>{e.preventDefault();byId('main').focus()};
+window.onhashchange=route;
+if(location.hash)route();else document.querySelector("nav a").setAttribute("aria-current","page");
+byId('urgent').onchange=e=>byId('urgentInfo').hidden=!e.target.checked;
+function clearErrors(){
+ errors.replaceChildren();
+ for(const el of form.querySelectorAll('[aria-invalid]')){
+  el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');
+ }
+ byId('upload').setAttribute('aria-describedby','limits');
+}
+function problem(id,message){
+ const a=document.createElement('a'), el=byId(id);
+ a.textContent=message;a.href='#'+id;a.id='error-'+id;
+ a.onclick=e=>{e.preventDefault();el.focus()};
+ errors.append(a,document.createElement('br'));
+ el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',(id==='upload'?'limits ':'')+a.id);
+}
+function fileIssue(){
+ if(attachments.length>5)return 'Usuń nadmiarowe pliki. Limit to 5.';
+ if(attachments.reduce((n,f)=>n+f.size,0)>4000000)return 'Przekroczono 4 MB. Usuń plik i doślij go później.';
+ if(attachments.some(f=>!f.size||!/[.](pdf|step|stp|iges|igs|dxf|dwg|stl|jpe?g|png)$/i.test(f.name)))return 'Usuń pusty plik lub plik w niedozwolonym formacie.';
+}
+function list(){
+ const area=byId('files');area.replaceChildren();
+ attachments.forEach((f,i)=>{
+  const row=document.createElement('div'), b=document.createElement('button');
+  row.textContent=f.name+' · '+f.size+' B ';
+  b.type='button';b.textContent='Usuń';b.setAttribute('aria-label','Usuń '+f.name);
+  b.onclick=()=>{attachments.splice(i,1); list();byId('upload').focus()};
+  row.append(b);area.append(row);
+ });
+ area.append(fileIssue()||'Liczba załączników: '+attachments.length);
+ if(byId('error-upload'))validate();
+}
+byId('upload').onchange=e=>{attachments.push(...e.target.files);e.target.value='';list()};
+function validate(){
+ clearErrors();
+ if(byId('imie').value.trim().length<2)problem('imie','Podaj imię (minimum 2 znaki).');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(byId('email').value.trim())||!byId('email').validity.valid)problem('email','Podaj poprawny adres e-mail.');
+ if(byId('tel').value.trim()&&!/^\+?[\d ().-]*\d[\d ().-]*$/.test(byId('tel').value.trim()))problem('tel','Popraw numer telefonu.');
+ if(byId('opis').value.trim().length<20)problem('opis','Rozwiń opis do minimum 20 znaków.');
+ if(!byId('qty').validity.valid)problem('qty','Podaj liczbę całkowitą od 1 do 1 000 000.');
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date());
+ if(!byId('date').validity.valid||(byId('date').value&&byId('date').value<today))problem('date','Wybierz dzisiaj lub później.');
+ if(fileIssue())problem('upload',fileIssue());
+ if(!byId('consent').checked)problem('consent','Zaznacz zgodę RODO.');
+ return !errors.childElementCount;
+}
+function clearForm(){
+ clearTimeout(timer); form.reset();clearErrors();attachments=[];list();
+ byId('urgentInfo').hidden=true;statusBox.textContent='';send.textContent='Wyślij zapytanie';
+ form.querySelectorAll('details').forEach(d=>d.open=false);
+}
+form.onsubmit=e=>{
+ e.preventDefault();
+ if(send.disabled)return;
+ if(!validate()){errors.focus();return}
+ const mode=byId('mode').selectedIndex;
+ statusBox.textContent='Wysyłanie…';send.disabled=true;
+ for(const el of form.elements)if(el!==send)el.disabled=true;
+ timer=setTimeout(()=>{
+  for(const el of form.elements)el.disabled=false;
+  byId('mode').selectedIndex=0;
+  const ref='TEST-'+String(++serial).padStart(3,'0');
+  if([1,2,4].includes(mode)){
+   let msg=mode===4?'Zapytanie nie zostało wysłane.':'Wysyłka nie powiodła się. Spróbuj ponownie.';
+   if(mode===2){
+    msg='Nie wiadomo, czy zapytanie '+ref+' dotarło. Ponowienie może utworzyć duplikat. Wybierz pliki ponownie.';
+    attachments=[];list();
+   }
+   statusBox.textContent=msg+' Telefon i e-mail [DO UZUPEŁNIENIA]';
+   send.textContent=mode===2?'Ponów mimo ryzyka duplikatu':'Spróbuj ponownie';statusBox.focus();return;
+  }
+  byId('ref').textContent='Numer zapytania '+ref;
+  byId('result').textContent=byId('service').value+' · Liczba załączników: '+attachments.length;
+  byId('mail').textContent=mode===3?'Nie udało się wysłać potwierdzenia e-mail. Nie wysyłaj zapytania ponownie.':'Potwierdzenie wysłane e-mailem. Większy plik możesz dosłać w odpowiedzi.';
+  accepted=true;clearForm();location.hash='sukces';
+ },650);
+};
+byId('reset').onclick=()=>{
+ for(const el of form.elements)el.disabled=false;
+ clearForm();serial=0;accepted=false;
+ for(const id of ['ref','result','mail'])byId(id).textContent='';
+ history.replaceState(null,'','#usluga');route();byId('notice').textContent='Wyczyszczono formularz.';
+};
+</script></body></html>
