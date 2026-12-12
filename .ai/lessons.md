@@ -15,6 +15,7 @@ Format wpisu: `- YYYY-MM-DD — <wniosek w jednym zdaniu> ([szczegóły](lessons
 
 - 2026-12-12 — Nadpisanie skilla zewnętrznego (open-mercato/skills) to `.ai/skills/<skill>/SKILL.md`; wspólny skill czyta je na początku i stosuje na swoim przepływie, więc plik tylko dodaje reguły i nie powtarza ani nie zmienia kroków skilla. Wzór: `gh api repos/open-mercato/open-mercato/contents/.ai/skills/om-code-review/SKILL.md`.
 - 2026-12-12 — PR otwieraj na gałąź z `baseBranch` w `.ai/agentic.config.json` (obecnie `ai-workflow-structure`), a nie na domyślną `main` z gita. `main` jest daleko w tyle, więc PR na nią ciągnie cudze commity, a scalenie `main` do gałęzi PR psuje pliki, np. `package.json`.
+- 2026-12-12 — W workflowach cezara (`version: 2`) `github.draft-pr` wychodzi portem `created`, a `github.wait-ci` portami `green`/`red`/`timeout`, nie `done`/`pass`; porty sprawdzaj w `NODE_PORTS` w `dist/workflows/graph.js` pakietu `@open-mercato/cezar` i waliduj graf jego `graphIssues` przed zapisaniem.
 - 2026-12-12 — macOS nie ma polecenia `timeout`, więc `timeout 60 find …` kończy się od razu błędem `command not found`, a w potoku wygląda jak pusty wynik; na macOS ustaw limit czasu w narzędziu, które uruchamia polecenie.
 
 ## Kod i architektura

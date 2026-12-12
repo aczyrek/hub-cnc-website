@@ -1,0 +1,71 @@
+version: 2
+name: hub-cnc-feature
+description: >-
+  Implementacja (Claude), checki jak w CI, review om-code-review (Codex) z werdyktem,
+  draft PR i oczekiwanie na zielone CI z rundami poprawek.
+nodes:
+  - { id: start, type: start }
+  - { id: implement, type: agent, name: Implement, runner: claude, prompt: "{{task}}" }
+  # Same steps as .github/workflows/ci.yml (verify + design-system jobs), run through corepack
+  # because pnpm is not on PATH in cezar's check shell. Playwright browsers must be installed locally.
+  - id: checks
+    type: check
+    name: Checki CI
+    command: >-
+      corepack pnpm install --frozen-lockfile &&
+      corepack pnpm audit --prod --audit-level high &&
+      corepack pnpm check &&
+      corepack pnpm test &&
+      corepack pnpm build &&
+      corepack pnpm test:e2e &&
+      corepack pnpm check:design-tokens &&
+      corepack pnpm test:storybook
+  - { id: retry, type: loop, name: Rundy poprawek, max: 3 }
+  - id: fix
+    type: agent
+    name: Popraw checki
+    session: { continue: implement }
+    prompt: "Checki nie przeszły ({{nodes.retry.iteration}}/{{nodes.retry.max}}): {{nodes.checks.output}}"
+  - id: review
+    type: agent
+    name: Review
+    runner: codex
+    skill: om-code-review
+    prompt: "Zrób review zmian na gałęzi tego zadania: {{task}}"
+    verdicts: [approve, changes]
+  - { id: review-retry, type: loop, name: Rundy review, max: 2 }
+  - id: address
+    type: agent
+    name: Popraw po review
+    session: { continue: implement }
+    prompt: "Review poprosiło o zmiany ({{nodes.review-retry.iteration}}/{{nodes.review-retry.max}}): {{nodes.review.summary}}"
+  - { id: pr, type: github.draft-pr, name: Draft PR }
+  - { id: ci, type: github.wait-ci, name: Czekaj na CI, timeoutMs: 3600000, pollMs: 60000 }
+  - { id: ci-retry, type: loop, name: Rundy CI, max: 3 }
+  - id: ci-fix
+    type: agent
+    name: Napraw CI
+    session: { continue: implement }
+    prompt: "CI na PR tego zadania jest czerwone ({{nodes.ci-retry.iteration}}/{{nodes.ci-retry.max}}). Przeczytaj nieprzechodzące checki (`gh pr checks`, potem logi jobów), napraw przyczynę, zrób commit i push. Zadanie: {{task}}"
+  - { id: ok, type: end, name: Zielone CI, status: success }
+  - { id: stopped, type: end, name: Zatrzymane, status: failed }
+edges:
+  - { from: start, to: implement }
+  - { from: implement.done, to: checks }
+  - { from: checks.pass, to: review }
+  - { from: checks.fail, to: retry }
+  - { from: retry.repeat, to: fix }
+  - { from: retry.exhausted, to: stopped }
+  - { from: fix.done, to: checks }
+  - { from: review.approve, to: pr }
+  - { from: review.changes, to: review-retry }
+  - { from: review-retry.repeat, to: address }
+  - { from: review-retry.exhausted, to: stopped }
+  - { from: address.done, to: checks }
+  - { from: pr.created, to: ci }
+  - { from: ci.green, to: ok }
+  - { from: ci.red, to: ci-retry }
+  - { from: ci.timeout, to: stopped }
+  - { from: ci-retry.repeat, to: ci-fix }
+  - { from: ci-retry.exhausted, to: stopped }
+  - { from: ci-fix.done, to: ci }
